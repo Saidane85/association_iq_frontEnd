@@ -1,0 +1,111 @@
+<div class="academic-year-management" dir="rtl">
+  <div class="header-section">
+    <mat-card class="header-card">
+      <mat-card-header>
+        <mat-card-title>إدارة السنوات الدراسية</mat-card-title>
+        <mat-card-subtitle>نظام إدارة السنوات الأكاديمية</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <!-- تأكيد الإنشاء -->
+        <div *ngIf="showConfirmation" class="confirmation-overlay">
+          <mat-card class="confirmation-card">
+            <h3>تأكيد إنشاء سنة جديدة</h3>
+            <p>هل أنت متأكد من رغبتك في إنشاء السنة الدراسية <strong>{{academicYearForm.value.year}}</strong>؟</p>
+            <div class="confirmation-actions">
+              <button mat-button (click)="showConfirmation = false" class="cancel-btn">إلغاء</button>
+              <button mat-raised-button (click)="confirmYearCreation()" color="primary" class="confirm-btn">تأكيد</button>
+            </div>
+          </mat-card>
+        </div>
+
+        <!-- تحميل -->
+        <div *ngIf="loading" class="loading-overlay">
+          <mat-progress-bar mode="indeterminate" color="accent"></mat-progress-bar>
+          <p>جاري التحميل...</p>
+        </div>
+
+        <!-- السنة الحالية -->
+        <div class="current-year-section">
+          <mat-card class="current-year-card">
+            <div class="current-year-info">
+              <h3>السنة الدراسية الحالية</h3>
+              <div *ngIf="currentYear; else noCurrentYear">
+                <div class="year-display">
+                  <p class="current-year-display">
+                    <strong>{{ currentYear }}</strong>
+                    <span class="year-status-badge current">سنة نشطة</span>
+                  </p>
+                </div>
+                
+                <!-- نصائح إدارية -->
+                <div class="admin-tips" *ngIf="academicYearForm.value.year">
+                  <mat-card class="tip-card">
+                    <mat-card-header>
+                      <mat-card-title>نصائح إدارية</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                      <p>⏳ يرجى تعيين فترة التسجيل للسنة الجديدة في أقرب وقت</p>
+                      <p>📅 الفترة المقترحة: {{calculateSuggestedDates()}}</p>
+                    </mat-card-content>
+                  </mat-card>
+                </div>
+              </div>
+              
+              <ng-template #noCurrentYear>
+                <div class="no-current-year">
+                  <p>لا توجد سنة دراسية محددة حاليًا</p>
+                </div>
+              </ng-template>
+            </div>
+          </mat-card>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <!-- سنة جديدة -->
+        <div class="new-year-section">
+          <mat-card class="new-year-card">
+            <h3>إنشاء سنة دراسية جديدة</h3>
+            <form [formGroup]="academicYearForm" (ngSubmit)="onSubmit()">
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>السنة الدراسية الجديدة (YYYY-YYYY)</mat-label>
+                  <input matInput formControlName="year" placeholder="مثال: 2024-2025">
+                  <mat-hint>يجب أن تكون السنة التالية مباشرة للسنة الحالية</mat-hint>
+                  <mat-error *ngIf="academicYearForm.get('year')?.hasError('required')">
+                    هذا الحقل مطلوب
+                  </mat-error>
+                  <mat-error *ngIf="academicYearForm.get('year')?.hasError('pattern')">
+                    يجب أن تكون السنة بالصيغة YYYY-YYYY
+                  </mat-error>
+                  <mat-error *ngIf="academicYearForm.get('year')?.hasError('sequence')">
+                    يجب أن تكون السنة التالية مباشرة للسنة الحالية
+                  </mat-error>
+                </mat-form-field>
+              </div>
+
+              <div *ngIf="formError" class="form-error-message">
+                <mat-icon>error_outline</mat-icon>
+                {{ formError }}
+              </div>
+              
+              <div class="form-actions">
+           <button mat-raised-button 
+        color="primary" 
+        type="submit"
+        [disabled]="academicYearForm.invalid || loading">
+  إنشاء سنة جديدة
+  <!-- Debug -->
+  <div *ngIf="academicYearForm.invalid" style="font-size: 0.8em;">
+    (Erreurs: {{ academicYearForm.get('year')?.errors | json }})
+  </div>
+</button>
+              </div>
+            </form>
+          </mat-card>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

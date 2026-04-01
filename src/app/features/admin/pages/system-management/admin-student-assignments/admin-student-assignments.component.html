@@ -1,0 +1,44 @@
+
+
+
+
+
+
+
+<!--<div class="student-assignments">
+  <h3>تعيينات الطلاب</h3>
+
+  <div class="search-form">
+    <input type="number" [(ngModel)]="studentId" placeholder="أدخل معرف الطالب">
+    <button (click)="searchAssignments()" [disabled]="!studentId">
+      بحث
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">جاري التحميل...</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <table *ngIf="assignments.length">
+    <thead>
+      <tr>
+        <th>السنة</th>
+        <th>الفصل</th>
+        <th>المستوى</th>
+        <th>الفئة</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let assignment of assignments">
+        <td>{{ assignment.year }}</td>
+        <td>{{ assignment.className }}</td>
+        <td>{{ assignment.levelName }}</td>
+        <td>{{ assignment.categoryName }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="assignments.length === 0 && !isLoading && studentId" class="no-results">
+    لا توجد تعيينات لهذا الطالب
+  </div>
+</div>
+-->

@@ -1,0 +1,129 @@
+.child-register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  direction: rtl;
+}
+
+.child-register-card {
+  max-width: 800px;
+  width: 100%;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+}
+
+.child-register-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.child-register-header h2 {
+  color: #388e3c;
+  margin-bottom: 0.5rem;
+  font-size: 1.8rem;
+}
+
+.child-register-header p {
+  color: #666;
+  font-size: 1rem;
+}
+
+.form-section {
+  margin-bottom: 2rem;
+}
+
+.form-section h3 {
+  font-size: 1.2rem;
+  color: #388e3c;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -0.5rem;
+  align-items: flex-start;
+}
+
+.form-field {
+  flex: 1;
+  min-width: 200px;
+  margin: 0 0.5rem 1rem;
+}
+
+::ng-deep .mat-form-field-wrapper {
+  width: 100%;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.error-message {
+  background-color: #ffebee;
+  color: #b71c1c;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.success-message {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+/* Override material styles for RTL */
+::ng-deep .mat-select-arrow {
+  left: 0;
+  right: auto;
+}
+
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-start {
+  border-radius: 0 4px 4px 0;
+}
+
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-end {
+  border-radius: 4px 0 0 4px;
+}
+
+@media (max-width: 768px) {
+  .form-field {
+    flex: 1 1 100%;
+  }
+}
+
+// Material styling overrides
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
+  color: #388e3c;
+}
+
+::ng-deep .mat-form-field.mat-focused .mat-form-field-label {
+  color: #388e3c;
+}
+
+::ng-deep .mat-form-field.mat-focused .mat-form-field-outline-thick {
+  color: #388e3c;
+}
+
+::ng-deep .mat-datepicker-toggle-active {
+  color: #388e3c;
+}
+
+::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color: #388e3c;
+} 

@@ -1,0 +1,674 @@
+
+<div class="dashboard-wrapper"dir="rtl">
+  <!-- Dashboard Header -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="quran-icon">📖</div>
+        <div>
+          <h1 class="app-title">حساب العون الإداري</h1>
+          <p class="app-subtitle">الجمعية القرآنية</p>
+        </div>
+      </div>
+      <div class="user-section">
+        <div class="user-avatar">{{user?.nom?.charAt(0) || 'م'}}</div>
+        <span class="user-name">{{user?.prenom || 'مستخدم'}} {{user?.nom || ''}}</span>
+        <button (click)="logout()" class="logout-button">
+          تسجيل الخروج
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+ 
+ 
+  <!-- Main Dashboard Content -->
+  <div class="dashboard-container">
+    <mat-tab-group [(selectedIndex)]="activeTab" animationDuration="300ms" class="main-tabs">
+      <!-- Timetable Tab -->
+      <mat-tab label="الجدول الزمني">
+        <div class="tab-content-wrapper">
+        <div class="tab-content">
+          <div *ngIf="isLoading" class="loading">
+            <mat-spinner diameter="60"></mat-spinner>
+            <p>جارٍ تحميل الجدول الزمني...</p>
+          </div>
+          <div *ngIf="!isLoading && noTimetableFound" class="no-timetable">
+            <mat-icon>schedule</mat-icon>
+            <h3>لا يوجد جدول زمني منشور للسنة الدراسية الحالية</h3>
+            <p>لم يتم نشر أي جدول زمني حاليًا</p>
+          </div>
+          <div *ngIf="!isLoading && !noTimetableFound" class="timetable-container">
+            <div class="section-header">
+              <mat-icon class="section-icon">schedule</mat-icon>
+              <h2>الجدول الزمني المنشور</h2>
+            </div>
+            <div class="content-card timetable-filters">
+              <h3 class="subsection-title">
+                <mat-icon>filter_list</mat-icon>
+                تصفية الجدول الزمني
+              </h3>
+              <div class="filters">
+                <mat-form-field appearance="outline" class="filter-field">
+                  <mat-label>اليوم</mat-label>
+                  <mat-select [(value)]="selectedDay" (selectionChange)="applyFilters()">
+                    <mat-option [value]="''">جميع الأيام</mat-option>
+                    <mat-option *ngFor="let day of sortedDays" [value]="day">
+                      {{ day | dayTranslate }}
+                    </mat-option>
+                  </mat-select>
+                  <mat-icon matSuffix>today</mat-icon>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="filter-field">
+                  <mat-label>المعلم</mat-label>
+                  <mat-select [(value)]="selectedTeacherId" (selectionChange)="applyFilters()">
+                    <mat-option [value]="null">جميع المعلمين</mat-option>
+                    <mat-option *ngFor="let teacher of teachers" [value]="teacher.id">
+                      {{ teacher.nom }} {{ teacher.prenom }}
+                    </mat-option>
+                  </mat-select>
+                  <mat-icon matSuffix>person</mat-icon>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="filter-field">
+                  <mat-label>الفئة</mat-label>
+                  <mat-select [(value)]="selectedCategory" (selectionChange)="applyFilters()">
+                    <mat-option [value]="''">جميع الفئات</mat-option>
+                    <mat-option *ngFor="let category of categoriesT" [value]="category">
+                      {{ category }}
+                    </mat-option>
+                  </mat-select>
+                  <mat-icon matSuffix>category</mat-icon>
+                </mat-form-field>
+              </div>
+              <div class="filter-actions">
+                <button mat-raised-button color="primary" (click)="applyFilters()">
+                  <mat-icon>search</mat-icon>
+                  تطبيق الفلتر
+                </button>
+                <button mat-raised-button color="warn" (click)="resetFilters()">
+                  <mat-icon>clear</mat-icon>
+                  إعادة تعيين
+                </button>
+              </div>
+            </div>
+            <div class="view-toggle">
+              <mat-button-toggle-group [(value)]="viewMode" (change)="toggleViewMode()" aria-label="طريقة العرض">
+                <mat-button-toggle value="day">
+                  <mat-icon>grid_view</mat-icon>
+                  عرض حسب اليوم
+                </mat-button-toggle>
+                <mat-button-toggle value="room">
+                  <mat-icon>meeting_room</mat-icon>
+                  عرض حسب القاعة
+                </mat-button-toggle>
+              </mat-button-toggle-group>
+            </div>
+            <div *ngIf="viewMode === 'day'" class="day-view-grid">
+              <table class="timetable-table">
+                <thead>
+                  <tr>
+                    <th class="time-header">الوقت</th>
+                    <th *ngFor="let day of sortedDays" class="day-header">
+                      {{ day | dayTranslate }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let timeSlot of timeSlots">
+                    <td class="time-slot-cell">
+                      {{ timeSlot.startTime }} - {{ timeSlot.endTime }}
+                    </td>
+                    <td *ngFor="let day of sortedDays" class="session-cell">
+                      <div *ngFor="let session of filteredSessions" class="session-container">
+                        <div *ngIf="session.day === day && session.timeSlotId === timeSlot.id" class="session-card">
+                          <div class="session-header">
+                            <mat-icon class="session-icon">class</mat-icon>
+                            <span class="class-name">{{ session.className }}</span>
+                          </div>
+                          <div class="session-details">
+                            <p>
+                              <mat-icon>room</mat-icon>
+                              <strong>القاعة:</strong> {{ session.roomName }}
+                            </p>
+                            <p>
+                              <mat-icon>person</mat-icon>
+                              <strong>المعلم:</strong> {{ session.teacherName || 'غير محدد' }}
+                            </p>
+                            <p *ngIf="session.levelName">
+                              <mat-icon>layers</mat-icon>
+                              <strong>المستوى:</strong> {{ session.levelName }}
+                            </p>
+                            <p *ngIf="session.categoryName">
+                              <mat-icon>category</mat-icon>
+                              <strong>الفئة:</strong> {{ session.categoryName }}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div *ngIf="viewMode === 'room'" class="room-view-grid">
+              <table class="timetable-table">
+                <thead>
+                  <tr>
+                    <th class="time-header">الوقت</th>
+                    <th *ngFor="let room of rooms" class="room-header">
+                      {{ room.name }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let timeSlot of timeSlots">
+                    <td class="time-slot-cell">
+                      {{ timeSlot.startTime }} - {{ timeSlot.endTime }}
+                    </td>
+                    <td *ngFor="let room of rooms" class="session-cell">
+                      <div *ngFor="let session of filteredSessions" class="session-container">
+                        <div *ngIf="(session.roomId === room.id || session.roomName === room.name) && session.timeSlotId === timeSlot.id" class="session-card">
+                          <div class="session-header">
+                            <mat-icon class="session-icon">class</mat-icon>
+                            <span class="class-name">{{ session.className }}</span>
+                          </div>
+                          <div class="session-details">
+                            <p>
+                              <mat-icon>schedule</mat-icon>
+                              <strong>اليوم:</strong> {{ session.day | dayTranslate }}
+                            </p>
+                            <p>
+                              <mat-icon>person</mat-icon>
+                              <strong>المعلم:</strong> {{ session.teacherName || 'غير محدد' }}
+                            </p>
+                            <p *ngIf="session.levelName">
+                              <mat-icon>layers</mat-icon>
+                              <strong>المستوى:</strong> {{ session.levelName }}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        </div>
+      </mat-tab>
+
+      <!-- Grades Tab -->
+      <mat-tab label="إدارة الدرجات">
+        <div class="tab-content-wrapper">
+        <div class="tab-content">
+          <div class="grades-container">
+            <div class="section-header">
+              <mat-icon class="section-icon">grade</mat-icon>
+              <h2>إدخال الدرجات</h2>
+            </div>
+            <div class="content-card">
+              <div class="filters-section">
+                <h3 class="subsection-title">
+                  <mat-icon>filter_list</mat-icon>
+                  تصفية البيانات
+                </h3>
+                <div class="filters">
+                  <mat-form-field appearance="outline" class="filter-field">
+                    <mat-label>الفئة</mat-label>
+                    <mat-select [(ngModel)]="selectedCategoryId" (ngModelChange)="loadLevels($event); loadExamTypes($event)">
+                      <mat-option *ngFor="let category of categories; trackBy: trackByCategoryId" [value]="category.id">
+                        {{ category.libelle }}
+                      </mat-option>
+                    </mat-select>
+                    <mat-icon matSuffix>category</mat-icon>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="filter-field">
+                    <mat-label>المستوى</mat-label>
+                    <mat-select [(ngModel)]="selectedLevelId" (ngModelChange)="loadClasses($event)" [disabled]="!selectedCategoryId">
+                      <mat-option *ngFor="let level of levels; trackBy: trackByLevelId" [value]="level.id">
+                        {{ level.libelle }}
+                      </mat-option>
+                    </mat-select>
+                    <mat-icon matSuffix>layers</mat-icon>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="filter-field">
+                    <mat-label>الصف</mat-label>
+                    <mat-select [(ngModel)]="selectedClassId" (ngModelChange)="loadStudentData()" [disabled]="!selectedLevelId">
+                      <mat-option *ngFor="let classe of classes; trackBy: trackByClassId" [value]="classe.id">
+                        {{ classe.libelle }}
+                      </mat-option>
+                    </mat-select>
+                    <mat-icon matSuffix>class</mat-icon>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="filter-field">
+                    <mat-label>نوع الامتحان</mat-label>
+                    <mat-select [(ngModel)]="selectedExamTypeId" (ngModelChange)="loadStudentData()" [disabled]="!selectedCategoryId">
+                      <mat-option *ngFor="let examType of examTypes; trackBy: trackByExamTypeId" [value]="examType.id">
+                        {{ examType.libelle }}
+                      </mat-option>
+                    </mat-select>
+                    <mat-icon matSuffix>quiz</mat-icon>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="table-container" *ngIf="canShowStudentsTable()">
+                <div class="table-header">
+                  <h3 class="subsection-title">
+                    <mat-icon>people</mat-icon>
+                    قائمة الطلاب والدرجات
+                  </h3>
+                </div>
+                <mat-table [dataSource]="studentDataSource" class="students-table">
+                  <ng-container matColumnDef="studentName">
+                    <mat-header-cell *matHeaderCellDef>
+                      <mat-icon>person</mat-icon>
+                      اسم الطالب
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let studentData">
+                      <div class="student-info">
+                        <mat-icon class="student-icon">account_circle</mat-icon>
+                        {{ studentData.student.nom }}||{{ studentData.student.prenom }}
+                      </div>
+                    </mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="score">
+                    <mat-header-cell *matHeaderCellDef>
+                      <mat-icon>grade</mat-icon>
+                      الدرجة
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let studentData">
+                      <mat-form-field appearance="outline" class="score-field">
+                        <input matInput type="number" [(ngModel)]="studentData.score" 
+                               min="0" max="100" placeholder=""
+                               (blur)="validateScore(studentData)">
+                        <mat-icon matSuffix>grade</mat-icon>
+                      </mat-form-field>
+                    </mat-cell>
+                  </ng-container>
+                  <mat-header-row *matHeaderRowDef="['studentName', 'score']"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: ['studentName', 'score']; trackBy: trackByStudentId"></mat-row>
+                </mat-table>
+                <div class="actions">
+                  <button mat-raised-button color="#388e3c" (click)="saveAllGrades()" 
+                          [disabled]="savingGrades || loadingGrades">
+                    <mat-icon>save</mat-icon>
+                    {{ savingGrades ? 'جاري الحفظ...' : 'حفظ الدرجات' }}
+                  </button>
+                  <button mat-raised-button color="#a7db6c" (click)="submitExamResults()" 
+                          [disabled]="savingGrades || loadingGrades">
+                    <mat-icon>send</mat-icon>
+                    {{ loadingGrades ? 'جاري التقديم...' : 'المصادقة على النتائج' }}
+                  </button>
+                  <button mat-raised-button color="warn" (click)="resetGradeForm()">
+                    <mat-icon>refresh</mat-icon>
+                    إعادة تعيين
+                  </button>
+                </div>
+              </div>
+              <div *ngIf="loadingGrades" class="loading-spinner">
+                <mat-spinner diameter="50"></mat-spinner>
+                <p>جاري تحميل البيانات...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </mat-tab>
+
+
+
+      <!-- Email Tab -->
+      <mat-tab label="البريد الإلكتروني">
+        <div class="tab-content-wrapper">
+        <div class="tab-content">
+          <div class="email-container">
+            <div class="section-header">
+              <mat-icon class="section-icon">email</mat-icon>
+              <h2>إرسال  الإشعارات</h2>
+            </div>
+            <div class="content-card email-form">
+              <div class="recipient-section">
+                <h3 class="subsection-title">
+                  <mat-icon>people</mat-icon>
+                  اختيار المستقبلين
+                </h3>
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>نوع المستقبلين</mat-label>
+                  <mat-select [(ngModel)]="emailForm.recipientType" (ngModelChange)="onRecipientTypeChange()">
+                    <mat-option value="all">جميع المستخدمين</mat-option>
+                    <mat-option value="teachers">المعلمين فقط</mat-option>
+                    <mat-option value="class">طلاب صف معين</mat-option>
+                  </mat-select>
+                  <mat-icon matSuffix>group</mat-icon>
+                </mat-form-field>
+                <div *ngIf="emailForm.recipientType === 'class'" class="class-selection">
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>اختيار الفئة</mat-label>
+                    <mat-select [(ngModel)]="selectedCategoryId" (ngModelChange)="loadLevels($event)">
+                      <mat-option *ngFor="let category of categories; trackBy: trackByCategoryId" [value]="category.id">
+                        {{ category.libelle }}
+                      </mat-option>
+                    </mat-select>
+                    <mat-icon matSuffix>category</mat-icon>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>اختيار المستوى</mat-label>
+                    <mat-select [(ngModel)]="selectedLevelId" (ngModelChange)="loadClasses($event)" [disabled]="!selectedCategoryId">
+                      <mat-option *ngFor="let level of levels; trackBy: trackByLevelId" [value]="level.id">
+                        {{ level.libelle }}
+                      </mat-option>
+                    </mat-select>
+                    <mat-icon matSuffix>layers</mat-icon>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>اختيار الصف</mat-label>
+                    <mat-select [(ngModel)]="emailForm.selectedClassId" (ngModelChange)="onClassSelectionChange()" [disabled]="!selectedLevelId">
+                      <mat-option *ngFor="let classe of classes; trackBy: trackByClassId" [value]="classe.id">
+                        {{ classe.libelle }}
+                      </mat-option>
+                    </mat-select>
+                    <mat-icon matSuffix>class</mat-icon>
+                  </mat-form-field>
+                </div>
+                <div *ngIf="emailForm.recipientType === 'all' || emailRecipients.length > 0" class="recipient-preview">
+                  <h4>المستقبلين المحددين 
+                    <span *ngIf="emailForm.recipientType === 'all'">(جميع المستخدمين)</span>
+                    <span *ngIf="emailForm.recipientType !== 'all'">({{ emailRecipients.length }})</span>
+                  </h4>
+                  <div *ngIf="emailForm.recipientType === 'all'" class="recipient-info">
+                    <mat-icon>people</mat-icon>
+                    <span>سيتم إرسال البريد الإلكتروني إلى جميع المستخدمين النشطين</span>
+                  </div>
+                  <div *ngIf="emailForm.recipientType !== 'all' && emailRecipients.length > 0" class="recipient-chips">
+                    <div *ngFor="let recipient of emailRecipients.slice(0, 10); trackBy: trackByRecipientId" class="recipient-chip">
+                      <mat-icon>person</mat-icon>
+                      <span>{{ recipient.name }}</span>
+                    </div>
+                    <div *ngIf="emailRecipients.length > 10" class="recipient-chip">
+                      <span>+{{ emailRecipients.length - 10 }} آخرين</span>
+                    </div>
+                  </div>
+                  <div *ngIf="emailForm.recipientType !== 'all' && emailRecipients.length === 0" class="no-recipients-warning">
+                    <mat-icon>warning</mat-icon>
+                    <span>لم يتم العثور على مستقبلين. يرجى التأكد من اختيار المستقبلين بشكل صحيح.</span>
+                  </div>
+                </div>
+                <div *ngIf="loadingRecipients" class="loading-spinner">
+                  <mat-spinner diameter="30"></mat-spinner>
+                  <span>جاري تحميل قائمة المستقبلين...</span>
+                </div>
+                <div *ngIf="recipientLoadError" class="error-message">
+                  <mat-icon>error</mat-icon>
+                  <span>{{ recipientLoadError }}</span>
+                  <button mat-button color="primary" (click)="retryLoadRecipients()">إعادة المحاولة</button>
+                </div>
+              </div>
+              <div class="form-section">
+                <h3 class="subsection-title">
+                  <mat-icon>description</mat-icon>
+                  نوع البريد الإلكتروني
+                </h3>
+                <mat-radio-group [(ngModel)]="emailForm.emailType" class="email-type-group">
+                  <mat-radio-button value="event">
+                    <mat-icon>event</mat-icon>
+                    إشعار نشاط
+                  </mat-radio-button>
+                  <mat-radio-button value="exam">
+                    <mat-icon>school</mat-icon>
+                    إشعار بامتحان
+                  </mat-radio-button>
+                  <mat-radio-button value="custom">
+                    <mat-icon>description</mat-icon>
+                    رسالة مخصصة
+                  </mat-radio-button>
+                </mat-radio-group>
+              </div>
+              <div *ngIf="emailForm.emailType === 'event'" class="form-section">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>تاريخ الحدث</mat-label>
+                  <input matInput type="date" [(ngModel)]="emailForm.eventDate">
+                  <mat-icon matSuffix>event</mat-icon>
+                </mat-form-field>
+              </div>
+              <div *ngIf="emailForm.emailType === 'exam'" class="form-section">
+                <div class="form-grid">
+                  <mat-form-field appearance="outline">
+                    <mat-label>تاريخ الامتحان</mat-label>
+                    <input matInput type="date" [(ngModel)]="emailForm.examDate">
+                    <mat-icon matSuffix>event</mat-icon>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>نوع الامتحان</mat-label>
+                    <input matInput [(ngModel)]="emailForm.examType" placeholder="مثال: امتحان نهاية الفصل">
+                    <mat-icon matSuffix>school</mat-icon>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div *ngIf="emailForm.emailType === 'custom'" class="form-section">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>موضوع البريد الإلكتروني</mat-label>
+                  <input matInput [(ngModel)]="emailForm.subject" placeholder="أدخل موضوع الرسالة">
+                  <mat-icon matSuffix>title</mat-icon>
+                </mat-form-field>
+              </div>
+              <div class="form-section">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>محتوى الرسالة</mat-label>
+                  <textarea matInput [(ngModel)]="emailForm.message" placeholder="أدخل محتوى الرسالة هنا..." rows="6"></textarea>
+                  <mat-icon matSuffix>message</mat-icon>
+                </mat-form-field>
+              </div>
+              <div *ngIf="emailForm.message.trim()" class="email-preview">
+                <h4>
+                  <mat-icon>email</mat-icon>
+                  معاينة البريد الإلكتروني
+                </h4>
+                <div class="preview-content">
+                  <p>
+                    <strong>الموضوع:</strong> {{ generateEmailContent().subject }}
+                  </p>
+                  <div class="message-preview">
+                    <pre>{{ generateEmailContent().message }}</pre>
+                  </div>
+                </div>
+              </div>
+              <div class="actions">
+                <button mat-raised-button color="primary" 
+                        (click)="sendEmail()"
+                        [disabled]="sendingEmail || (emailForm.recipientType !== 'all' && emailRecipients.length === 0) || !emailForm.message.trim()">
+                  <mat-icon>send</mat-icon>
+                  {{ sendingEmail ? 'جاري الإرسال...' : 'إرسال البريد الإلكتروني' }}
+                </button>
+                <button mat-raised-button color="grey" (click)="resetEmailForm()">
+                  <mat-icon>refresh</mat-icon>
+                  إعادة تعيين
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </mat-tab>
+
+      <!-- Account Tab -->
+      <mat-tab label="الحساب">
+        <div class="tab-content">
+          <div class="account-container">
+            <div class="section-header">
+              <mat-icon class="section-icon">account_circle</mat-icon>
+              <h2>إدارة الحساب</h2>
+            </div>
+            <mat-tab-group [(selectedIndex)]="accountSubTab" animationDuration="300ms" class="account-tabs">
+              <mat-tab label="معلومات الحساب">
+                <div class="content-card">
+                  <div *ngIf="!isEditingProfile" class="profile-display">
+                    <div class="profile-info">
+                      <div class="info-item" *ngIf="user?.username">
+                        <mat-icon>person</mat-icon>
+                        <strong>اسم المستخدم:</strong>
+                        <span>{{ user?.username }}</span>
+                      </div>
+                      <div class="info-item" *ngIf="user?.email">
+                        <mat-icon>email</mat-icon>
+                        <strong>البريد الإلكتروني:</strong>
+                        <span>{{ user?.email }}</span>
+                      </div>
+                      <div class="info-item">
+                        <mat-icon>badge</mat-icon>
+                        <strong>الاسم الكامل:</strong>
+                        <span *ngIf="user?.prenom || user?.nom; else noName">
+                          {{ user?.prenom || '' }} {{ user?.nom || '' }}
+                        </span>
+                        <ng-template #noName>غير محدد</ng-template>
+                      </div>
+                      <div class="info-item" *ngIf="user?.telephone">
+                        <mat-icon>phone</mat-icon>
+                        <strong>رقم الهاتف:</strong>
+                        <span>{{ user?.telephone }}</span>
+                      </div>
+                      <div class="info-item" *ngIf="user?.dateNaissance">
+                        <mat-icon>cake</mat-icon>
+                        <strong>تاريخ الميلاد:</strong>
+                        <span>{{ formatDate(user?.dateNaissance ?? null) }}</span>
+                      </div>
+                      <div class="info-item" *ngIf="user?.adresse">
+                        <mat-icon>home</mat-icon>
+                        <strong>العنوان:</strong>
+                        <span>{{ user?.adresse }}</span>
+                      </div>
+                      <div class="info-item" *ngIf="user?.cin">
+                        <mat-icon>credit_card</mat-icon>
+                        <strong>رقم البطاقة الوطنية:</strong>
+                        <span>{{ user?.cin }}</span>
+                      </div>
+                    </div>
+                    <div class="profile-actions">
+                      <button mat-raised-button color="primary" (click)="startEditingProfile()">
+                        <mat-icon>edit</mat-icon>
+                        تعديل الملف الشخصي
+                      </button>
+                    </div>
+                  </div>
+                  <div *ngIf="isEditingProfile" class="profile-edit">
+                    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+                      <div class="profile-form">
+                        <mat-form-field appearance="outline">
+                          <mat-label>اسم المستخدم</mat-label>
+                          <input matInput formControlName="username">
+                          <mat-icon matSuffix>person</mat-icon>
+                          <mat-error *ngIf="profileForm.get('username')?.hasError('pattern')">
+                            اسم المستخدم يجب أن يحتوي على أحرف وأرقام فقط
+                          </mat-error>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                          <mat-label>البريد الإلكتروني</mat-label>
+                          <input matInput formControlName="email" type="email">
+                          <mat-icon matSuffix>email</mat-icon>
+                          <mat-error *ngIf="profileForm.get('email')?.hasError('email')">
+                            يرجى إدخال بريد إلكتروني صالح
+                          </mat-error>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                          <mat-label>الاسم الأول</mat-label>
+                          <input matInput formControlName="prenom">
+                          <mat-icon matSuffix>person</mat-icon>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                          <mat-label>اسم العائلة</mat-label>
+                          <input matInput formControlName="nom">
+                          <mat-icon matSuffix>person</mat-icon>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                          <mat-label>رقم الهاتف</mat-label>
+                          <input matInput formControlName="telephone">
+                          <mat-icon matSuffix>phone</mat-icon>
+                          <mat-error *ngIf="profileForm.get('telephone')?.hasError('pattern')">
+                            يرجى إدخال رقم هاتف صالح
+                          </mat-error>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                          <mat-label>تاريخ الميلاد</mat-label>
+                          <input matInput formControlName="dateNaissance" type="date">
+                          <mat-icon matSuffix>cake</mat-icon>
+                          <mat-error *ngIf="profileForm.get('dateNaissance')?.hasError('pattern')">
+                            يرجى إدخال تاريخ صالح (YYYY-MM-DD)
+                          </mat-error>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                          <mat-label>رقم البطاقة الوطنية</mat-label>
+                          <input matInput formControlName="cin">
+                          <mat-icon matSuffix>credit_card</mat-icon>
+                        </mat-form-field>
+                      </div>
+                      <div class="actions">
+                        <button mat-raised-button color="primary" type="submit" [disabled]="profileForm.invalid || updatingProfile">
+                          <mat-icon>save</mat-icon>
+                          {{ updatingProfile ? 'جاري الحفظ...' : 'حفظ التغييرات' }}
+                        </button>
+                        <button mat-raised-button color="warn" type="button" (click)="cancelEditingProfile()">
+                          <mat-icon>cancel</mat-icon>
+                          إلغاء
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab label="تغيير كلمة المرور">
+                <div class="content-card">
+                  <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+                    <div class="password-form">
+                      <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>كلمة المرور الحالية</mat-label>
+                        <input matInput type="password" formControlName="currentPassword">
+                        <mat-icon matSuffix>lock</mat-icon>
+                        <mat-error *ngIf="passwordForm.get('currentPassword')?.hasError('required')">
+                          كلمة المرور الحالية مطلوبة
+                        </mat-error>
+                      </mat-form-field>
+                      <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>كلمة المرور الجديدة</mat-label>
+                        <input matInput type="password" formControlName="newPassword">
+                        <mat-icon matSuffix>vpn_key</mat-icon>
+                        <mat-error *ngIf="passwordForm.get('newPassword')?.hasError('required')">
+                          كلمة المرور الجديدة مطلوبة
+                        </mat-error>
+                        <mat-error *ngIf="passwordForm.get('newPassword')?.hasError('minlength')">
+                          كلمة المرور يجب أن تكون 8 أحرف على الأقل
+                        </mat-error>
+                      </mat-form-field>
+                      <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>تأكيد كلمة المرور الجديدة</mat-label>
+                        <input matInput type="password" formControlName="confirmPassword">
+                        <mat-icon matSuffix>vpn_key</mat-icon>
+                        <mat-error *ngIf="passwordForm.get('confirmPassword')?.hasError('required')">
+                          تأكيد كلمة المرور مطلوب
+                        </mat-error>
+                        <mat-error *ngIf="passwordForm.hasError('mustMatch')">
+                          كلمات المرور غير متطابقة
+                        </mat-error>
+                      </mat-form-field>
+                      <div class="actions">
+                        <button mat-raised-button color="primary" type="submit" 
+                                [disabled]="passwordForm.invalid || changingPassword">
+                          <mat-icon>save</mat-icon>
+                          {{ changingPassword ? 'جاري التغيير...' : 'تغيير كلمة المرور' }}
+                        </button>
+                        <button mat-raised-button color="warn" type="button" (click)="resetPasswordForm()">
+                          <mat-icon>refresh</mat-icon>
+                          إعادة تعيين
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

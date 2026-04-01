@@ -1,0 +1,85 @@
+<!-- frontEndPfe/src/app/features/admin/pages/system-management/time-slot-management/time-slot-management.component.html -->
+<div class="time-slot-management">
+  <div *ngIf="isLoading" class="loading-overlay">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+
+  <div class="content-container">
+    <h2>إدارة الفترات الزمنية</h2>
+
+    <form *ngIf="selectedTimeSlot" (ngSubmit)="updateTimeSlot()" class="time-slot-form">
+      <mat-form-field appearance="fill">
+        <mat-label>اسم الفترة الزمنية</mat-label>
+        <input matInput [(ngModel)]="selectedTimeSlot.nameAr" name="nameAr" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>وقت البدء</mat-label>
+        <input matInput [(ngModel)]="selectedTimeSlot.startTime" name="startTime" placeholder="YYYY-MM-DD HH:MM" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>وقت الانتهاء</mat-label>
+        <input matInput [(ngModel)]="selectedTimeSlot.endTime" name="endTime" placeholder="YYYY-MM-DD HH:MM" required />
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit">تحديث الفترة الزمنية</button>
+      <button mat-button type="button" (click)="clearSelection()">إلغاء</button>
+    </form>
+
+    <form *ngIf="!selectedTimeSlot" (ngSubmit)="createTimeSlot()" class="time-slot-form">
+      <mat-form-field appearance="fill">
+        <mat-label>اسم الفترة الزمنية</mat-label>
+        <input matInput [(ngModel)]="newTimeSlot.nameAr" name="nameAr" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>وقت البدء</mat-label>
+        <input matInput [(ngModel)]="newTimeSlot.startTime" name="startTime" placeholder="YYYY-MM-DD HH:MM" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>وقت الانتهاء</mat-label>
+        <input matInput [(ngModel)]="newTimeSlot.endTime" name="endTime" placeholder="YYYY-MM-DD HH:MM" required />
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit">إنشاء فترة زمنية</button>
+    </form>
+
+    <div *ngIf="timeSlots.length > 0">
+      <h3>الفترات الزمنية الموجودة</h3>
+      <table mat-table [dataSource]="timeSlots" class="mat-elevation-z8">
+        <ng-container matColumnDef="nameAr">
+          <th mat-header-cell *matHeaderCellDef>اسم الفترة الزمنية</th>
+          <td mat-cell *matCellDef="let slot">{{ slot.nameAr }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="startTime">
+          <th mat-header-cell *matHeaderCellDef>وقت البدء</th>
+          <td mat-cell *matCellDef="let slot">{{ slot.startTime }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="endTime">
+          <th mat-header-cell *matHeaderCellDef>وقت الانتهاء</th>
+          <td mat-cell *matCellDef="let slot">{{ slot.endTime }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>إجراءات</th>
+          <td mat-cell *matCellDef="let slot">
+            <button mat-icon-button color="accent" (click)="selectTimeSlot(slot)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="deleteTimeSlot(slot.id)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="['nameAr', 'startTime', 'endTime', 'actions']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['nameAr', 'startTime', 'endTime', 'actions'];"></tr>
+      </table>
+    </div>
+    <p *ngIf="timeSlots.length === 0">لا توجد فترات زمنية متاحة.</p>
+  </div>
+</div>

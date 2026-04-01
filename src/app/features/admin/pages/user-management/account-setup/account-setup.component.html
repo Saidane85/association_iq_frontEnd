@@ -1,0 +1,88 @@
+<div class="admin-form-container">
+  <div class="admin-card">
+    <div class="admin-card-header">
+      <h2>إدارة إعداد الحسابات</h2>
+      <p>يمكنك من هنا إعادة إرسال رسائل البريد الإلكتروني لإعداد الحساب للمستخدمين الذين لم يقوموا بتعيين كلمة المرور الخاصة بهم بعد.</p>
+    </div>
+
+    <div class="admin-card-content">
+      <div class="form-section">
+        <mat-form-field appearance="outline">
+          <mat-label>بحث عن مستخدم</mat-label>
+          <input matInput [(ngModel)]="searchTerm" placeholder="ابحث حسب اسم المستخدم أو البريد الإلكتروني">
+          <button *ngIf="searchTerm" matSuffix mat-icon-button aria-label="مسح" (click)="searchTerm = ''">
+            <mat-icon>close</mat-icon>
+          </button>
+        </mat-form-field>
+        <button mat-raised-button color="primary" (click)="searchUsers()" class="primary-button">بحث</button>
+      </div>
+
+      <div class="loading-container" *ngIf="isLoading">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+
+      <div *ngIf="!isLoading && filteredUsers.length === 0" class="no-results">
+        <p>لا توجد نتائج للبحث</p>
+      </div>
+
+      <div class="users-table" *ngIf="!isLoading && filteredUsers.length > 0">
+        <table mat-table [dataSource]="filteredUsers" class="admin-table">
+          <!-- Username Column -->
+          <ng-container matColumnDef="username">
+            <th mat-header-cell *matHeaderCellDef>اسم المستخدم</th>
+            <td mat-cell *matCellDef="let user">{{user.username}}</td>
+          </ng-container>
+
+          <!-- Full Name Column -->
+          <ng-container matColumnDef="fullName">
+            <th mat-header-cell *matHeaderCellDef>الاسم الكامل</th>
+            <td mat-cell *matCellDef="let user">{{user.fullName}}</td>
+          </ng-container>
+
+          <!-- Email Column -->
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>البريد الإلكتروني</th>
+            <td mat-cell *matCellDef="let user">{{user.email}}</td>
+          </ng-container>
+
+          <!-- Role Column -->
+          <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef>الدور</th>
+            <td mat-cell *matCellDef="let user">
+              <span class="status-badge" [ngClass]="'role-' + user.role.toLowerCase()">
+                {{translateRole(user.role)}}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>الحالة</th>
+            <td mat-cell *matCellDef="let user">
+              <span class="status-badge" [ngClass]="user.tokenExpired ? 'error' : 'success'">
+                {{user.tokenExpired ? 'منتهي الصلاحية' : 'نشط'}}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>الإجراءات</th>
+            <td mat-cell *matCellDef="let user">
+              <button mat-icon-button color="primary" [disabled]="user.isResending" 
+                      (click)="resendEmail(user)" matTooltip="إعادة إرسال البريد الإلكتروني">
+                <mat-icon *ngIf="!user.isResending">send</mat-icon>
+                <mat-spinner *ngIf="user.isResending" diameter="20"></mat-spinner>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+      </div>
+    </div>
+  </div>
+</div> 

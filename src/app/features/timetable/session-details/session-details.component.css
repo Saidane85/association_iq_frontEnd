@@ -1,0 +1,277 @@
+.session-details-container {
+  min-width: 600px;
+  max-width: 800px;
+  position: relative;
+  font-family: 'Tajawal', sans-serif;
+  padding: 16px;
+}
+
+.dialog-title {
+  display: flex;
+  align-items: center;
+  color: #2e7d32;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  
+  mat-icon {
+    margin-left: 8px;
+    color: #388e3c;
+  }
+}
+
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  
+  .loading-text {
+    margin-top: 16px;
+    color: #2e7d32;
+    font-weight: 500;
+  }
+}
+
+.session-info-card {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  border: 1px solid #e0e0e0;
+  
+  .info-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    
+    mat-icon {
+      margin-left: 8px;
+      color: #388e3c;
+    }
+    
+    h3 {
+      margin: 0;
+      color: #2e7d32;
+      font-size: 18px;
+    }
+  }
+  
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  
+  .info-item {
+    display: flex;
+    align-items: center;
+    
+    .info-label {
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      color: #616161;
+      margin-left: 8px;
+      
+      mat-icon {
+        font-size: 18px;
+        margin-left: 4px;
+        color: #757575;
+      }
+    }
+    
+    .info-value {
+      font-weight: 600;
+      color: #424242;
+    }
+  }
+}
+
+.edit-section {
+  margin-bottom: 20px;
+  
+  .section-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    
+    mat-icon {
+      margin-left: 8px;
+      color: #d32f2f;
+    }
+    
+    h3 {
+      margin: 0;
+      color: #d32f2f;
+      font-size: 18px;
+    }
+  }
+  
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  
+  .form-field {
+    width: 100%;
+  }
+  
+  .option-content {
+    display: flex;
+    align-items: center;
+    
+    mat-icon {
+      margin-left: 8px;
+      font-size: 20px;
+      color: #616161;
+    }
+    
+    .option-details {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+  
+  .room-meta {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: #757575;
+    margin-top: 4px;
+  }
+}
+
+.locked-notice {
+  background-color: #fff3e0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 20px;
+  border: 1px solid #ffe0b2;
+  
+  .notice-content {
+    display: flex;
+    align-items: center;
+    
+    mat-icon {
+      margin-left: 8px;
+      color: #ff6d00;
+    }
+    
+    span {
+      color: #e65100;
+      font-weight: 500;
+    }
+  }
+}
+
+.dialog-actions {
+  padding: 16px 0;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 16px;
+  
+  .cancel-btn {
+    margin-left: 8px;
+  }
+  
+  .save-btn {
+    mat-icon {
+      margin-left: 8px;
+    }
+  }
+}
+
+/* Teacher type styles */
+.principal-teacher {
+  border-right: 3px solid #388e3c;
+}
+
+.replacement-teacher {
+  border-right: 3px solid #fb8c00;
+}
+
+.teacher-type-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 8px;
+  margin-top: 4px;
+}
+
+.principal-badge {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+}
+
+.replacement-badge {
+  background-color: #fff3e0;
+  color: #fb8c00;
+  border: 1px solid #ffe0b2;
+}
+
+/* Room type styles */
+.mosque-room {
+  border-right: 3px solid #5c6bc0;
+}
+
+.school-room {
+  border-right: 3px solid #26a69a;
+}
+
+.room-type-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 8px;
+  background-color: #f5f5f5;
+  color: #424242;
+}
+
+.mosque-badge {
+  background-color: #e8eaf6;
+  color: #3949ab;
+}
+
+.school-badge {
+  background-color: #e0f2f1;
+  color: #00897b;
+}
+
+.error-hint {
+  display: flex;
+  align-items: center;
+  color: #d32f2f;
+  
+  mat-icon {
+    font-size: 18px;
+    margin-left: 4px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bdbdbd;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9e9e9e;
+}

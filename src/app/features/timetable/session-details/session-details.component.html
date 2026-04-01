@@ -1,0 +1,172 @@
+<div class="session-details-container" dir="rtl">
+  <h2 mat-dialog-title class="dialog-title">
+    <mat-icon>event</mat-icon>
+    تفاصيل الحصة الدراسية
+  </h2>
+  
+  <div *ngIf="isSaving" class="loading-overlay">
+    <mat-spinner diameter="40" color="accent"></mat-spinner>
+    <p class="loading-text">جاري حفظ التغييرات...</p>
+  </div>
+  
+  <mat-dialog-content>
+    <div class="session-info-card">
+      <div class="info-header">
+        <mat-icon>info</mat-icon>
+        <h3>معلومات الفصل الدراسي</h3>
+      </div>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">
+            <mat-icon>class</mat-icon>
+            الفصل:
+          </span>
+          <span class="info-value">{{ data.session.className || data.session.classeName || 'غير معروف' }}</span>
+        </div>
+        <div *ngIf="data.session.categoryName" class="info-item">
+          <span class="info-label">
+            <mat-icon>category</mat-icon>
+            الفئة:
+          </span>
+          <span class="info-value">{{ data.session.categoryName }}</span>
+        </div>
+        <div *ngIf="data.session.classStudentCount" class="info-item">
+          <span class="info-label">
+            <mat-icon>people</mat-icon>
+            عدد الطلاب:
+          </span>
+          <span class="info-value">{{ data.session.classStudentCount }}</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="edit-section">
+      <div class="section-header">
+        <mat-icon>edit</mat-icon>
+        <h3>تعديل تفاصيل الحصة</h3>
+      </div>
+      
+      <div class="form-grid">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>اليوم</mat-label>
+          <mat-select [(ngModel)]="relocateRequest.newDay" 
+                      (selectionChange)="onDayChange($event.value)"
+                      [disabled]="data.isLocked">
+            <mat-option *ngFor="let day of data.days" [value]="day">
+              <div class="option-content">
+                <mat-icon>event</mat-icon>
+                {{ getDayName(day) }}
+              </div>
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>الوقت</mat-label>
+          <mat-select [(ngModel)]="relocateRequest.newTimeSlotId"
+                      (selectionChange)="onTimeSlotChange($event.value)"
+                      [disabled]="data.isLocked">
+            <mat-option *ngFor="let slot of data.timeSlots" [value]="slot.id">
+              <div class="option-content">
+                <mat-icon>schedule</mat-icon>
+                {{ slot.nameAr }} ({{ slot.startTime }}-{{ slot.endTime }})
+              </div>
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>القاعة</mat-label>
+          <mat-select [(ngModel)]="relocateRequest.newRoomId" 
+                      (selectionChange)="onRoomChange($event.value)" 
+                      [compareWith]="compareRoomIds"
+                      [disabled]="data.isLocked">
+            <ng-container *ngIf="getRoomTypes().length > 0; else allRooms">
+              <mat-optgroup *ngFor="let type of getRoomTypes()" [label]="getRoomTypeLabel(type)">
+                <mat-option *ngFor="let room of getRoomsByType(type)" [value]="room.id" 
+                          [ngClass]="{'mosque-room': room.type === 'MOSQUEE', 'school-room': room.type === 'ECOLE'}">
+                  <div class="option-content">
+                    <mat-icon>{{ room.type === 'MOSQUEE' ? 'mosque' : 'school' }}</mat-icon>
+                    <div class="option-details">
+                      <span>{{ room.libelle }}</span>
+                      <span class="room-meta">
+                        <span class="room-capacity">(السعة: {{ room.capacite || 'غير معروفة' }})</span>
+                        <span class="room-type-badge" [ngClass]="{'mosque-badge': room.type === 'MOSQUEE', 'school-badge': room.type === 'ECOLE'}">
+                          {{ room.type === 'MOSQUEE' ? 'مسجد' : 'مدرسة' }}
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </mat-option>
+              </mat-optgroup>
+            </ng-container>
+            
+            <ng-template #allRooms>
+              <mat-option *ngFor="let room of data.rooms" [value]="room.id">
+                <div class="option-content">
+                  <mat-icon>meeting_room</mat-icon>
+                  <div class="option-details">
+                    {{ room.libelle }} 
+                    <span class="room-capacity">(السعة: {{ room.capacite || 'غير معروفة' }})</span>
+                  </div>
+                </div>
+              </mat-option>
+            </ng-template>
+          </mat-select>
+        </mat-form-field>
+          
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>المعلم</mat-label>
+          <mat-select [(ngModel)]="editedSession.teacherId" 
+                      (selectionChange)="onTeacherChange($event.value)" 
+                      [disabled]="data.isLocked">
+            <mat-option [value]="null">
+              <div class="option-content">
+                <mat-icon>person_off</mat-icon>
+                غير معين
+              </div>
+            </mat-option>
+            <mat-option *ngFor="let teacher of data.teachers || []" [value]="teacher.id"
+                        [ngClass]="{'principal-teacher': teacher.typeProf === 'PRINCIPAL', 'replacement-teacher': teacher.typeProf === 'REMPLACANT'}">
+              <div class="option-content">
+                <mat-icon>person</mat-icon>
+                <div class="option-details">
+                  <span>{{ (teacher.nom || '') }} {{ (teacher.prenom || '') }}</span>
+                  <span *ngIf="teacher.typeProf" class="teacher-type-badge" 
+                        [ngClass]="{'principal-badge': teacher.typeProf === 'PRINCIPAL', 'replacement-badge': teacher.typeProf === 'REMPLACANT'}">
+                    {{ teacher.typeProf === 'PRINCIPAL' ? 'أساسي' : 'بديل' }}
+                  </span>
+                </div>
+              </div>
+            </mat-option>
+          </mat-select>
+          <mat-hint *ngIf="!(data.teachers?.length)" class="error-hint">
+            <mat-icon>warning</mat-icon>
+            تحذير: لم يتم تحميل بيانات المعلمين
+          </mat-hint>
+        </mat-form-field>
+      </div>
+    </div>
+    
+    <div *ngIf="data.isLocked" class="locked-notice">
+      <div class="notice-content">
+        <mat-icon>lock</mat-icon>
+        <span>الجدول مقفل حالياً ولا يمكن إجراء تعديلات</span>
+      </div>
+    </div>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-stroked-button (click)="cancel()" class="cancel-btn">
+      <mat-icon>close</mat-icon>
+      إلغاء
+    </button>
+    <button mat-raised-button color="primary" 
+            (click)="saveChanges()" 
+            [disabled]="data.isLocked || isSaving || !hasChangesValue"
+            class="save-btn">
+      <mat-icon>save</mat-icon>
+      حفظ التغييرات
+    </button>
+  </mat-dialog-actions>
+</div>

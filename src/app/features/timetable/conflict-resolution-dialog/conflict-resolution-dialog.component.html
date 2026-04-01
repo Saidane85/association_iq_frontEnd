@@ -1,0 +1,142 @@
+<!-- conflict-resolution-dialog.component.html -->
+<div class="conflict-dialog-container" dir="rtl">
+    <h2 mat-dialog-title>حل التعارضات</h2>
+    
+    <mat-dialog-content class="mat-typography">
+      <!-- Session Comparison -->
+      <div class="session-comparison">
+        <!-- Current Session -->
+        <div class="session-box current-session">
+          <h3><mat-icon>info</mat-icon> الحصة الحالية</h3>
+          <div class="session-details">
+            <div class="detail-item"><strong>الفصل:</strong> {{data.session.classeName || 'غير محدد'}}</div>
+            <div class="detail-item"><strong>اليوم:</strong> {{getDayName(data.session.day)}}</div>
+            <div class="detail-item"><strong>الوقت:</strong> {{getTimeSlotName(data.session.timeSlotId)}}</div>
+            <div class="detail-item">
+              <strong>القاعة:</strong> {{getRoomName(data.session.roomId)}}
+              <ng-container *ngIf="getRoomType(data.session.roomId)">
+                <span class="room-type-badge" 
+                    [ngClass]="{'mosque-badge': getRoomType(data.session.roomId) === 'MOSQUEE', 
+                              'school-badge': getRoomType(data.session.roomId) === 'ECOLE'}">
+                  {{getRoomType(data.session.roomId) === 'MOSQUEE' ? 'مسجد' : 'مدرسة'}}
+                </span>
+              </ng-container>
+            </div>
+            <div *ngIf="data.session.teacherName" class="detail-item">
+              <strong>المعلم:</strong> {{data.session.teacherName}}
+              <ng-container *ngIf="getTeacherType(data.session.teacherId)">
+                <span class="teacher-type-badge" 
+                    [ngClass]="{'principal-badge': getTeacherType(data.session.teacherId) === 'PRINCIPAL', 
+                              'replacement-badge': getTeacherType(data.session.teacherId) === 'REMPLACANT'}">
+                  {{getTeacherType(data.session.teacherId) === 'PRINCIPAL' ? 'أساسي' : 'بديل'}}
+                </span>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Arrow -->
+        <div class="comparison-arrow">
+          <mat-icon>arrow_forward</mat-icon>
+        </div>
+  
+        <!-- Desired Session -->
+        <div class="session-box desired-session">
+          <h3><mat-icon>edit</mat-icon> التغيير المطلوب</h3>
+          <div class="session-details">
+            <div class="detail-item"><strong>اليوم الجديد:</strong> {{getDayName(data.request.newDay)}}</div>
+            <div class="detail-item"><strong>الوقت الجديد:</strong> {{getTimeSlotName(data.request.newTimeSlotId)}}</div>
+            <div class="detail-item">
+              <strong>القاعة الجديدة:</strong> {{getRoomName(data.request.newRoomId)}}
+              <ng-container *ngIf="getRoomType(data.request.newRoomId)">
+                <span class="room-type-badge" 
+                    [ngClass]="{'mosque-badge': getRoomType(data.request.newRoomId) === 'MOSQUEE', 
+                              'school-badge': getRoomType(data.request.newRoomId) === 'ECOLE'}">
+                  {{getRoomType(data.request.newRoomId) === 'MOSQUEE' ? 'مسجد' : 'مدرسة'}}
+                </span>
+              </ng-container>
+            </div>
+            <div *ngIf="data.session.teacherName" class="detail-item">
+              <strong>المعلم:</strong> {{data.session.teacherName}}
+              <ng-container *ngIf="getTeacherType(data.session.teacherId)">
+                <span class="teacher-type-badge" 
+                    [ngClass]="{'principal-badge': getTeacherType(data.session.teacherId) === 'PRINCIPAL', 
+                              'replacement-badge': getTeacherType(data.session.teacherId) === 'REMPLACANT'}">
+                  {{getTeacherType(data.session.teacherId) === 'PRINCIPAL' ? 'أساسي' : 'بديل'}}
+                </span>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Conflicts List -->
+      <div class="conflicts-section">
+        <h3><mat-icon>warning</mat-icon> التعارضات المكتشفة ({{data.conflicts.length}})</h3>
+        <mat-accordion>
+          <mat-expansion-panel *ngFor="let type of getConflictTypes()" [expanded]="true">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <mat-icon [style.color]="getConflictTypeColor(type)">{{getConflictTypeIcon(type)}}</mat-icon>
+                {{getConflictTypeName(type)}}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            
+            <div *ngFor="let conflict of conflictsByType[type]" class="conflict-item">
+              {{getConflictDisplayMessage(conflict)}}
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+      </div>
+    
+   <!-- Alternatives Section -->
+<div class="alternatives-section" *ngIf="alternativeSlots.length > 0 && !conflictsByType['TEACHER_CONFLICT']">
+  <h3><mat-icon>compare_arrows</mat-icon> خيارات بديلة متاحة</h3>
+  <p>يمكنك اختيار أحد الخيارات التالية لتجنب التعارضات:</p>
+  <mat-radio-group [(ngModel)]="selectedAlternative" class="alternatives-list">
+    <mat-radio-button *ngFor="let slot of alternativeSlots" [value]="slot" class="alternative-option">
+      <div class="alternative-details">
+        <div class="detail-item"><strong>اليوم:</strong> {{getDayName(slot.newDay)}}</div>
+        <div class="detail-item"><strong>الوقت:</strong> {{getTimeSlotName(slot.newTimeSlotId)}}</div>
+        <div class="detail-item">
+          <strong>القاعة:</strong> {{getRoomName(slot.newRoomId)}}
+          <ng-container *ngIf="getRoomType(slot.newRoomId)">
+            <span class="room-type-badge" 
+                [ngClass]="{'mosque-badge': getRoomType(slot.newRoomId) === 'MOSQUEE', 
+                          'school-badge': getRoomType(slot.newRoomId) === 'ECOLE'}">
+              {{getRoomType(slot.newRoomId) === 'MOSQUEE' ? 'مسجد' : 'مدرسة'}}
+            </span>
+          </ng-container>
+        </div>
+      </div>
+    </mat-radio-button>
+  </mat-radio-group>
+  <button mat-raised-button 
+          color="primary" 
+          (click)="applyAlternative()" 
+          [disabled]="!selectedAlternative || applyingForce"
+          class="apply-alternative-btn">
+    <mat-spinner diameter="20" *ngIf="applyingForce"></mat-spinner>
+    <span *ngIf="!applyingForce">
+      <mat-icon>check_circle</mat-icon>
+      تطبيق الخيار المحدد
+    </span>
+  </button>
+</div>
+   
+    </mat-dialog-content>
+    
+    <!-- Dialog Actions -->
+    <mat-dialog-actions align="end">
+      <button mat-button (click)="cancel()" cdkFocusInitial>
+        <mat-icon>cancel</mat-icon> إلغاء
+      </button>
+      <button mat-raised-button color="warn" (click)="applyForce()" [disabled]="applyingForce">
+        <mat-spinner diameter="20" *ngIf="applyingForce"></mat-spinner>
+        <span *ngIf="!applyingForce">
+          <mat-icon>warning</mat-icon>
+          تطبيق بالقوة
+        </span>
+      </button>
+    </mat-dialog-actions>
+  </div>

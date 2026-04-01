@@ -1,0 +1,19 @@
+<!-- src/app/components/category-selection-dialog/category-selection-dialog.component.html -->
+<div class="dialog-container">
+  <h2 mat-dialog-title>إضافة مترشح إلى فئة</h2>
+  <mat-dialog-content>
+    <mat-progress-spinner *ngIf="isLoading" mode="indeterminate" diameter="40" class="spinner"></mat-progress-spinner>
+    <mat-form-field appearance="fill" style="width: 100%;" *ngIf="!isLoading">
+      <mat-label>اختر الفئة</mat-label>
+      <mat-select [(ngModel)]="selectedCategoryId" [disabled]="isLoading">
+        <mat-option *ngFor="let category of categories" [value]="category.id">
+          {{ category.libelle }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()" [disabled]="isLoading">إلغاء</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="isLoading || !selectedCategoryId">إضافة</button>
+  </mat-dialog-actions>
+</div>

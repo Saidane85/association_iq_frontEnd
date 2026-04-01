@@ -1,0 +1,669 @@
+:host {
+  display: block;
+  direction: rtl;
+}
+
+// Variables
+$primary-color: #388e3c;  // Islamic green
+$secondary-color: #82b185; // Lighter green
+$accent-color: #f0eab9;   // Soft cream
+$text-dark: #2c3e50;      // Dark blue-gray
+$islamic-pattern-overlay: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
+
+// Logo Section
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  background-color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10;
+
+  .logo {
+    height: 80px;
+    margin-bottom: 0.5rem;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  .logo-text {
+    font-family: "Amiri", serif;
+    color: $primary-color;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 1rem;
+    text-align: center;
+  }
+}
+
+// Hero Section
+.hero-section {
+  background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+  color: $accent-color;
+  padding: 6rem 2rem;
+  text-align: center;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: $islamic-pattern-overlay;
+    opacity: 0.1;
+    z-index: 1;
+  }
+
+  // Islamic arch decoration
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 60px;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='50' viewBox='0 0 100 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 50 C25 0, 75 0, 100 50 Z' fill='%23f0eab9' fill-opacity='0.1'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 100px 60px;
+  }
+
+  .hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+
+    // Quran icon
+    &::before {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 2rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f0eab9'%3E%3Cpath d='M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z'/%3E%3Cpath d='M13 7h-2v6h-3l4 4 4-4h-3z'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.8;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      font-family: "Amiri", serif;
+
+      &::after {
+        content: '';
+        display: block;
+        width: 100px;
+        height: 4px;
+        background: $accent-color;
+        margin: 1rem auto;
+        border-radius: 2px;
+      }
+    }
+
+    p {
+      font-size: 1.4rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.95;
+      line-height: 1.8;
+      font-family: "Noto Naskh Arabic", serif;
+    }
+
+    .quran-verse {
+      font-style: italic;
+      font-family: "Amiri", serif;
+      font-size: 1.6rem;
+      margin: 2rem 0;
+      padding: 1.5rem;
+      border-right: 4px solid $accent-color;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      position: relative;
+      
+      &::before {
+        content: '"';
+        font-size: 3rem;
+        position: absolute;
+        right: -0.5rem;
+        top: -1rem;
+        color: $accent-color;
+        opacity: 0.5;
+      }
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+
+      button {
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        font-family: "Noto Naskh Arabic", serif;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+          transition: 0.5s;
+        }
+
+        &:hover::before {
+          left: 100%;
+        }
+
+        &.primary-btn {
+          background-color: $accent-color;
+          color: $primary-color;
+          border: none;
+          font-weight: 600;
+
+          &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.2);
+          }
+        }
+
+        &.secondary-btn {
+          background-color: transparent;
+          color: $accent-color;
+          border: 2px solid $accent-color;
+
+          &:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.2);
+          }
+        }
+      }
+    }
+
+    // Scroll Down Arrow
+    .scroll-down-container {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+
+    .scroll-down-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      color: $accent-color;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      animation: bounce 2s infinite;
+      text-decoration: none;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(5px);
+      
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-10px);
+      }
+      60% {
+        transform: translateY(-5px);
+      }
+    }
+  }
+}
+
+// Features Section
+.features-section {
+  padding: 6rem 2rem;
+  background-color: $accent-color;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: $islamic-pattern-overlay;
+    opacity: 0.05;
+  }
+
+  // Add decorative Islamic arch pattern at the top
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='20' viewBox='0 0 40 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 C10 0, 30 0, 40 20 Z' fill='%23388e3c' fill-opacity='0.2'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 40px 30px;
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 4rem;
+    color: $text-dark;
+    font-family: "Amiri", serif;
+    position: relative;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: $primary-color;
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    .feature-card {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 2.5rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: $primary-color;
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+      }
+
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+
+        &::before {
+          transform: scaleX(1);
+        }
+      }
+
+      i {
+        font-size: 3rem;
+        color: $primary-color;
+        margin-bottom: 1.5rem;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: $text-dark;
+        font-family: "Amiri", serif;
+      }
+
+      p {
+        color: #555;
+        line-height: 1.7;
+        font-family: "Noto Naskh Arabic", serif;
+      }
+    }
+  }
+}
+
+// User Types Section
+.user-types-section {
+  padding: 6rem 2rem;
+  background: linear-gradient(135deg, lighten($primary-color, 40%), lighten($primary-color, 45%));
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: $islamic-pattern-overlay;
+    opacity: 0.05;
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 4rem;
+    color: $text-dark;
+    font-family: "Amiri", serif;
+    position: relative;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: $primary-color;
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+  }
+
+  .user-types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    .user-type-card {
+      padding: 2.5rem;
+      text-align: center;
+      background: white;
+      border-radius: 20px;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+
+      // Islamic pattern in background
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        width: 120px;
+        height: 120px;
+        background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 0 L120 60 L60 120 L0 60 Z' fill='%23388e3c' fill-opacity='0.05'/%3E%3C/svg%3E");
+        background-size: cover;
+        opacity: 0.5;
+        z-index: 0;
+      }
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, transparent 0%, rgba(56, 142, 60, 0.05) 100%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        z-index: 1;
+      }
+
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+
+        &::before {
+          opacity: 1;
+        }
+      }
+
+      i {
+        font-size: 3rem;
+        color: $primary-color;
+        margin-bottom: 1.5rem;
+        position: relative;
+        z-index: 2;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: $text-dark;
+        font-family: "Amiri", serif;
+        position: relative;
+        z-index: 2;
+      }
+
+      p {
+        color: #555;
+        line-height: 1.7;
+        font-family: "Noto Naskh Arabic", serif;
+        position: relative;
+        z-index: 2;
+      }
+    }
+  }
+}
+
+// Contact Section
+.contact-section {
+  padding: 6rem 2rem;
+  background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+  color: $accent-color;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: $islamic-pattern-overlay;
+    opacity: 0.1;
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 4rem;
+    font-family: "Amiri", serif;
+    position: relative;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: $accent-color;
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+  }
+
+  .contact-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      text-align: center;
+
+      .contact-item {
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        transition: transform 0.4s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+
+        // Islamic arch decoration
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: 15px;
+          background-image: url("data:image/svg+xml,%3Csvg width='30' height='15' viewBox='0 0 30 15' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 C7.5 15, 22.5 15, 30 0 Z' fill='%23f0eab9' fill-opacity='0.1'/%3E%3C/svg%3E");
+          background-repeat: repeat-x;
+          background-size: 30px 15px;
+        }
+
+        &:hover {
+          transform: translateY(-5px);
+          border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        i {
+          font-size: 2.5rem;
+          margin-bottom: 1.5rem;
+          color: $accent-color;
+        }
+
+        p {
+          font-size: 1.2rem;
+          opacity: 0.95;
+          line-height: 1.7;
+          font-family: "Noto Naskh Arabic", serif;
+        }
+      }
+    }
+  }
+}
+
+// Footer with Quranic verse
+.footer-verse {
+  background-color: darken($primary-color, 15%);
+  color: $accent-color;
+  text-align: center;
+  padding: 2rem;
+  font-family: "Amiri", serif;
+  font-style: italic;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: $islamic-pattern-overlay;
+    opacity: 0.05;
+  }
+
+  .verse-text {
+    font-size: 1.3rem;
+    max-width: 900px;
+    margin: 0 auto;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+  }
+
+  .verse-reference {
+    margin-top: 1rem;
+    opacity: 0.8;
+    font-size: 1rem;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .logo-container {
+    .logo {
+      height: 60px;
+    }
+    
+    .logo-text {
+      font-size: 1.2rem;
+    }
+  }
+
+  .hero-section {
+    padding: 4rem 1rem;
+
+    .hero-content {
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      p {
+        font-size: 1.2rem;
+      }
+
+      .quran-verse {
+        font-size: 1.3rem;
+        padding: 1rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        
+        button {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  .features-section,
+  .user-types-section,
+  .contact-section {
+    padding: 4rem 1rem;
+
+    h2 {
+      font-size: 2rem;
+    }
+  }
+
+  .features-grid,
+  .user-types-grid,
+  .contact-info {
+    gap: 2rem;
+  }
+
+  .footer-verse {
+    .verse-text {
+      font-size: 1.1rem;
+    }
+  }
+} 

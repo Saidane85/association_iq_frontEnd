@@ -1,0 +1,163 @@
+/* Import variables and themes */
+@import "./styles/variables";
+@import "./styles/admin-theme";
+
+/* Google Fonts - Arabic */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
+@import '~@angular/material/prebuilt-themes/indigo-pink.css';
+/* Material Theme Override */
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+
+body { 
+  direction: rtl; 
+  font-family: 'Noto Naskh Arabic', 'Cairo', Arial, sans-serif;
+  background-color: $background-color;
+  color: $text-color;
+  margin: 0;
+  padding: 0;
+}
+
+/* Font Styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Amiri', 'Cairo', serif;
+}
+
+/* Material Form Field Theming */
+.mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+  color: $primary-color !important;
+  opacity: 1 !important;
+}
+
+.mat-form-field.mat-focused .mat-form-field-label {
+  color: $primary-color !important;
+}
+
+.mat-form-field.mat-focused .mat-form-field-ripple {
+  background-color: $primary-color !important;
+}
+
+/* Material Button Theming */
+.mat-button.mat-primary, 
+.mat-raised-button.mat-primary, 
+.mat-fab.mat-primary, 
+.mat-mini-fab.mat-primary {
+  background-color: $primary-color;
+}
+
+.mat-button.mat-accent, 
+.mat-raised-button.mat-accent, 
+.mat-fab.mat-accent, 
+.mat-mini-fab.mat-accent {
+  background-color: $accent-color;
+  color: $text-dark;
+}
+
+/* Material Progress Spinner Theming */
+.mat-progress-spinner circle, .mat-spinner circle {
+  stroke: $primary-color;
+}
+
+/* Custom scroll bar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: lighten($primary-color, 50%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $primary-color;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: darken($primary-color, 10%);
+}
+
+/* Utility Classes */
+.text-primary {
+  color: $primary-color;
+}
+
+.text-secondary {
+  color: $secondary-color;
+}
+
+.text-accent {
+  color: $accent-color;
+}
+
+.bg-primary {
+  background-color: $primary-color;
+  color: white;
+}
+
+.bg-light-primary {
+  background-color: lighten($primary-color, 55%);
+}
+
+.border-primary {
+  border-color: $primary-color !important;
+}
+
+/* Card styles */
+.mat-card {
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-sm !important;
+  
+  &:hover {
+    box-shadow: $shadow-md !important;
+  }
+}
+
+/* RTL specific alignments */
+.mat-card-header-text {
+  margin: 0 16px !important;
+}
+
+/* Make sure Material icons are properly aligned in RTL */
+.mat-icon {
+  margin-left: 8px;
+  margin-right: 0;
+}
+
+/* Table styles */
+.mat-table {
+  width: 100%;
+}
+
+.mat-header-cell {
+  font-weight: 600;
+  color: $primary-color;
+}
+
+.mat-cell, .mat-footer-cell {
+  color: $text-color;
+}
+
+/* Override material theme accent colors */
+.mat-checkbox-checked.mat-accent .mat-checkbox-background, 
+.mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+  background-color: $primary-color;
+}
+
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+  border-color: $primary-color;
+}
+
+.mat-radio-button.mat-accent .mat-radio-inner-circle {
+  background-color: $primary-color;
+}
+
+.mat-slide-toggle.mat-checked .mat-slide-toggle-thumb {
+  background-color: $primary-color;
+}
+
+.mat-slide-toggle.mat-checked .mat-slide-toggle-bar {
+  background-color: rgba(56, 142, 60, 0.5);
+} 

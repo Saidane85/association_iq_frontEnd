@@ -1,0 +1,174 @@
+<div class="assignment-container" dir="rtl">
+  <div class="page-header">
+    <h2>تسجيل الطلاب</h2>
+    <button class="btn btn-secondary" (click)="refreshData()" [disabled]="loading">
+      <span class="material-icons">refresh</span>
+      تحديث البيانات
+    </button>
+  </div>
+
+  <!-- Registration Status Message -->
+  <div *ngIf="registrationMessage" class="alert" [ngClass]="registrationOpen ? 'alert-warning' : 'alert-success'">
+    {{ registrationMessage }}
+  </div>
+
+  <!-- Timetable Warning -->
+  <div *ngIf="!isTimetableAllowed" class="alert alert-danger">
+    لا يمكن إجراء التسجيل بسبب وجود جدول زمني للسنة الدراسية الحالية ({{ currentYear }}). يرجى حذف الجدول الزمني أو التواصل مع الإدارة.
+  </div>
+
+  <div *ngIf="loading && !operationInProgress" class="spinner-container">
+    <div class="spinner"></div>
+    <p class="spinner-message">جاري تحميل بيانات التسجيل...</p>
+  </div>
+
+  <div *ngIf="success" class="alert alert-success">
+    {{ success }}
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <!-- Assignment State Overview -->
+  <div class="card assignment-overview">
+    <h3 class="card-title">نظرة عامة على التسجيل للسنة الدراسية {{ currentYear }}</h3>
+    
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-label">إجمالي التسجيلات</span>
+        <span class="stat-value">{{ totalAssignments }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">التسجيلات الجديد</span>
+        <span class="stat-value pending">{{ pendingAssignmentsCount }}</span>
+      </div>
+      <div class="stat-item" *ngIf="lastAssignmentRun">
+        <span class="stat-label">آخر تشغيل تلقائي</span>
+        <span class="stat-value">{{ lastAssignmentRun | date:'dd/MM/yyyy HH:mm:ss' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pending Assignments List -->
+  <div class="card pending-assignments" *ngIf="pendingAssignmentsList.length > 0">
+    <h3 class="card-title">قائمة التسجيلات الجديد</h3>
+    <table class="pending-table">
+      <thead>
+        <tr>
+          <th>اسم المرشح</th>
+          <th>الفئة</th>
+          <th>الجنس</th>
+          <th>الحالة</th>
+          <th>السنة الدراسية</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let candidate of pendingAssignmentsList">
+          <td>{{ candidate.fullName }}</td>
+          <td>{{ candidate.category }}</td>
+          <td>{{ candidate.genre === 'HOMME' ? 'ذكر' : candidate.genre === 'FEMME' ? 'أنثى' : candidate.genre }}</td>
+          <td>{{ candidate.status === 'PENDING_ASSIGNMENT' ? 'جديد' : candidate.status }}</td>
+          <td>{{ candidate.academicYear }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Assignment Actions -->
+  <div class="assignment-actions">
+    <div class="action-card">
+      <div class="action-header">
+        <h3>
+          <span class="material-icons">start</span>
+          التسجيل التلقائي الكامل
+        </h3>
+        <p>تسجيل جميع الطلاب المستمرين والمرشحين تلقائياً</p>
+      </div>
+      <div class="action-content">
+        <ul class="assignment-details">
+          <li>تسجيل الطلاب المستمرين من السنة السابقة</li>
+          <li>تسجيل المرشحين الجدد </li>
+          <li>إنشاء فصول جديدة عند الحاجة</li>
+          <li>مراعاة القرارات اللجنة والترقيات</li>
+        </ul>
+   <button 
+    class="action-btn" 
+    (click)="completeAutoAssignment()"
+    [disabled]="!canRunCompleteAutoAssignment"
+    matTooltip="{{ !isTimetableAllowed ? 'التسجيل معطل بسبب وجود جدول زمني' : '' }}"
+>
+    <span *ngIf="operationInProgress" class="material-icons spinning">sync</span>
+    <span *ngIf="!operationInProgress" class="material-icons">start</span>
+    {{ operationInProgress ? 'جاري التسجيل...' : 'بدء التسجيل التلقائي الكامل' }}
+</button>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-header">
+        <h3>
+          <span class="material-icons">person_add</span>
+          تسجيل المرشحين الجدد
+        </h3>
+        <p>تسجيل المرشحين الجدد فقط</p>
+      </div>
+      <div class="action-content">
+        <ul class="action-features">
+          <li>تسجيل المرشحين في المستوى الأول</li>
+          <li>إنشاء فصول جديدة عند الحاجة</li>
+          <li>مراعاة الجنس والفئة العمرية</li>
+        </ul>
+       <button 
+    class="action-btn" 
+    (click)="assignPendingCandidates()"
+    [disabled]="!canRunAssignPendingCandidates"
+    matTooltip="{{ !isTimetableAllowed ? 'التسجيل معطل بسبب وجود جدول زمني' : '' }}"
+>
+    <span *ngIf="operationInProgress" class="material-icons spinning">sync</span>
+    <span *ngIf="!operationInProgress" class="material-icons">person_add</span>
+    {{ operationInProgress ? 'جاري التسجيل...' : 'تسجيل المرشحين الجدد' }}
+</button>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-header">
+        <h3>
+          <span class="material-icons">school</span>
+          تسجيل الطلاب المستمرين
+        </h3>
+        <p>تسجيل الطلاب المستمرين من السنة السابقة فقط</p>
+      </div>
+      <div class="action-content">
+        <ul class="action-features">
+          <li>ترقية الطلاب الناجحين</li>
+          <li>إعادة تسجيل الطلاب الراسبين</li>
+          <li>مراعاة قرارات اللجنة</li>
+          <li>استبعاد الطلاب المتخرجين</li>
+        </ul>
+       <button 
+    class="action-btn" 
+    (click)="assignContinuingStudents()"
+    [disabled]="!canRunAssignContinuingStudents"
+    matTooltip="{{ !isTimetableAllowed ? 'التسجيل معطل بسبب وجود جدول زمني' : '' }}"
+>
+    <span *ngIf="operationInProgress" class="material-icons spinning">sync</span>
+    <span *ngIf="!operationInProgress" class="material-icons">school</span>
+    {{ operationInProgress ? 'جاري التسجيل...' : 'تسجيل الطلاب المستمرين' }}
+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Warning Messages -->
+  <div class="warning-section">
+    <div class="alert alert-warning">
+      <strong>تنبيه:</strong> 
+      <ul>
+        <li>لا يمكن التراجع عن عملية التسجيل التلقائي بعد تنفيذها</li>
+        <li>سيتم إنشاء فصول جديدة تلقائياً عند الحاجة</li>
+      </ul>
+    </div>
+  </div>
+</div>

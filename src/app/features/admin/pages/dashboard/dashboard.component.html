@@ -1,0 +1,85 @@
+<div class="dashboard-content">
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <div class="welcome-card">
+      <div class="welcome-content">
+        <h1>مرحباً بك في لوحة التحكم</h1>
+        <p>السنة الدراسية الحالية: <strong>{{ currentAcademicYear$ | async }}</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Access Links -->
+  <div class="section-title">
+    <i class="material-icons">link</i>
+    <h2>الوصول السريع</h2>
+  </div>
+  
+  <div class="quick-links-container">
+    <div class="quick-link" *ngFor="let link of quickLinks" (click)="navigateTo(link.route)">
+      <i class="material-icons">{{ link.icon }}</i>
+      <span>{{ link.title }}</span>
+    </div>
+  </div>
+
+  <!-- Main Action Cards -->
+  <div class="section-title">
+    <i class="material-icons">dashboard</i>
+    <h2>الإجراءات الرئيسية</h2>
+  </div>
+  
+  <div class="action-cards-container">
+    <div class="action-card" *ngFor="let card of actionCards" (click)="navigateTo(card.route)">
+      <div class="action-card-icon" [style.background-color]="card.color">
+        <i class="material-icons">{{ card.icon }}</i>
+      </div>
+      <div class="action-card-content">
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.description }}</p>
+      </div>
+      <div class="action-card-arrow">
+        <i class="material-icons">arrow_back</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- System Management -->
+  <div class="section-title">
+    <i class="material-icons">settings</i>
+    <h2>إدارة النظام</h2>
+  </div>
+  
+  <div class="system-modules-container">
+    <div class="system-module" *ngFor="let module of systemModules" (click)="navigateTo(module.route)">
+      <div class="system-module-icon">
+        <i class="material-icons">{{ module.icon }}</i>
+      </div>
+      <div class="system-module-title">
+        {{ module.title }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Help & Resources -->
+  <div class="help-section">
+    <div class="help-card">
+      <div class="help-icon">
+        <i class="material-icons">help_outline</i>
+      </div>
+      <div class="help-content">
+        <h3>تحتاج مساعدة؟</h3>
+        <p>يمكنك الاطلاع على دليل المستخدم أو التواصل مع الدعم الفني</p>
+        <div class="help-actions">
+          <button class="help-button">
+            <i class="material-icons">menu_book</i>
+            دليل المستخدم
+          </button>
+          <button class="help-button">
+            <i class="material-icons">support_agent</i>
+            الدعم الفني
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,522 @@
+// Color variables based on your palette
+$primary-green: #388e3c;
+$light-green: #8bc34a;
+$yellow-green: #dce775;
+$light-yellow: #fff59d;
+$white: #ffffff;
+$light-bg: #f8fbf8;
+$border-color: rgba(56, 142, 60, 0.15);
+$text-dark: #333333;
+$text-medium: #555555;
+$text-light: #777777;
+
+// General styles
+.selector-container {
+  font-family: 'Roboto', 'Segoe UI', sans-serif;
+  direction: rtl;
+  background-color: $light-bg;
+  padding: 1.5rem;
+  color: $text-dark;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+// Enhanced Header
+.header {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: $white;
+  border-radius: 12px;
+  border-right: 4px solid $primary-green;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: $primary-green;
+    margin: 0 0 0.5rem 0;
+  }
+  
+  .subtitle {
+    color: $text-medium;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+// Loading State
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 0;
+  background-color: $white;
+  border-radius: 12px;
+  border: 1px solid $border-color;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  
+  p {
+    margin-top: 1rem;
+    color: $primary-green;
+    font-weight: 500;
+  }
+  
+  ::ng-deep .mat-progress-spinner circle {
+    stroke: $primary-green;
+  }
+}
+
+// Year Selection
+.year-selection {
+  margin-bottom: 2rem;
+  
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $primary-green;
+    margin: 0 0 1.25rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    
+    mat-icon {
+      color: $primary-green;
+    }
+  }
+  
+  .years-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    
+    .mat-card {
+      padding: 0;
+      border-radius: 12px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: 1px solid $border-color;
+      background-color: $white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      
+      &:hover {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transform: translateY(-3px);
+        border-color: $light-green;
+      }
+      
+      &.selected {
+        border-color: $primary-green;
+        border-width: 2px;
+        background-color: rgba(56, 142, 60, 0.03);
+      }
+      
+      &.current {
+        border-right: 4px solid $light-green;
+        background-color: rgba(220, 231, 117, 0.05);
+        
+        &.selected {
+          border-right: 4px solid $primary-green;
+          background-color: rgba(56, 142, 60, 0.05);
+        }
+      }
+      
+      .mat-card-content {
+        padding: 1.25rem;
+        
+        .year-content {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          
+          h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: $text-dark;
+          }
+          
+          .year-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            background-color: $light-green;
+            color: $white;
+            padding: 0.35rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            
+            mat-icon {
+              font-size: 1rem;
+              height: 1rem;
+              width: 1rem;
+              line-height: 1rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Timetable Display
+.timetable-display {
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background-color: $white;
+    border-radius: 12px;
+    border-right: 4px solid $primary-green;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $primary-green;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      mat-icon {
+        color: $primary-green;
+      }
+    }
+    
+    .header-actions {
+      button {
+        background-color: $primary-green;
+        border-radius: 8px;
+        padding: 0 1.25rem;
+        height: 40px;
+        
+        &:hover:not([disabled]) {
+          background-color: darken($primary-green, 5%);
+          box-shadow: 0 4px 12px rgba(56, 142, 60, 0.2);
+        }
+        
+        &[disabled] {
+          background-color: rgba(0, 0, 0, 0.12);
+        }
+        
+        // Fix for icon alignment
+        mat-icon {
+          vertical-align: middle;
+          margin-right: 0.5rem;
+          margin-top: -2px; // Adjust icon position
+        }
+      }
+    }
+  }
+  
+  // Timetable Card
+  .timetable-card {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    border: 1px solid $border-color;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    background-color: $white;
+    
+    .mat-card-header {
+      background-color: rgba(220, 231, 117, 0.1);
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid $border-color;
+      display: flex;
+      align-items: center;
+      
+      ::ng-deep .mat-card-header-text {
+        margin: 0;
+        flex: 1;
+      }
+      
+      .mat-card-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: $primary-green;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        mat-icon {
+          color: $primary-green;
+        }
+      }
+      
+      .mat-card-subtitle {
+        margin: 0.25rem 0 0 0;
+        color: $text-medium;
+      }
+      
+      .status-badge {
+        .mat-chip {
+          font-size: 0.8rem;
+          min-height: 28px;
+          padding: 0 0.75rem;
+          border-radius: 14px;
+          font-weight: 500;
+          
+          &.mat-primary {
+            background-color: $primary-green;
+          }
+          
+          &.mat-accent {
+            background-color: $light-green;
+          }
+          
+          &.mat-warn {
+            background-color: #f44336;
+          }
+        }
+      }
+    }
+    
+    .mat-card-content {
+      padding: 1.25rem 1.5rem;
+      
+      .timetable-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        
+        .info-item {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.6rem 0.8rem;
+          background-color: rgba(56, 142, 60, 0.05);
+          border-radius: 8px;
+          border-right: 3px solid $light-green;
+          
+          mat-icon {
+            color: $primary-green;
+            font-size: 1.25rem;
+            height: 1.25rem;
+            width: 1.25rem;
+            line-height: 1.25rem;
+          }
+          
+          span {
+            font-weight: 500;
+            color: $text-dark;
+          }
+        }
+      }
+    }
+    
+    .mat-card-actions {
+      padding: 0.75rem 1.5rem 1.25rem;
+      background-color: rgba(0, 0, 0, 0.01);
+      
+      button {
+        margin-right: 0.5rem;
+        border-radius: 8px;
+        
+        // Fix for icon alignment in buttons
+        mat-icon {
+          vertical-align: middle;
+          margin-right: 0.25rem;
+          margin-top: -2px; // Adjust icon position
+        }
+        
+        &.mat-button {
+          border: 1px solid rgba(56, 142, 60, 0.3);
+          color: $primary-green;
+          
+          &:hover {
+            background-color: rgba(56, 142, 60, 0.05);
+          }
+        }
+        
+        &.mat-raised-button.mat-accent {
+          background-color: $light-green;
+          
+          &:hover:not([disabled]) {
+            background-color: darken($light-green, 5%);
+            box-shadow: 0 4px 12px rgba(139, 195, 74, 0.2);
+          }
+        }
+      }
+    }
+  }
+  
+  // Empty State
+  .no-timetable {
+    .empty-state {
+      background-color: $white;
+      border-radius: 12px;
+      border: 1px solid $border-color;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      
+      mat-icon {
+        font-size: 3rem;
+        height: 3rem;
+        width: 3rem;
+        color: $light-green;
+        margin-bottom: 1rem;
+      }
+      
+      h3 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.25rem;
+        color: $text-dark;
+      }
+      
+      p {
+        margin: 0 0 1.5rem 0;
+        color: $text-medium;
+      }
+      
+      .create-button {
+        background-color: $primary-green;
+        border-radius: 8px;
+        height: 44px;
+        
+        &:hover:not([disabled]) {
+          background-color: darken($primary-green, 5%);
+          box-shadow: 0 4px 12px rgba(56, 142, 60, 0.2);
+        }
+        
+        // Fix for icon alignment
+        .button-icon {
+          vertical-align: middle;
+          margin-right: 0.5rem;
+          margin-top: -2px; // Adjust icon position
+        }
+      }
+    }
+  }
+  
+  // Unscheduled Classes
+  .unscheduled-classes {
+    margin-top: 2rem;
+    
+    .section-header {
+      margin-bottom: 1rem;
+      padding: 1.25rem 1.5rem;
+      background-color: $white;
+      border-radius: 12px;
+      border-right: 4px solid $light-yellow;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      
+      h2 {
+        color: darken($light-yellow, 30%);
+        
+        mat-icon {
+          color: darken($light-yellow, 30%);
+        }
+      }
+    }
+    
+    .unscheduled-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 245, 157, 0.5);
+      background-color: $white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      
+      .mat-card-content {
+        padding: 1.25rem 1.5rem;
+        
+        p {
+          margin: 0 0 1rem 0;
+          color: darken($light-yellow, 50%);
+          font-weight: 500;
+          padding: 0.75rem 1rem;
+          background-color: rgba(255, 245, 157, 0.1);
+          border-radius: 8px;
+          border-right: 3px solid $light-yellow;
+        }
+        
+        ul {
+          margin: 0;
+          padding-right: 1.5rem;
+          padding-left: 0;
+          
+          li {
+            margin-bottom: 0.75rem;
+            color: $text-dark;
+            padding: 0.5rem 0.75rem;
+            background-color: rgba(255, 245, 157, 0.05);
+            border-radius: 6px;
+            border-right: 2px solid rgba(255, 245, 157, 0.5);
+            
+            &:last-child {
+              margin-bottom: 0;
+            }
+          }
+        }
+      }
+      
+      .mat-card-actions {
+        padding: 0.75rem 1.5rem 1.25rem;
+        background-color: rgba(0, 0, 0, 0.01);
+        
+        button {
+          background-color: $primary-green;
+          border-radius: 8px;
+          
+          &:hover:not([disabled]) {
+            background-color: darken($primary-green, 5%);
+            box-shadow: 0 4px 12px rgba(56, 142, 60, 0.2);
+          }
+          
+          // Fix for icon alignment
+          mat-icon {
+            vertical-align: middle;
+            margin-right: 0.5rem;
+            margin-top: -2px; // Adjust icon position
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .selector-container {
+    padding: 1rem;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 1rem;
+  }
+  
+  .years-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important;
+  }
+  
+  .timetable-info {
+    flex-direction: column;
+    gap: 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .selector-container {
+    padding: 0.75rem;
+  }
+  
+  .header {
+    padding: 1rem;
+  }
+  
+  .header h1 {
+    font-size: 1.25rem;
+  }
+  
+  .years-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

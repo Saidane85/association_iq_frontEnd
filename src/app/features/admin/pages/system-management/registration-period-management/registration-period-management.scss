@@ -1,0 +1,201 @@
+.registration-period-container {
+  padding: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+  font-family: 'Poppins', sans-serif;
+  .mat-mdc-raised-button.mat-primary {
+    --mdc-protected-button-container-color: #3fb553;
+    --mdc-protected-button-label-text-color: #fff;
+}
+  .header-card {
+    background: white;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #4CAF50;
+    margin-bottom: 32px;
+
+    mat-card-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    mat-card-subtitle {
+      color: #666;
+      font-size: 14px;
+    }
+  }
+
+  .status-card, .action-card, .notes-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 24px;
+    border: 1px solid #eee;
+
+    mat-card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+  }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 6px;
+      background: #f9f9f9;
+
+      .status-icon {
+        color: #666;
+        font-size: 24px;
+
+        &.active {
+          color: #4CAF50;
+        }
+
+        &.inactive {
+          color: #f44336;
+        }
+      }
+
+      .status-details {
+        strong {
+          display: block;
+          color: #555;
+          font-size: 14px;
+        }
+
+        .status-value {
+          color: #333;
+          font-size: 15px;
+          font-weight: 500;
+        }
+
+        .status-day {
+          color: #777;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+
+  .period-form, .extend-form {
+    mat-form-field {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+
+      button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+    }
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+
+    .note-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 6px;
+
+      &.info {
+        background: #e8f5e9;
+        border-left: 3px solid #4CAF50;
+      }
+
+      &.warning {
+        background: #fff8e1;
+        border-left: 3px solid #ffc107;
+      }
+
+      .note-icon {
+        color: #4CAF50;
+        margin-top: 2px;
+      }
+
+      .note-content {
+        h4 {
+          margin: 0 0 4px 0;
+          color: #333;
+          font-size: 15px;
+        }
+
+        p {
+          margin: 0;
+          color: #666;
+          font-size: 14px;
+        }
+      }
+    }
+  }
+
+  .loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+
+    .loading-content {
+      text-align: center;
+      color: #333;
+
+      h3 {
+        margin: 16px 0 8px;
+        font-size: 18px;
+      }
+
+      p {
+        margin: 0;
+        color: #666;
+      }
+    }
+  }
+
+  // Responsive adjustments
+  @media (max-width: 768px) {
+    padding: 16px;
+
+    .status-grid, .notes-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+      justify-content: center !important;
+    }
+  }
+}

@@ -1,0 +1,85 @@
+<div class="level-management">
+  <div class="loading-overlay" *ngIf="isLoading">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+  
+  <div class="content-container">
+    <h2>إدارة المستويات</h2>
+
+    <!-- Level Form -->
+    <form [formGroup]="levelForm" (ngSubmit)="onSubmit()" class="level-form">
+      <mat-form-field appearance="fill">
+        <mat-label>اسم المستوى</mat-label>
+        <input matInput formControlName="libelle" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>الترتيب</mat-label>
+        <input matInput type="number" formControlName="ordre" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>الفئة</mat-label>
+        <mat-select formControlName="category" required>
+          <mat-option *ngFor="let cat of categories" [value]="cat">
+            {{cat.libelle}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-checkbox formControlName="isTerminal">هل هو المستوى النهائي؟</mat-checkbox>
+
+      <button mat-raised-button color="primary" type="submit" [disabled]="levelForm.invalid || isLoading">
+        {{ isEditMode ? 'تحديث' : 'إضافة' }}
+      </button>
+      <button mat-button type="button" (click)="resetForm()" *ngIf="isEditMode">إلغاء</button>
+    </form>
+
+    <!-- Levels Table -->
+    <table mat-table [dataSource]="levels" class="mat-elevation-z8">
+
+      <!-- Libelle Column -->
+      <ng-container matColumnDef="libelle">
+        <th mat-header-cell *matHeaderCellDef>اسم المستوى</th>
+        <td mat-cell *matCellDef="let level">{{level.libelle}}</td>
+      </ng-container>
+
+      <!-- Ordre Column -->
+      <ng-container matColumnDef="ordre">
+        <th mat-header-cell *matHeaderCellDef>الترتيب</th>
+        <td mat-cell *matCellDef="let level">{{level.ordre}}</td>
+      </ng-container>
+
+      <!-- Category Column -->
+      <ng-container matColumnDef="category">
+        <th mat-header-cell *matHeaderCellDef>الفئة</th>
+        <td mat-cell *matCellDef="let level">{{level.category?.libelle}}</td>
+      </ng-container>
+
+      <!-- IsTerminal Column -->
+      <ng-container matColumnDef="isTerminal">
+        <th mat-header-cell *matHeaderCellDef>نهائي؟</th>
+        <td mat-cell *matCellDef="let level">
+          <mat-icon color="primary" *ngIf="level.isTerminal">check</mat-icon>
+          <mat-icon color="warn" *ngIf="!level.isTerminal">close</mat-icon>
+        </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>إجراءات</th>
+        <td mat-cell *matCellDef="let level">
+          <button mat-icon-button color="accent" (click)="editLevel(level)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteLevel(level.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="['libelle', 'ordre', 'category', 'isTerminal', 'actions']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['libelle', 'ordre', 'category', 'isTerminal', 'actions'];"></tr>
+    </table>
+  </div>
+</div> 

@@ -1,0 +1,15 @@
+h2 {
+    margin-top: 0;
+    color: rgba(0, 0, 0, 0.87);
+  }
+  
+  p {
+    margin-bottom: 0;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 1.5;
+  }
+  
+  mat-dialog-actions {
+    padding: 16px 0 0;
+  }
+  

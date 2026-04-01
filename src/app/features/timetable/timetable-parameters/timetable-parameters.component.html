@@ -1,0 +1,114 @@
+<div class="dialog-container">
+  <h2 mat-dialog-title class="dialog-header">
+    <mat-icon>settings</mat-icon>
+    إعدادات القيود الزمنية
+  </h2>
+
+  <mat-dialog-content>
+    <div class="category-select">
+      <mat-form-field appearance="outline">
+        <mat-label>اختر الفئة</mat-label>
+        <mat-select [(value)]="selectedCategoryId" (selectionChange)="onCategoryChange($event.value)">
+          <mat-option *ngFor="let category of categories" [value]="category.id">
+            {{ category.libelle }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="restrictions-container">
+      <mat-tab-group class="restrictions-tabs" dynamicHeight>
+        <!-- Days Tab -->
+        <mat-tab label="الأيام">
+          <div class="restrictions-list">
+            <div *ngFor="let day of daysOfWeek" class="restriction-item">
+              <mat-slide-toggle
+                [checked]="getPendingValue('days', day)"
+                (change)="toggleDayRestriction(day)"
+                color="primary">
+                <div class="toggle-content">
+                  <mat-icon>event</mat-icon>
+                  {{ day | dayTranslate }}
+                </div>
+              </mat-slide-toggle>
+            </div>
+          </div>
+        </mat-tab>
+        
+        <!-- Times Tab -->
+        <mat-tab label="الأوقات">
+          <div class="restrictions-list">
+            <div *ngFor="let slot of timeSlots" class="restriction-item">
+              <mat-slide-toggle
+                [checked]="getPendingValue('timeSlots', slot.id)"
+                (change)="toggleTimeSlotRestriction(slot.id)"
+                color="primary">
+                <div class="toggle-content">
+                  <mat-icon>schedule</mat-icon>
+                  {{ slot.nameAr }} ({{ slot.startTime }} - {{ slot.endTime }})
+                </div>
+              </mat-slide-toggle>
+            </div>
+          </div>
+        </mat-tab>
+        
+        <!-- Rooms Tab -->
+        <mat-tab label="القاعات">
+          <div class="restrictions-list">
+       
+            <div *ngFor="let room of rooms" class="restriction-item">
+  <mat-slide-toggle
+    [checked]="getPendingValue('rooms', room.id)"
+    (change)="toggleRoomRestriction(room.id)"
+    color="primary">
+    <div class="toggle-content">
+      <mat-icon>{{ getRoomIcon(room) }}</mat-icon>
+      <div class="room-info">
+        <span class="room-name">{{ room.libelle }}</span>
+        <span class="room-meta">
+ <span class="room-type">
+            {{ room.type === 'MOSQUEE' ? 'مسجد' : 'مدرسة' }} <!-- Affiche مسجد ou مدرسة -->
+          </span>          <span class="room-capacity">(السعة: {{ room.capacite || 'غير معروفة' }})</span>
+        </span>
+      </div>
+    </div>
+  </mat-slide-toggle>
+</div>
+        
+
+</div>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="dialog-actions">
+    <button mat-stroked-button (click)="dialogRef.close()" class="action-btn close-btn">
+      <mat-icon>close</mat-icon>
+      إغلاق
+    </button>
+    <button mat-button (click)="resetAllRestrictions()" class="action-btn reset-btn">
+      <mat-icon>restart_alt</mat-icon>
+      إعادة تعيين
+    </button>
+    <button mat-button (click)="cancelChanges()" class="action-btn cancel-btn">
+      <mat-icon>cancel</mat-icon>
+      إلغاء
+    </button>
+    <button mat-raised-button 
+            color="primary" 
+            (click)="saveChanges()" 
+            [disabled]="!hasPendingChanges"
+            class="action-btn save-btn">
+      <mat-icon>save</mat-icon>
+      حفظ
+    </button>
+    <button mat-raised-button 
+            color="accent" 
+            (click)="generateTimetable()"
+            class="action-btn generate-btn">
+      <mat-icon>autorenew</mat-icon>
+      إنشاء الجدول
+    </button>
+  </mat-dialog-actions>
+</div>

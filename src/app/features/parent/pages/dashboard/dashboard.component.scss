@@ -1,0 +1,1196 @@
+/* Parent Dashboard SCSS - Matching Candidate Style */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@300;400;500;700&family=Tajawal:wght@300;400;500;700&display=swap');
+
+/* Color Palette */
+$primary-color: #2e7d32; /* Darker green */
+$secondary-color: #689f38; /* Medium green */
+$accent-color: #9ccc65; /* Light green */
+$light-accent: #c5e1a5; /* Very light green */
+$background-color: #f5f5f6; /* Light gray background */
+$text-color: #2d3436; /* Dark gray for text */
+$light-text: #636e72; /* Light gray for text */
+$white: #ffffff;
+$border-color: #dfe6e9; /* Light border color */
+
+/* Main container */
+.parent-dashboard {
+  min-height: 100vh;
+  background: $background-color;
+  font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+  color: $text-color;
+  direction: rtl;
+}
+.header-spacer {
+  height: 2rem; // Adjust this value as needed
+}
+/* Header */
+.dashboard-header {
+  background-color: $white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  .quran-icon {
+    font-size: 2.5rem;
+    color: $primary-color;
+  }
+
+  .app-title {
+    font-size: 1.8rem;
+    font-family: 'Amiri', serif;
+    color: $primary-color;
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .app-subtitle {
+    font-size: 1rem;
+    color: $light-text;
+    margin: 0;
+  }
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+
+  .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: $primary-color;
+    color: $white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  .user-name {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .logout-button {
+    background-color: $accent-color;
+    color: $text-color;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &:hover {
+      background-color: darken($accent-color, 10%);
+    }
+  }
+}
+
+/* Dashboard content */
+.dashboard-content {
+  max-width: 1400px;
+  margin: 2rem auto;
+  margin-top: 5rem;
+  padding: 0 2rem;
+}
+
+/* Tabs */
+.tabs-container {
+  margin-bottom: 2rem;
+  background: $white;
+  border-radius: 10px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid $border-color;
+  padding: 0 1.5rem;
+}
+
+.tab-button {
+  background: transparent;
+  color: $light-text;
+  border: none;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s ease;
+  margin: 0 0.5rem;
+
+  &.active-tab {
+    color: $primary-color;
+    font-weight: 600;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background-color: $primary-color;
+      border-radius: 3px 3px 0 0;
+    }
+  }
+
+  &:hover:not(.active-tab) {
+    color: $secondary-color;
+    background-color: rgba($accent-color, 0.1);
+  }
+}
+
+.tab-content {
+  padding: 2rem;
+  min-height: 500px;
+}
+
+/* Common Section Styles */
+.section-title {
+  font-size: 1.75rem;
+  font-family: 'Amiri', serif;
+  color: $primary-color;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 0.5rem;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 80px;
+    height: 3px;
+    background-color: $accent-color;
+    border-radius: 3px;
+  }
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: $light-text;
+  margin-bottom: 2rem;
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: $white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba($primary-color, 0.2);
+    border-radius: 50%;
+    border-top-color: $primary-color;
+    animation: spin 1s linear infinite;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: $light-text;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Add Child Section */
+.add-child-section {
+  .child-register-form {
+    background: $white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .form-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid $border-color;
+
+    h4 {
+      font-size: 1.25rem;
+      color: $primary-color;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-right: 1rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 5px;
+        height: 20px;
+        background-color: $accent-color;
+        border-radius: 3px;
+      }
+    }
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: $primary-color;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid $border-color;
+      border-radius: 6px;
+      font-family: inherit;
+      transition: all 0.3s ease;
+
+      &:focus {
+        outline: none;
+        border-color: $accent-color;
+        box-shadow: 0 0 0 3px rgba($accent-color, 0.2);
+      }
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-hint.error {
+      color: #f44336;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+
+    button {
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &.submit-button {
+        background-color: $primary-color;
+        color: $white;
+        border: none;
+
+        &:hover {
+          background-color: darken($primary-color, 8%);
+        }
+
+        &:disabled {
+          background-color: $border-color;
+          cursor: not-allowed;
+        }
+      }
+
+      &.cancel-button {
+        background-color: $white;
+        color: $text-color;
+        border: 1px solid $border-color;
+
+        &:hover {
+          background-color: darken($white, 5%);
+        }
+      }
+    }
+  }
+
+  .error-message, .success-message {
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .error-message {
+    background-color: rgba(#f44336, 0.1);
+    color: #f44336;
+  }
+
+  .success-message {
+    background-color: rgba($primary-color, 0.1);
+    color: $primary-color;
+  }
+}
+
+/* My Children Section */
+.children-section {
+  .children-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .child-card {
+    background: $white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-right: 4px solid $accent-color;
+  }
+
+  .child-info {
+    margin-bottom: 1.5rem;
+
+    .child-name {
+      font-size: 1.25rem;
+      color: $primary-color;
+      margin-bottom: 0.5rem;
+    }
+
+    .child-username, .child-status {
+      color: $light-text;
+      font-size: 0.9rem;
+    }
+  }
+
+  .child-actions {
+    display: flex;
+    gap: 1rem;
+
+    button {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &.edit-button {
+        background-color: $white;
+        color: $primary-color;
+        border: 1px solid $primary-color;
+
+        &:hover {
+          background-color: rgba($primary-color, 0.1);
+        }
+      }
+
+      &.submit-button {
+        background-color: $primary-color;
+        color: $white;
+        border: none;
+
+        &:hover {
+          background-color: darken($primary-color, 8%);
+        }
+      }
+    }
+  }
+
+  .child-edit-form {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid $border-color;
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: $primary-color;
+      }
+
+      input {
+        width: 100%;
+        padding: 0.5rem 1rem;
+        border: 1px solid $border-color;
+        border-radius: 6px;
+        font-family: inherit;
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1rem;
+
+      button {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &.submit-button {
+          background-color: $primary-color;
+          color: $white;
+          border: none;
+
+          &:hover {
+            background-color: darken($primary-color, 8%);
+          }
+        }
+
+        &.cancel-button {
+          background-color: $white;
+          color: $text-color;
+          border: 1px solid $border-color;
+
+          &:hover {
+            background-color: darken($white, 5%);
+          }
+        }
+      }
+    }
+  }
+
+  .no-children {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 2rem;
+    background-color: rgba($light-accent, 0.3);
+    border-radius: 10px;
+
+    .empty-icon {
+      font-size: 3.5rem;
+      color: $accent-color;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: $light-text;
+    }
+  }
+}
+
+/* Children Results Section */
+.results-section {
+  .results-filters {
+    margin-bottom: 2rem;
+    background: $white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+    .filter-controls {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+
+      .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        .filter-label {
+          font-weight: 600;
+          color: $primary-color;
+        }
+
+        .filter-select {
+          padding: 0.6rem 1rem;
+          border: 1px solid $border-color;
+          border-radius: 6px;
+          background-color: $white;
+          font-family: inherit;
+          min-width: 200px;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+  .class-results-list {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .class-result-card {
+    background: $white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-right: 4px solid $accent-color;
+
+    .class-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid $border-color;
+
+      .class-info {
+        .class-name {
+          font-size: 1.25rem;
+          color: $primary-color;
+          margin-bottom: 0.5rem;
+        }
+
+        .class-semester {
+          color: $light-text;
+          font-size: 0.9rem;
+        }
+
+        .class-average {
+          margin-top: 0.5rem;
+          font-size: 0.9rem;
+
+          .average-label {
+            color: $light-text;
+          }
+
+          .average-value {
+            color: $primary-color;
+            font-weight: 600;
+          }
+        }
+      }
+
+      .jury-decision-card {
+        background: rgba($secondary-color, 0.1);
+        padding: 1rem;
+        border-radius: 8px;
+        min-width: 200px;
+
+        .decision-status {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 0.5rem;
+          border-radius: 6px;
+
+          &.passed {
+            background: rgba($primary-color, 0.1);
+            color: $primary-color;
+          }
+
+          &.failed {
+            background: rgba(#f44336, 0.1);
+            color: #f44336;
+          }
+
+          .decision-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+
+            .decision-icon {
+              margin-left: 0.5rem;
+            }
+          }
+
+          .decision-value {
+            font-weight: 600;
+          }
+        }
+
+        .jury-comments {
+          margin-top: 0.5rem;
+          font-size: 0.9rem;
+          color: $light-text;
+        }
+      }
+    }
+
+    .exams-section {
+      .exams-title {
+        font-size: 1.1rem;
+        color: $primary-color;
+        margin-bottom: 1rem;
+      }
+
+      .exams-list {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .exam-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background: rgba($light-accent, 0.2);
+        border-radius: 8px;
+
+        .exam-info {
+          .exam-type {
+            font-weight: 500;
+          }
+
+          .exam-date {
+            font-size: 0.8rem;
+            color: $light-text;
+          }
+        }
+
+        .exam-score {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+
+          .score-display {
+            font-weight: 600;
+            color: $primary-color;
+          }
+
+          .appreciation {
+            font-size: 0.9rem;
+            color: $light-text;
+          }
+        }
+      }
+    }
+  }
+
+  .no-results {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 2rem;
+    background-color: rgba($light-accent, 0.3);
+    border-radius: 10px;
+
+    .empty-icon {
+      font-size: 3.5rem;
+      color: $accent-color;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: $light-text;
+    }
+  }
+}
+
+/* Children Schedule Section */
+.schedule-section {
+  .schedule-filters {
+    margin-bottom: 2rem;
+    background: $white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+    .filter-controls {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+
+      .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        .filter-label {
+          font-weight: 600;
+          color: $primary-color;
+        }
+
+        .filter-select {
+          padding: 0.6rem 1rem;
+          border: 1px solid $border-color;
+          border-radius: 6px;
+          background-color: $white;
+          font-family: inherit;
+          min-width: 200px;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr 2fr 1fr;
+    gap: 1px;
+    background-color: #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .schedule-grid-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr 2fr 1fr;
+    background-color: $primary-color;
+    color: $white;
+    font-weight: 700;
+  }
+
+  .schedule-grid-header > div,
+  .schedule-grid-row > div {
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .schedule-grid-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr 2fr 1fr;
+    background-color: $white;
+    border: 1px solid #f5f5f5;
+  }
+
+  .day-badge {
+    background-color: $primary-color;
+    color: $white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+  }
+
+  .time-text,
+  .subject-cell,
+  .teacher-cell,
+  .room-cell {
+    font-size: 0.875rem;
+    color: $text-color;
+  }
+
+  .room-cell {
+    background: $light-accent;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+  }
+
+  .empty-schedule {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 2rem;
+    background-color: rgba($light-accent, 0.3);
+    border-radius: 10px;
+
+    .empty-icon {
+      font-size: 3.5rem;
+      color: $accent-color;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: $light-text;
+    }
+  }
+}
+
+/* Account Section */
+.account-section {
+  .account-tabs {
+    display: flex;
+    border-bottom: 1px solid $border-color;
+    margin-bottom: 1.5rem;
+
+    .account-tab-button {
+      background: transparent;
+      color: $light-text;
+      border: none;
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      position: relative;
+      transition: all 0.3s ease;
+
+      &.active {
+        color: $primary-color;
+        font-weight: 600;
+
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -1px;
+          right: 0;
+          left: 0;
+          height: 3px;
+          background-color: $primary-color;
+          border-radius: 3px 3px 0 0;
+        }
+      }
+
+      &:hover:not(.active) {
+        color: $secondary-color;
+        background-color: rgba($accent-color, 0.1);
+      }
+    }
+  }
+
+  .profile-section {
+    .profile-view {
+      .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+
+        .avatar {
+          width: 80px;
+          height: 80px;
+          border-radius: 50%;
+          background-color: $primary-color;
+          color: $white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 2rem;
+          font-weight: 700;
+        }
+
+        .profile-details {
+          .name {
+            font-size: 1.5rem;
+            color: $primary-color;
+            margin-bottom: 0.25rem;
+          }
+
+          .level {
+            color: $light-text;
+            font-size: 0.9rem;
+          }
+        }
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+
+        .info-item {
+          display: flex;
+          flex-direction: column;
+          padding: 1rem;
+          background: rgba($light-accent, 0.1);
+          border-radius: 8px;
+
+          label {
+            font-weight: 600;
+            color: $primary-color;
+            margin-bottom: 0.5rem;
+          }
+
+          p {
+            color: $text-color;
+          }
+
+          .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+
+            &.active {
+              background-color: rgba($primary-color, 0.1);
+              color: $primary-color;
+            }
+          }
+        }
+      }
+
+      .edit-button {
+        background-color: $primary-color;
+        color: $white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 6px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background-color: darken($primary-color, 8%);
+        }
+      }
+    }
+
+    .profile-edit {
+      form {
+        .form-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+          gap: 1.5rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+          margin-bottom: 1rem;
+
+          label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: $primary-color;
+          }
+
+          input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid $border-color;
+            border-radius: 6px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+
+            &:focus {
+              outline: none;
+              border-color: $accent-color;
+              box-shadow: 0 0 0 3px rgba($accent-color, 0.2);
+            }
+          }
+        }
+
+        .form-actions {
+          display: flex;
+          justify-content: flex-end;
+          gap: 1rem;
+
+          button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+
+            &.submit-button {
+              background-color: $primary-color;
+              color: $white;
+              border: none;
+
+              &:hover {
+                background-color: darken($primary-color, 8%);
+              }
+            }
+
+            &.cancel-button {
+              background-color: $white;
+              color: $text-color;
+              border: 1px solid $border-color;
+
+              &:hover {
+                background-color: darken($white, 5%);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .password-section {
+    .password-form {
+      max-width: 600px;
+      margin: 0 auto;
+
+      .form-group {
+        margin-bottom: 1.5rem;
+
+        label {
+          display: block;
+          margin-bottom: 0.5rem;
+          font-weight: 600;
+          color: $primary-color;
+        }
+
+        input {
+          width: 100%;
+          padding: 0.75rem;
+          border: 1px solid $border-color;
+          border-radius: 6px;
+          font-family: inherit;
+          transition: all 0.3s ease;
+
+          &:focus {
+            outline: none;
+            border-color: $accent-color;
+            box-shadow: 0 0 0 3px rgba($accent-color, 0.2);
+          }
+        }
+
+        .form-hint {
+          font-size: 0.8rem;
+          color: $light-text;
+          margin-top: 0.25rem;
+        }
+      }
+
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+
+        button {
+          padding: 0.75rem 1.5rem;
+          border-radius: 6px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.3s ease;
+
+          &.submit-button {
+            background-color: $primary-color;
+            color: $white;
+            border: none;
+
+            &:hover {
+              background-color: darken($primary-color, 8%);
+            }
+
+            &:disabled {
+              background-color: $border-color;
+              cursor: not-allowed;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .dashboard-content {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .profile-form .form-grid,
+  .profile-info-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 1rem;
+  }
+
+  .header-content {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .user-section {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .tabs {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
+  .tab-content {
+    padding: 1.5rem;
+  }
+
+  .class-result-card .class-header,
+  .profile-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .jury-decision-card {
+    width: 100%;
+  }
+
+  .filter-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 0.8rem !important;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .dashboard-content {
+    padding: 0 1rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .schedule-grid,
+  .schedule-grid-header {
+    grid-template-columns: 1fr !important;
+  }
+
+  .schedule-grid-header > div,
+  .schedule-grid-row > div {
+    text-align: center;
+  }
+}

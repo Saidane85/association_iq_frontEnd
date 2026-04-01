@@ -1,0 +1,717 @@
+/* Importing Google Fonts for Arabic typography */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@300;400;500;700&family=Tajawal:wght@300;400;500;700&display=swap');
+
+/* Color Palette */
+$primary-color: #2e7d32; /* Darker green */
+$secondary-color: #689f38; /* Medium green */
+$accent-color: #9ccc65; /* Light green */
+$light-accent: #c5e1a5; /* Very light green */
+$background-color: #f5f5f6; /* Light gray background */
+$text-color: #2d3436; /* Dark gray for text */
+$light-text: #636e72; /* Light gray for text */
+$white: #ffffff;
+$border-color: #dfe6e9; /* Light border color */
+
+/* Main container */
+.dashboard-wrapper {
+  min-height: 100vh;
+  background: $background-color;
+  font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+  color: $text-color;
+  direction: rtl;
+}
+
+/* Header */
+.dashboard-header {
+  background-color: $white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  .quran-icon {
+    font-size: 2.5rem;
+    color: $primary-color;
+  }
+
+  .app-title {
+    font-size: 1.8rem;
+    font-family: 'Amiri', serif;
+    color: $primary-color;
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .app-subtitle {
+    font-size: 1rem;
+    color: $light-text;
+    margin: 0;
+  }
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+
+  .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: $primary-color;
+    color: $white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  .user-name {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .logout-button {
+    background-color: $accent-color;
+    color: $text-color;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &:hover {
+      background-color: darken($accent-color, 10%);
+    }
+  }
+}
+
+/* Dashboard content */
+.dashboard-container {
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+/* Tabs */
+.main-tabs {
+  background: $white;
+  border-radius: 10px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  
+  .mat-tab-header {
+    border-bottom: 1px solid $border-color;
+  }
+  
+  .mat-tab-label {
+    min-width: 120px !important;
+    font-weight: 500;
+    color: $light-text;
+    opacity: 1 !important;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      color: $secondary-color;
+      background-color: rgba($accent-color, 0.1);
+    }
+    
+    &.mat-tab-label-active {
+      color: $primary-color;
+      font-weight: 600;
+    }
+  }
+  
+  .mat-ink-bar {
+    background-color: $primary-color !important;
+    height: 3px;
+  }
+}
+
+.tab-content-wrapper {
+  padding: 2rem;
+  min-height: 500px;
+}
+
+/* Common Section Styles */
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  
+  h2 {
+    font-size: 1.75rem;
+    font-family: 'Amiri', serif;
+    color: $primary-color;
+    margin: 0 0 0 1rem;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 0.5rem;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 80px;
+      height: 3px;
+      background-color: $accent-color;
+      border-radius: 3px;
+    }
+  }
+  
+  .section-icon {
+    color: $secondary-color;
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.subsection-title {
+  display: flex;
+  align-items: center;
+  color: $primary-color;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  
+  mat-icon {
+    margin-left: 0.5rem;
+    color: $secondary-color;
+  }
+}
+
+/* Loading State */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: $white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  p {
+    font-size: 1.1rem;
+    color: $light-text;
+    margin-top: 1rem;
+  }
+}
+
+/* Content Cards */
+.content-card {
+  background: $white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Form Fields */
+.mat-form-field {
+  width: 100%;
+  
+  &.full-width {
+    width: 100%;
+  }
+  
+  .mat-form-field-wrapper {
+    padding-bottom: 0;
+  }
+  
+  .mat-form-field-outline {
+    background: rgba($secondary-color, 0.05);
+    border-radius: 8px;
+  }
+  
+  .mat-form-field-outline-start,
+  .mat-form-field-outline-gap,
+  .mat-form-field-outline-end {
+    border-width: 1px !important;
+    border-color: rgba($primary-color, 0.1) !important;
+  }
+  
+  &.mat-form-field-appearance-outline.mat-focused {
+    .mat-form-field-outline-thick {
+      color: $primary-color;
+    }
+  }
+}
+
+/* Buttons */
+.mat-raised-button {
+  border-radius: 8px !important;
+  font-weight: 500;
+  transition: all 0.3s ease !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  &[color="primary"] {
+    background-color: $primary-color;
+    color: $white;
+    
+    &:hover {
+      background-color: darken($primary-color, 8%);
+    }
+  }
+  
+  &[color="warn"] {
+    background-color: #f44336;
+    color: $white;
+    
+    &:hover {
+      background-color: darken(#f44336, 8%);
+    }
+  }
+}
+
+/* Timetable Tab */
+.timetable-container {
+  .timetable-filters {
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .filter-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+    }
+  }
+  
+  .view-toggle {
+    margin: 1.5rem 0;
+    
+    .mat-button-toggle-group {
+      border-radius: 8px;
+      overflow: hidden;
+      border: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      
+      .mat-button-toggle {
+        border: none;
+        background: $white;
+        color: $text-color;
+        
+        &.mat-button-toggle-checked {
+          background: $primary-color;
+          color: $white;
+        }
+      }
+    }
+  }
+  
+  .timetable-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    
+    thead {
+      tr {
+        th {
+          background-color: $primary-color;
+          color: $white;
+          font-weight: 600;
+          padding: 1rem;
+          text-align: center;
+          
+          &:first-child {
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+          }
+          
+          &:last-child {
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+          }
+        }
+      }
+    }
+    
+    tbody {
+      tr {
+        td {
+          padding: 0;
+          background: $white;
+          
+          &:first-child {
+            font-weight: 600;
+            color: $primary-color;
+            padding: 1rem;
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+            background: rgba($secondary-color, 0.1);
+          }
+        }
+      }
+    }
+    
+    .session-card {
+      background: $white;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      border-right: 4px solid $secondary-color;
+      margin: 4px;
+      
+      .session-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        
+        .session-icon {
+          margin-left: 0.5rem;
+          color: $primary-color;
+        }
+        
+        .class-name {
+          font-weight: 600;
+          color: $primary-color;
+        }
+      }
+      
+      .session-details {
+        p {
+          display: flex;
+          align-items: center;
+          margin: 0.25rem 0;
+          font-size: 0.9rem;
+          
+          mat-icon {
+            margin-left: 0.5rem;
+            font-size: 18px;
+            color: $secondary-color;
+          }
+        }
+      }
+    }
+  }
+  
+  .no-timetable {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 2rem;
+    background-color: rgba($light-accent, 0.3);
+    border-radius: 10px;
+    
+    mat-icon {
+      font-size: 3.5rem;
+      color: $accent-color;
+    }
+    
+    h3 {
+      font-size: 1.3rem;
+      color: $primary-color;
+    }
+    
+    p {
+      font-size: 1rem;
+      color: $light-text;
+    }
+  }
+}
+
+/* Grades Tab */
+.grades-container {
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .students-table {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    
+    .mat-header-cell {
+      background-color: $primary-color;
+      color: $white;
+      font-weight: 600;
+    }
+    
+    .mat-cell {
+      .student-info {
+        display: flex;
+        align-items: center;
+        
+        .student-icon {
+          margin-left: 0.5rem;
+          color: $secondary-color;
+        }
+      }
+      
+      .score-field {
+        width: 120px;
+      }
+    }
+  }
+  
+  .actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+  }
+}
+
+/* Email Tab */
+.email-container {
+  .email-form {
+    .recipient-section, .form-section {
+      margin-bottom: 1.5rem;
+    }
+    
+    .class-selection {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 1rem 0;
+    }
+    
+    .recipient-preview {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      background-color: lighten($background-color, 2%);
+      border-radius: 8px;
+      border-right: 4px solid $secondary-color;
+      
+      .recipient-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        
+        .recipient-chip {
+          display: flex;
+          align-items: center;
+          background-color: lighten($secondary-color, 35%);
+          padding: 6px 12px;
+          border-radius: 16px;
+          font-size: 0.9rem;
+          
+          mat-icon {
+            margin-left: 5px;
+            font-size: 18px;
+          }
+        }
+      }
+    }
+    
+    .email-type-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+      
+      .mat-radio-button {
+        .mat-radio-label-content {
+          display: flex;
+          align-items: center;
+          padding: 8px 16px;
+          background: rgba($secondary-color, 0.1);
+          border-radius: 8px;
+          
+          mat-icon {
+            margin-left: 8px;
+          }
+        }
+      }
+    }
+    
+    .email-preview {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background-color: lighten($background-color, 2%);
+      border-radius: 8px;
+      border-right: 4px solid $secondary-color;
+      
+      .message-preview {
+        background-color: $white;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-top: 1rem;
+        white-space: pre-wrap;
+      }
+    }
+  }
+}
+
+/* Account Tab */
+.account-container {
+  .account-tabs {
+    .mat-tab-header {
+      border-bottom: 1px solid $border-color;
+    }
+    
+    .mat-tab-label {
+      min-width: 150px !important;
+    }
+    
+    .mat-ink-bar {
+      background-color: $primary-color !important;
+    }
+  }
+  
+  .profile-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    
+    .info-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      background: rgba($secondary-color, 0.05);
+      border-radius: 8px;
+      
+      mat-icon {
+        margin-left: 10px;
+        color: $secondary-color;
+      }
+      
+      strong {
+        margin-left: 8px;
+        color: $primary-color;
+      }
+    }
+  }
+  
+  .profile-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .password-form {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .dashboard-container {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .profile-form, 
+  .timetable-filters .filters,
+  .email-form .class-selection {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 1rem;
+    
+    .header-content {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    
+    .user-section {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+  
+  .dashboard-container {
+    padding: 0 1rem;
+  }
+  
+  .tab-content-wrapper {
+    padding: 1.5rem;
+  }
+  
+  .actions {
+    flex-direction: column;
+    
+    button {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .main-tabs .mat-tab-label {
+    min-width: auto !important;
+    padding: 0 12px !important;
+  }
+  
+  .timetable-table {
+    display: block;
+    overflow-x: auto;
+    
+    thead {
+      display: none;
+    }
+    
+    tbody tr {
+      display: block;
+      margin-bottom: 1rem;
+      background: $white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      
+      td {
+        display: block;
+        padding: 12px !important;
+        
+        &:first-child {
+          background: $primary-color !important;
+          color: $white !important;
+          border-radius: 8px 8px 0 0 !important;
+        }
+      }
+    }
+  }
+}

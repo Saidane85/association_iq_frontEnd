@@ -1,0 +1,32 @@
+<!-- src/app/dialogs/create-class-dialog/create-class-dialog.component.html -->
+<h2 mat-dialog-title>إنشاء فصل جديد</h2>
+<mat-dialog-content>
+  <form [formGroup]="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>اسم الفصل</mat-label>
+      <input matInput formControlName="libelle" placeholder="مثال: فصل أ">
+      <mat-error *ngIf="form.get('libelle')?.hasError('required')">اسم الفصل مطلوب</mat-error>
+      <mat-error *ngIf="form.get('libelle')?.hasError('minlength')">الاسم قصير جدًا</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>المستوى</mat-label>
+      <mat-select formControlName="levelId">
+        <mat-option *ngFor="let level of levels" [value]="level.id">{{ level.name }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('levelId')?.hasError('required')">المستوى مطلوب</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>الجنس</mat-label>
+      <mat-select formControlName="genre">
+        <mat-option value="">لا يوجد</mat-option>
+        <mat-option *ngFor="let genre of genres" [value]="genre">{{ genre }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">إلغاء</button>
+  <button mat-raised-button color="primary" [disabled]="form.invalid" (click)="submit()">إنشاء</button>
+</mat-dialog-actions>

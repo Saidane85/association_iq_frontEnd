@@ -1,0 +1,50 @@
+<mat-toolbar class="navbar">
+  <div class="navbar-left">
+    <button mat-icon-button (click)="toggleSidebar.emit()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span class="app-title">نظام إدارة الجداول الزمنية</span>
+  </div>
+
+  <div class="navbar-right">
+    <button mat-icon-button [matMenuTriggerFor]="notificationsMenu" class="notification-btn">
+      <mat-icon [matBadge]="5" matBadgeColor="warn">notifications</mat-icon>
+    </button>
+
+    <mat-menu #notificationsMenu="matMenu">
+      <div class="notification-header">
+        <h3>الإشعارات</h3>
+        <button mat-button color="primary">تم الكل</button>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="notification-item">
+        <mat-icon>info</mat-icon>
+        <div class="notification-content">
+          <div class="notification-title">تحديث جديد</div>
+          <div class="notification-time">منذ 5 دقائق</div>
+        </div>
+      </div>
+    </mat-menu>
+
+    <button mat-button [matMenuTriggerFor]="userMenu" class="user-menu-btn">
+      <div class="user-avatar">
+      </div>
+      <span class="user-name">
+      
+      </span>
+      <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item (click)="navigateToProfile()">
+        <mat-icon>person</mat-icon>
+        <span>الملف الشخصي</span>
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>exit_to_app</mat-icon>
+        <span>تسجيل الخروج</span>
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>

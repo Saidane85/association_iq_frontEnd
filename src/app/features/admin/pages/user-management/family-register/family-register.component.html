@@ -1,0 +1,235 @@
+<div class="admin-register-container">
+  <mat-card class="admin-register-card">
+    <mat-card-header>
+      <mat-card-title>تسجيل عائلة جديدة (بواسطة الإدارة)</mat-card-title>
+      <mat-card-subtitle>إنشاء حسابات لولي الأمر وأطفالهم</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="familyForm" (ngSubmit)="onSubmit()" class="admin-register-form" *ngIf="!showCredentials" novalidate>
+        <!-- Parent Information -->
+        <div class="form-section" formGroupName="parentInfo">
+          <h3 class="section-title">معلومات  ولي الأمر</h3>
+          
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>الاسم</mat-label>
+              <input matInput formControlName="nom" placeholder="أدخل الاسم">
+              <mat-error *ngIf="familyForm.get('parentInfo.nom')?.hasError('required')">
+                الاسم مطلوب
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>اللقب</mat-label>
+              <input matInput formControlName="prenom" placeholder="أدخل اللقب">
+              <mat-error *ngIf="familyForm.get('parentInfo.prenom')?.hasError('required')">
+                اللقب مطلوب
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+          <mat-form-field appearance="outline">
+  <mat-label>تاريخ الميلاد</mat-label>
+  <input matInput [matDatepicker]="parentPicker" formControlName="dateNaissance" [max]="maxDate">
+  <mat-datepicker-toggle matSuffix [for]="parentPicker"></mat-datepicker-toggle>
+  <mat-datepicker #parentPicker></mat-datepicker>
+  <mat-error *ngIf="familyForm.get('parentInfo.dateNaissance')?.hasError('required')">
+    تاريخ الميلاد مطلوب
+  </mat-error>
+  <mat-error *ngIf="familyForm.get('parentInfo.dateNaissance')?.hasError('minAge')">
+    يجب أن يكون عمر ولي الأمر {{minParentAge}} سنة على الأقل
+  </mat-error>
+</mat-form-field>
+
+          <mat-form-field appearance="outline">
+  <mat-label>رقم الهوية</mat-label>
+  <input matInput formControlName="cin" placeholder="أدخل رقم الهوية (8 أرقام)"
+         inputmode="numeric" maxlength="8">
+  <mat-error *ngIf="familyForm.get('parentInfo.cin')?.hasError('required')">
+    رقم الهوية مطلوب
+  </mat-error>
+  <mat-error *ngIf="familyForm.get('parentInfo.cin')?.hasError('pattern')">
+    يجب أن يكون رقم الهوية 8 أرقام
+  </mat-error>
+</mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>الجنس</mat-label>
+              <mat-select formControlName="genre">
+                <mat-option value="HOMME">ذكر</mat-option>
+                <mat-option value="FEMME">أنثى</mat-option>
+              </mat-select>
+              <mat-error *ngIf="familyForm.get('parentInfo.genre')?.hasError('required')">
+                الجنس مطلوب
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>البريد الإلكتروني</mat-label>
+              <input matInput formControlName="email" type="email" placeholder="أدخل البريد الإلكتروني">
+              <mat-error *ngIf="familyForm.get('parentInfo.email')?.hasError('required')">
+                البريد الإلكتروني مطلوب
+              </mat-error>
+              <mat-error *ngIf="familyForm.get('parentInfo.email')?.hasError('email')">
+                البريد الإلكتروني غير صالح
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+  <mat-label>رقم الهاتف</mat-label>
+  <input matInput formControlName="telephone" placeholder="أدخل رقم الهاتف (8 أرقام)"
+         inputmode="numeric" maxlength="8">
+  <mat-error *ngIf="familyForm.get('parentInfo.telephone')?.hasError('required')">
+    رقم الهاتف مطلوب
+  </mat-error>
+  <mat-error *ngIf="familyForm.get('parentInfo.telephone')?.hasError('pattern')">
+    يجب أن يكون رقم الهاتف 8 أرقام
+  </mat-error>
+</mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>العنوان</mat-label>
+            <textarea matInput formControlName="adresse" placeholder="أدخل العنوان"></textarea>
+          </mat-form-field>
+        </div>
+
+        <!-- Children Information -->
+        <div formArrayName="childrenInfo">
+          <div *ngFor="let childForm of childrenArray.controls; let i = index" class="form-section child-section" [formGroupName]="i">
+            <div class="section-header">
+              <h3 class="section-title">معلومات الطفل {{i + 1}}</h3>
+              <button mat-icon-button color="warn" type="button" (click)="removeChild(i)" *ngIf="childrenArray.length > 1">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+            
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>الاسم</mat-label>
+                <input matInput formControlName="nom" placeholder="أدخل الاسم">
+                <mat-error *ngIf="childForm.get('nom')?.hasError('required')">
+                  الاسم مطلوب
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>اللقب</mat-label>
+                <input matInput formControlName="prenom" placeholder="أدخل اللقب">
+                <mat-error *ngIf="childForm.get('prenom')?.hasError('required')">
+                  اللقب مطلوب
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+             <mat-form-field appearance="outline">
+  <mat-label>تاريخ الميلاد</mat-label>
+  <input matInput [matDatepicker]="childPicker" formControlName="dateNaissance" [max]="maxDate">
+  <mat-datepicker-toggle matSuffix [for]="childPicker"></mat-datepicker-toggle>
+  <mat-datepicker #childPicker></mat-datepicker>
+  <mat-error *ngIf="childForm.get('dateNaissance')?.hasError('required')">
+    تاريخ الميلاد مطلوب
+  </mat-error>
+  <mat-error *ngIf="childForm.get('dateNaissance')?.hasError('invalidChildAge')">
+    يجب أن يكون عمر الطفل بين {{minChildAge}} و 18 سنة
+  </mat-error>
+</mat-form-field>
+
+
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>الحالة العائلية</mat-label>
+                <mat-select formControlName="familyStatus">
+                  <mat-option value="NORMAL">أسرة عادية</mat-option>
+                  <mat-option value="ORPHAN">يتيم</mat-option>
+                  <mat-option value="SINGLE_PARENT">أسرة أحادية</mat-option>
+                  <mat-option value="LARGE_FAMILY">أسرة كبيرة</mat-option>
+                </mat-select>
+                <mat-error *ngIf="childForm.get('familyStatus')?.hasError('required')">
+                  الحالة العائلية مطلوبة
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>الحالة الصحية</mat-label>
+                <mat-select formControlName="medicalConditions">
+                  <mat-option value="NONE">لا توجد حالات صحية</mat-option>
+                  <mat-option value="CHRONIC">أمراض مزمنة</mat-option>
+                  <mat-option value="DISABILITY">إعاقة</mat-option>
+                  <mat-option value="ADHD">فرط حركة</mat-option>
+                    <mat-option value="AUTISM"> توحد/طيف توحد</mat-option>
+                
+                  <mat-option value="OTHER">أخرى</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>اختر الفئات</mat-label>
+              <mat-select formControlName="categoryIds" multiple>
+                <mat-option *ngFor="let category of categories" [value]="category.id">
+                  {{category.libelle}}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="childForm.get('categoryIds')?.hasError('required')">
+                يرجى اختيار فئة واحدة على الأقل
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>ملاحظات إضافية</mat-label>
+              <textarea matInput formControlName="additionalNotes" 
+                        placeholder="أضف أي ملاحظات إضافية"></textarea>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="add-child-button">
+          <button mat-raised-button color="accent" type="button" (click)="addChild()">
+            <mat-icon>add</mat-icon>
+            إضافة طفل آخر
+          </button>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="button" 
+                  [disabled]="isLoading" (click)="onSubmit()">
+            <span *ngIf="!isLoading">تسجيل العائلة</span>
+            <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+          </button>
+          <button mat-button type="button" (click)="resetForm()">
+            إعادة تعيين
+          </button>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" *ngIf="error">
+          {{error}}
+        </div>
+      </form>
+
+      <!-- Credentials Card (shown after successful registration) -->
+      <div *ngIf="showCredentials">
+        <app-credential-card 
+          [printableHtml]="credentialsHtml || ''" 
+          title="تم تسجيل العائلة بنجاح!" 
+          subtitle="يمكنك طباعة بطاقة الاعتماد أدناه وتسليمها للعائلة">
+          <button mat-raised-button color="accent" (click)="showCredentials = false; createForm()">
+            <mat-icon>add</mat-icon>
+            تسجيل عائلة جديدة
+          </button>
+        </app-credential-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

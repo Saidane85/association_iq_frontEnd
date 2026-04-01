@@ -1,0 +1,21 @@
+<div class="container">
+  <div class="page-header">
+    <h1>إدارة النظام</h1>
+  </div>
+
+  <div class="navigation-tabs">
+    <nav mat-tab-nav-bar [tabPanel]="tabPanel" mat-align-tabs="center" >
+      <a mat-tab-link *ngFor="let link of navLinks"
+         [routerLink]="link.path"
+         routerLinkActive #rla="routerLinkActive"
+         [active]="rla.isActive">
+        <mat-icon>{{link.icon}}</mat-icon> {{link.label}}
+      </a>
+    </nav>
+    <mat-tab-nav-panel #tabPanel>
+      <div class="tab-content">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-tab-nav-panel>
+  </div>
+</div> 

@@ -1,0 +1,21 @@
+<div class="app-container" [class.sidebar-collapsed]="!sidebarOpen">
+  <!-- Sidebar -->
+  <app-sidebar *ngIf="showSidebar" 
+               [isOpen]="sidebarOpen" 
+               (toggleSidebar)="toggleSidebar()">
+  </app-sidebar>
+
+  <!-- Main Content Area -->
+  <div class="main-content" [class.full-width]="!showSidebar">
+    <!-- Navbar -->
+    <app-navbar *ngIf="showSidebar" 
+                [sidebarOpen]="sidebarOpen" 
+                (toggleSidebar)="toggleSidebar()">
+    </app-navbar>
+
+    <!-- Page Content -->
+    <div class="content-wrapper">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

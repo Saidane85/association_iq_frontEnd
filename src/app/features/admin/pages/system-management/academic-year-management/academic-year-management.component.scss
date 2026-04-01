@@ -1,0 +1,267 @@
+// Variables de couleur
+$primary-color: #388e3c;
+$secondary-color: #8bc34a;
+$accent-color: #dce775;
+$warning-color: #fff59d;
+$error-color: #d32f2f;
+
+.academic-year-management {
+  font-family: 'Tajawal', sans-serif;
+  padding: 20px;
+  direction: rtl;
+
+  // Styles de la carte principale
+  .header-card {
+    background: rgba($primary-color, 0.05);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    
+    mat-card-header {
+      mat-card-title {
+        color: $primary-color;
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+      
+      mat-card-subtitle {
+        color: rgba($primary-color, 0.8);
+      }
+    }
+  }
+
+  // Overlay de confirmation
+  .confirmation-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    .confirmation-card {
+      padding: 24px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      
+      h3 {
+        color: $primary-color;
+        margin-bottom: 20px;
+      }
+      
+      .confirmation-actions {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 25px;
+        
+        .cancel-btn {
+          color: #666;
+          border: 1px solid #ddd;
+        }
+        
+        .confirm-btn {
+          background-color: $primary-color;
+          color: white;
+          &:hover {
+            background-color: darken($primary-color, 10%);
+          }
+        }
+      }
+    }
+  }
+
+  // Indicateur de chargement
+  .loading-overlay {
+    text-align: center;
+    padding: 20px;
+    
+    mat-progress-bar {
+      height: 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      .mat-progress-bar-fill {
+        background-color: $primary-color;
+      }
+    }
+    
+    p {
+      color: $primary-color;
+      margin-top: 10px;
+    }
+  }
+
+  // Section année actuelle
+  .current-year-card {
+    background: rgba($secondary-color, 0.1);
+    margin-bottom: 20px;
+    border-radius: 8px;
+    
+    .current-year-info {
+      padding: 15px;
+      
+      h3 {
+        color: $primary-color;
+        margin-bottom: 15px;
+      }
+      
+      .year-display {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        
+        .current-year-display {
+          font-size: 1.2rem;
+          margin: 0;
+          color: darken($primary-color, 10%);
+        }
+        
+        .year-status-badge {
+          padding: 4px 12px;
+          border-radius: 15px;
+          font-size: 0.8rem;
+          font-weight: bold;
+          
+          &.current {
+            background-color: $primary-color;
+            color: white;
+          }
+        }
+      }
+      
+      .admin-tips {
+        margin-top: 20px;
+        
+        .tip-card {
+          background: rgba($warning-color, 0.3);
+          border-right: 4px solid $accent-color;
+          border-radius: 8px;
+          
+          mat-card-header {
+            mat-card-title {
+              color: darken($primary-color, 15%);
+              font-size: 1rem;
+            }
+          }
+          
+          mat-card-content {
+            p {
+              color: #555;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              margin: 8px 0;
+              
+              mat-icon {
+                font-size: 18px;
+                width: 18px;
+                height: 18px;
+                color: $primary-color;
+              }
+            }
+          }
+        }
+      }
+      
+      .no-current-year {
+        color: #888;
+        text-align: center;
+        padding: 15px;
+      }
+    }
+  }
+
+  // Section nouvelle année
+  .new-year-card {
+    padding: 20px;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    
+    h3 {
+      color: $primary-color;
+      margin-bottom: 20px;
+    }
+    
+    .full-width {
+      width: 100%;
+      
+      .mat-form-field-outline {
+        color: rgba($primary-color, 0.2);
+      }
+      
+      .mat-form-field-label {
+        color: rgba($primary-color, 0.6);
+      }
+    }
+    
+    .form-error-message {
+      color: $error-color;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 15px 0;
+      padding: 10px;
+      background: rgba($error-color, 0.1);
+      border-radius: 4px;
+      border-right: 3px solid $error-color;
+    }
+    
+    .form-actions {
+      text-align: left;
+      margin-top: 20px;
+      
+      button {
+        padding: 0 30px;
+        font-weight: bold;
+        height: 42px;
+        &.mat-raised-button {
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+      }
+    }
+  }
+
+  // Séparateur
+  mat-divider {
+    margin: 25px 0;
+    border-top-color: rgba($primary-color, 0.2);
+  }
+}
+
+/* Responsive pour mobiles */
+@media (max-width: 768px) {
+  .academic-year-management {
+    padding: 10px;
+    
+    .header-card {
+      mat-card-header {
+        mat-card-title {
+          font-size: 1.3rem;
+        }
+      }
+    }
+    
+    .confirmation-card {
+      width: 95% !important;
+      padding: 16px !important;
+    }
+    
+    .current-year-display {
+      flex-direction: column;
+      align-items: flex-start !important;
+      gap: 8px !important;
+    }
+    
+    .new-year-card {
+      padding: 15px;
+    }
+  }
+}

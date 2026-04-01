@@ -1,0 +1,227 @@
+<div class="admin-register-container">
+  <mat-card class="admin-register-card">
+    <mat-card-header>
+      <mat-card-title>تسجيل عون إداري جديد</mat-card-title>
+      <mat-card-subtitle>إنشاء حساب لعون إداري جديد في النظام</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- Global Error Message with ARIA Live Region -->
+      <div role="alert" aria-live="assertive" class="error-message" *ngIf="error">
+        {{ error }}
+      </div>
+
+      <form
+        [formGroup]="registerForm"
+        (ngSubmit)="onSubmit()"
+        class="admin-register-form"
+        *ngIf="!showCredentials && !emailSent"
+      >
+        <!-- Personal Information -->
+        <div class="form-section">
+          <h3 class="section-title">المعلومات الشخصية</h3>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>الاسم</mat-label>
+              <input matInput formControlName="nom" placeholder="أدخل الاسم" />
+              <mat-error *ngIf="registerForm.get('nom')?.hasError('required')">
+                الاسم مطلوب
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>اللقب</mat-label>
+              <input matInput formControlName="prenom" placeholder="أدخل اللقب" />
+              <mat-error *ngIf="registerForm.get('prenom')?.hasError('required')">
+                اللقب مطلوب
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+         <mat-form-field appearance="outline">
+  <mat-label>تاريخ الميلاد</mat-label>
+  <input
+    matInput
+    [matDatepicker]="picker"
+    formControlName="dateNaissance"
+    [max]="maxDate"
+  />
+  <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker #picker></mat-datepicker>
+  <mat-error *ngIf="registerForm.get('dateNaissance')?.hasError('required')">
+    تاريخ الميلاد مطلوب
+  </mat-error>
+  <mat-error *ngIf="registerForm.get('dateNaissance')?.hasError('minAge')">
+    يجب أن يكون عمر الوكيل 18 سنة على الأقل
+  </mat-error>
+</mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>رقم الهوية</mat-label>
+ <input 
+    matInput 
+    formControlName="cin" 
+    placeholder="أدخل رقم الهوية (8 أرقام)"
+    inputmode="numeric"
+    maxlength="8"
+  >              <mat-error *ngIf="registerForm.get('cin')?.hasError('required')">
+                رقم الهوية مطلوب
+              </mat-error>
+              <mat-error
+                *ngIf="
+                  registerForm.get('cin')?.hasError('minlength') ||
+                  registerForm.get('cin')?.hasError('maxlength')
+                "
+              >
+                رقم الهوية يجب أن يكون بين 4 و 20 حرفًا
+              </mat-error>
+              <mat-error *ngIf="registerForm.get('cin')?.hasError('invalid')">
+                رقم الهوية غير صالح
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>الجنس</mat-label>
+              <mat-select formControlName="genre">
+                <mat-option [value]="genreEnum.HOMME">ذكر</mat-option>
+                <mat-option [value]="genreEnum.FEMME">أنثى</mat-option>
+              </mat-select>
+              <mat-error *ngIf="registerForm.get('genre')?.hasError('required')">
+                الجنس مطلوب
+              </mat-error>
+              <mat-error *ngIf="registerForm.get('genre')?.hasError('invalid')">
+                يجب تحديد الجنس
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="form-section">
+          <h3 class="section-title">معلومات الاتصال</h3>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>البريد الإلكتروني</mat-label>
+              <input
+                matInput
+                formControlName="email"
+                type="email"
+                placeholder="أدخل البريد الإلكتروني"
+              />
+              <mat-error *ngIf="registerForm.get('email')?.hasError('required')">
+                البريد الإلكتروني مطلوب
+              </mat-error>
+              <mat-error *ngIf="registerForm.get('email')?.hasError('email')">
+                البريد الإلكتروني غير صالح
+              </mat-error>
+              <mat-error *ngIf="registerForm.get('email')?.hasError('invalid')">
+                البريد الإلكتروني مسجل مسبقاً
+              </mat-error>
+            </mat-form-field>
+
+        <mat-form-field appearance="outline">
+  <mat-label>رقم الهاتف</mat-label>
+  <input 
+    matInput 
+    formControlName="telephone" 
+    placeholder="أدخل رقم الهاتف (8 أرقام)" 
+    inputmode="numeric"
+    maxlength="8"
+  />
+  <mat-error *ngIf="registerForm.get('telephone')?.hasError('required')">
+    رقم الهاتف مطلوب
+  </mat-error>
+  <mat-error *ngIf="registerForm.get('telephone')?.hasError('pattern')">
+    يجب أن يكون رقم الهاتف 8 أرقام
+  </mat-error>
+</mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>العنوان</mat-label>
+            <textarea matInput formControlName="adresse" placeholder="أدخل العنوان"></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>ملاحظات إضافية</mat-label>
+            <textarea
+              matInput
+              formControlName="additionalNotes"
+              placeholder="أضف أي ملاحظات إضافية"
+            ></textarea>
+          </mat-form-field>
+        </div>
+
+        <!-- Submit and Reset Buttons -->
+        <div class="form-actions">
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="isLoading"
+            aria-label="تسجيل العون الإداري"
+          >
+            <span *ngIf="!isLoading">تسجيل العون الإداري</span>
+            <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+          </button>
+          <button
+            mat-button
+            type="button"
+            (click)="resetForm()"
+            aria-label="إعادة تعيين النموذج"
+          >
+            إعادة تعيين
+          </button>
+        </div>
+      </form>
+
+      <!-- Email Sent Success Message -->
+      <div *ngIf="emailSent" class="success-container" role="alert" aria-live="polite">
+        <div class="success-icon">
+          <mat-icon aria-hidden="false" aria-label="نجاح">check_circle</mat-icon>
+        </div>
+        <h2>تم تسجيل العون الإداري بنجاح!</h2>
+        <p>
+          تم إرسال بريد إلكتروني إلى
+          <strong>{{ registerForm.get('email')?.value }}</strong>
+          مع تعليمات لتعيين كلمة المرور.
+        </p>
+        <div class="success-actions">
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="resetForm()"
+            aria-label="تسجيل عون إداري جديد"
+          >
+            <mat-icon aria-hidden="false" aria-label="إضافة">add</mat-icon>
+            تسجيل عون إداري جديد
+          </button>
+        </div>
+      </div>
+
+      <!-- Credentials Card -->
+      <div *ngIf="showCredentials" role="alert" aria-live="polite">
+        <app-credential-card
+          [printableHtml]="credentialsHtml || ''"
+          title="تم تسجيل العون الإداري بنجاح!"
+          subtitle="يمكنك طباعة بطاقة الاعتماد أدناه وتسليمها للعون الإداري"
+        >
+          <button
+            mat-raised-button
+            color="accent"
+            (click)="resetForm()"
+            aria-label="تسجيل عون إداري جديد"
+          >
+            <mat-icon aria-hidden="false" aria-label="إضافة">add</mat-icon>
+            تسجيل عون إداري جديد
+          </button>
+        </app-credential-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

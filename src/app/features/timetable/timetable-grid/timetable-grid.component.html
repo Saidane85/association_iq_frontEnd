@@ -1,0 +1,160 @@
+<div class="timetable-container">
+  
+  <!-- Filters -->
+  <div class="filters-container" *ngIf="!isLoading && !noTimetableFound">
+    <div class="filter-controls">
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>الفئة</mat-label>
+        <mat-select [(ngModel)]="selectedCategory" (selectionChange)="applyFilters()">
+          <mat-option [value]="">الكل</mat-option>
+          <mat-option *ngFor="let category of categories" [value]="category">{{ category }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>اليوم</mat-label>
+        <mat-select [(ngModel)]="selectedDay" (selectionChange)="applyFilters()">
+          <mat-option [value]="">الكل</mat-option>
+          <mat-option *ngFor="let day of sortedDays" [value]="day">{{ day | dayTranslate }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>المدرس</mat-label>
+        <mat-select [(ngModel)]="selectedTeacherId" (selectionChange)="applyFilters()">
+          <mat-option [value]="null">الكل</mat-option>
+          <mat-option *ngFor="let teacher of teachers" [value]="teacher.id">
+            {{ teacher.nom }} {{ teacher.prenom }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="action-buttons">
+      <button mat-raised-button (click)="resetFilters()">
+        <mat-icon>refresh</mat-icon>
+        إعادة تعيين الفلاتر
+      </button>
+
+      <button mat-raised-button (click)="toggleViewMode()">
+        <mat-icon>{{ viewMode === 'day' ? 'place' : 'today' }}</mat-icon>
+        {{ viewMode === 'day' ? 'عرض حسب القاعة' : 'عرض حسب اليوم' }}
+      </button>
+    </div>
+  </div>
+ 
+  <!-- Loading Indicator -->
+  <div class="loading-container" *ngIf="isLoading">
+    <mat-spinner color="primary"></mat-spinner>
+    <p>جاري تحميل الجدول الزمني...</p>
+  </div>
+
+  <!-- No Timetable Found Message -->
+  <div class="no-timetable-container" *ngIf="noTimetableFound">
+    <mat-icon color="warn" style="font-size: 48px; width: 48px; height: 48px;">warning</mat-icon>
+    <h2>لم يتم العثور على جدول زمني</h2>
+    <p>يرجى إنشاء جدول زمني جديد أو التحقق من اتصال قاعدة البيانات.</p>
+    <button mat-raised-button color="primary" (click)="generateNewTimetable()">
+      <mat-icon>add</mat-icon>
+      إنشاء جدول زمني جديد
+    </button>
+  </div>
+
+  <!-- Timetable Grid - Day View -->
+  <div class="timetable-responsive-wrapper" *ngIf="viewMode === 'day' && !isLoading && !noTimetableFound">
+    <div class="timetable-grid">
+      <div class="grid-header" style="background-color: #388e3c !important; color: white !important;">
+        <div class="header-cell time-header" style="background-color: #2e7d32 !important; color: white !important;">الوقت</div>
+        <div class="header-cell" style="background-color: #388e3c !important; color: white !important;" *ngFor="let day of sortedDays">
+          {{ day | dayTranslate }}
+        </div>
+      </div>
+
+      <div class="grid-row" *ngFor="let slot of timeSlots">
+        <div class="time-cell">{{ slot.nameAr }}</div>
+        <div class="grid-cell" *ngFor="let day of sortedDays">
+          <div class="session-card" 
+               *ngFor="let session of gridData[day + '-' + slot.id]"
+               (click)="openSessionDetails(session)"
+               [style.background-color]="getCategoryColors(session.categoryName).background"
+               [style.border-right-color]="getCategoryColors(session.categoryName).border"
+               [style.border-left-color]="getCategoryColors(session.categoryName).border">
+            <div class="session-header" [style.color]="getCategoryColors(session.categoryName).text">
+              {{ session.className || session.classeName || 'بدون فصل' }}
+            </div>
+            <div class="session-room">
+              <!-- Display room information safely -->
+              <ng-container *ngIf="session.roomType === 'MOSQUEE' && session.mosqueName">
+                {{ session.roomName }} - {{ session.mosqueName }}
+              </ng-container>
+              
+              <ng-container *ngIf="session.roomType !== 'MOSQUEE' || !session.mosqueName">
+                {{ session.roomName || 'بدون قاعة' }}
+                <span *ngIf="session.roomType === 'ECOLE'">(مدرسة)</span>
+              </ng-container>
+            </div>
+            <div class="session-teacher" *ngIf="session.teacherName">
+              {{ session.teacherName }}
+            </div>
+            <div class="category-badge" *ngIf="session.categoryName"
+                 [style.background-color]="getCategoryColors(session.categoryName).border + '33'"
+                 [style.color]="getCategoryColors(session.categoryName).text">
+              {{ session.categoryName }}
+            </div>
+            <div class="conflict-badge" *ngIf="session.hasConflicts">
+              <mat-icon>warning</mat-icon>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timetable Grid - Room View -->
+  <div class="timetable-responsive-wrapper" *ngIf="viewMode === 'room' && !isLoading && !noTimetableFound">
+    <div class="timetable-grid">
+      <div class="grid-header" style="background-color: #388e3c !important; color: white !important;">
+        <div class="header-cell time-header" style="background-color: #2e7d32 !important; color: white !important;">الوقت</div>
+        <div class="header-cell" style="background-color: #388e3c !important; color: white !important;" *ngFor="let room of rooms">
+          <ng-container *ngIf="isRoomMosque(room) && getMosqueName(room)">
+            {{ room.libelle }} - {{ getMosqueName(room) }}
+          </ng-container>
+          <ng-container *ngIf="!isRoomMosque(room) || !getMosqueName(room)">
+            {{ room.libelle }} <span *ngIf="isRoomSchool(room)">(مدرسة)</span>
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="grid-row" *ngFor="let slot of timeSlots">
+        <div class="time-cell">{{ slot.nameAr }}</div>
+        <div class="grid-cell" *ngFor="let room of rooms">
+          <div class="session-card" 
+               *ngFor="let session of gridData[room.id + '-' + slot.id]"
+               (click)="openSessionDetails(session)"
+               [style.background-color]="getCategoryColors(session.categoryName).background"
+               [style.border-right-color]="getCategoryColors(session.categoryName).border"
+               [style.border-left-color]="getCategoryColors(session.categoryName).border">
+            <div class="session-header" [style.color]="getCategoryColors(session.categoryName).text">
+              {{ session.className || session.classeName || 'بدون فصل' }}
+            </div>
+            <div class="session-day">
+              {{ session.day | dayTranslate }}
+            </div>
+            <div class="session-teacher" *ngIf="session.teacherName">
+              {{ session.teacherName }}
+            </div>
+            <div class="category-badge" *ngIf="session.categoryName"
+                 [style.background-color]="getCategoryColors(session.categoryName).border + '33'"
+                 [style.color]="getCategoryColors(session.categoryName).text">
+              {{ session.categoryName }}
+            </div>
+            <div class="conflict-badge" *ngIf="session.hasConflicts">
+              <mat-icon>warning</mat-icon>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  

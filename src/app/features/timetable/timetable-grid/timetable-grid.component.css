@@ -1,0 +1,459 @@
+/* Conteneur principal */
+.timetable-container {
+  -webkit-overflow-scrolling: touch !important;
+  overflow-x: hidden !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 20px;
+  min-height: calc(100vh - 64px);
+  background-color: #f5f7fa;
+  direction: rtl;
+}
+element.style {
+    color: rgba(0, 0, 0, 0.87);
+}
+
+
+/* Filtres */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  background: #f5f7fa;
+  padding: 16px;
+  z-index: 10;
+}
+
+.filters-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.filter-field {
+  min-width: 180px;
+  margin-right: 10px;
+}
+
+.filters {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Indicateur de chargement et message d'absence de données */
+.loading-container,
+.no-timetable-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 16px;
+}
+
+.loading-container p {
+  color: #666;
+  margin: 0;
+}
+
+.no-timetable-container {
+  text-align: center;
+  padding: 40px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.no-timetable-container h2 {
+  color: #333;
+  margin: 16px 0;
+}
+
+.no-timetable-container p {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+/* Grille de l'emploi du temps */
+.timetable-grid {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 100% !important;
+  margin-bottom: 20px;
+  display: table !important;
+  table-layout: fixed !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+.timetable-responsive-wrapper {
+  scrollbar-width: thin !important;
+  scrollbar-color: #8bc34a #f1f1f1 !important;
+  -webkit-overflow-scrolling: touch !important;
+  overflow-x: auto !important;
+  padding-bottom: 10px !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  display: block !important;
+  position: relative !important;
+  margin-bottom: 20px;
+}
+
+/* En-tête de la grille */
+.grid-header {
+  display: flex;
+  background: #388e3c !important;
+  color: white !important;
+  border-radius: 12px 12px 0 0;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 5 !important;
+  width: fit-content !important;
+  min-width: 100% !important;
+}
+
+.header-cell {
+  flex: 1;
+  padding: 16px;
+  text-align: center;
+  font-weight: 600;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 150px !important;
+  white-space: nowrap;
+  background-color: #388e3c !important;
+  color: white !important;
+}
+
+.time-header {
+  min-width: 120px !important;
+  width: 120px !important;
+  background: #2e7d32 !important;
+  border-radius: 12px 0 0 0;
+  position: sticky !important;
+  right: 0 !important;
+  z-index: 6 !important;
+}
+
+/* Lignes de la grille */
+.grid-row {
+  display: flex;
+  border-bottom: 1px solid #eee;
+  width: fit-content !important;
+  min-width: 100% !important;
+}
+
+.grid-row:last-child {
+  border-bottom: none;
+  border-radius: 0 0 12px 12px;
+}
+
+/* Cellules de temps */
+.time-cell {
+  min-width: 120px !important;
+  width: 120px !important;
+  padding: 16px;
+  background: #f5f7fa;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #eee;
+  position: sticky !important;
+  right: 0 !important;
+  z-index: 4 !important;
+}
+
+/* Cellules du planning */
+.grid-cell {
+  flex: 1;
+  min-height: 100px;
+  min-width: 150px !important;
+  padding: 8px;
+  border-left: 1px solid #eee;
+  position: relative;
+  background: white !important; 
+}
+.grid-cell:empty {
+  background: white !important; /* Explicitly set for empty cells */
+}
+.grid-cell:last-child {
+  background: white !important;
+}
+/* Cartes de session */
+.session-card {
+  background: white;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-right: 4px solid #8bc34a;
+  border-left: 4px solid #8bc34a;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.session-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Détails de la session */
+.session-header {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #388e3c;
+}
+
+.session-day {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.session-teacher {
+  font-size: 12px;
+  color: #666;
+}
+
+.session-room {
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+/* Badges */
+.category-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.conflict-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: #f44336;
+}
+
+/* Overlay de verrouillage */
+.locked-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  z-index: 1000;
+}
+
+.locked-overlay mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+}
+
+/* Action buttons */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-right: 10px;
+}
+
+button.mat-raised-button {
+  background-color: #388e3c !important;
+  color: white !important;
+  margin: 5px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+button.mat-raised-button:hover {
+  background-color: #2e7d32 !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8bc34a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #388e3c;
+}
+
+/* Change outline color to green when focused */
+.filters-container .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+  color: #388e3c !important;
+}
+
+/* Optional: Change label color when focused */
+.filters-container .mat-form-field-appearance-outline.mat-focused .mat-form-field-label {
+  color: #388e3c !important;
+}
+
+.session-card ng-star-inserted{
+  background-color: #5e718a;
+}
+
+/* Styles de glisser-déposer */
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 4px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  opacity: 0.8;
+  z-index: 1000;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+  background-color: rgba(0, 0, 0, 0.1);
+  border: 2px dashed #ccc;
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.grid-cell.cdk-drop-list-dragging {
+  background-color: rgba(0, 0, 0, 0.05);
+  border: 2px dashed #aaa;
+}
+
+.grid-cell.cdk-drop-list-receiving {
+  background-color: rgba(33, 150, 243, 0.1);
+  border: 2px dashed #0cdb51;
+}
+
+.grid-cell.cdk-drop-list-dragging .session-card:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .filters-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .filter-controls {
+    flex-direction: column;
+  }
+  
+  .filter-field {
+    width: 100%;
+    margin-right: 0;
+  }
+  
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+
+/* Print styles */
+@media print {
+  .timetable-container {
+    padding: 0;
+    overflow: visible;
+  }
+  
+  .filters-container, 
+  .action-buttons {
+    display: none;
+  }
+  
+  .timetable-grid {
+    box-shadow: none;
+    width: 100%;
+    overflow: visible;
+  }
+}
+
+/* Additional header styles for consistency */
+.timetable-responsive-wrapper[ng-reflect-ng-if="true"] .header-cell {
+  background-color: #388e3c !important;
+  color: white !important;
+}
+
+.timetable-responsive-wrapper[ng-reflect-ng-if="true"] .grid-header {
+  background-color: #388e3c !important;
+  color: white !important;
+}
+
+/* Style overrides specifically for room view mode */
+.timetable-responsive-wrapper:nth-child(5) .header-cell {
+  background-color: #388e3c !important;
+  color: white !important;
+}
+
+.timetable-responsive-wrapper:nth-child(5) .grid-header {
+  background-color: #388e3c !important;
+  color: white !important;
+}
+
+/* Room view mode specific grid */
+.timetable-responsive-wrapper + .timetable-responsive-wrapper .grid-header,
+.timetable-responsive-wrapper + .timetable-responsive-wrapper .header-cell {
+  background-color: #388e3c !important;
+  color: white !important;
+}
+
+/* Ensure all time headers have dark green background */
+.time-header {
+  background-color: #2e7d32 !important;
+  color: white !important;
+}
+
+/* Badge for room type */
+.room-type-badge {
+  display: inline-block;
+  font-size: 0.85em;
+  margin-right: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-weight: normal;
+}

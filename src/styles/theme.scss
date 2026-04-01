@@ -1,0 +1,130 @@
+// This file can be imported in your global styles to apply the green theme to Angular Material components
+
+@use '@angular/material' as mat;
+
+// Define the green palette
+$primary-palette: (
+  50: #e8f5e9,
+  100: #c8e6c9,
+  200: #a5d6a7,
+  300: #81c784,
+  400: #66bb6a,
+  500: #388e3c, // Primary color
+  600: #43a047,
+  700: #388e3c,
+  800: #2e7d32,
+  900: #1b5e20,
+  contrast: (
+    50: rgba(0, 0, 0, 0.87),
+    100: rgba(0, 0, 0, 0.87),
+    200: rgba(0, 0, 0, 0.87),
+    300: rgba(0, 0, 0, 0.87),
+    400: rgba(0, 0, 0, 0.87),
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  )
+);
+
+$accent-palette: (
+  50: #f9fbe7,
+  100: #f0f4c3,
+  200: #e6ee9c,
+  300: #dce775, // Accent color
+  400: #d4e157,
+  500: #cddc39,
+  600: #c0ca33,
+  700: #afb42b,
+  800: #9e9d24,
+  900: #827717,
+  contrast: (
+    50: rgba(0, 0, 0, 0.87),
+    100: rgba(0, 0, 0, 0.87),
+    200: rgba(0, 0, 0, 0.87),
+    300: rgba(0, 0, 0, 0.87),
+    400: rgba(0, 0, 0, 0.87),
+    500: rgba(0, 0, 0, 0.87),
+    600: rgba(0, 0, 0, 0.87),
+    700: rgba(0, 0, 0, 0.87),
+    800: white,
+    900: white,
+  )
+);
+
+$warn-palette: (
+  50: #fff3e0,
+  100: #ffe0b2,
+  200: #ffcc80,
+  300: #ffb74d,
+  400: #ffa726,
+  500: #ff9800,
+  600: #fb8c00,
+  700: #f57c00,
+  800: #ef6c00,
+  900: #e65100,
+  contrast: (
+    50: rgba(0, 0, 0, 0.87),
+    100: rgba(0, 0, 0, 0.87),
+    200: rgba(0, 0, 0, 0.87),
+    300: rgba(0, 0, 0, 0.87),
+    400: rgba(0, 0, 0, 0.87),
+    500: rgba(0, 0, 0, 0.87),
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  )
+);
+
+// Create the theme
+$primary: mat.define-palette($primary-palette, 500);
+$accent: mat.define-palette($accent-palette, 300);
+$warn: mat.define-palette($warn-palette, 500);
+
+$theme: mat.define-light-theme((
+  color: (
+    primary: $primary,
+    accent: $accent,
+    warn: $warn,
+  ),
+  typography: mat.define-typography-config(),
+  density: 0,
+));
+
+// Apply the theme to Angular Material
+@include mat.all-component-themes($theme);
+
+// Custom overrides for specific components
+.mat-mdc-card {
+  --mdc-elevated-card-container-color: #ffffff;
+}
+
+.mat-mdc-progress-spinner {
+  --mdc-circular-progress-active-indicator-color: #388e3c;
+}
+
+.mat-mdc-chip.mat-mdc-standard-chip.mat-primary {
+  --mdc-chip-elevated-container-color: #388e3c;
+  --mdc-chip-label-text-color: #ffffff;
+}
+
+.mat-mdc-chip.mat-mdc-standard-chip.mat-accent {
+  --mdc-chip-elevated-container-color: #8bc34a;
+  --mdc-chip-label-text-color: #ffffff;
+}
+
+.mat-mdc-raised-button.mat-primary {
+  --mdc-protected-button-container-color: #388e3c;
+  --mdc-protected-button-label-text-color: #ffffff;
+}
+
+.mat-mdc-raised-button.mat-accent {
+  --mdc-protected-button-container-color: #8bc34a;
+  --mdc-protected-button-label-text-color: #ffffff;
+}
+
+.mat-mdc-button.mat-primary {
+  --mdc-text-button-label-text-color: #388e3c;
+}

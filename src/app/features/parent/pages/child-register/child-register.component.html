@@ -1,0 +1,128 @@
+<div class="child-register-container">
+  <div class="child-register-card">
+    <div class="child-register-header">
+      <h2>تسجيل طفل جديد</h2>
+      <p>يرجى إدخال معلومات الطفل</p>
+    </div>
+
+    <form [formGroup]="childForm" (ngSubmit)="onSubmit()" class="child-register-form">
+      <!-- Basic Information -->
+      <div class="form-section">
+        <h3>المعلومات الأساسية</h3>
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>الاسم</mat-label>
+            <input matInput formControlName="prenom" required>
+            <mat-error *ngIf="childForm.get('prenom')?.hasError('required')">
+              الاسم مطلوب
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>اللقب</mat-label>
+            <input matInput formControlName="nom" required>
+            <mat-error *ngIf="childForm.get('nom')?.hasError('required')">
+              اللقب مطلوب
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>تاريخ الميلاد</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="dateNaissance" 
+                   [min]="minDate" [max]="maxDate" required>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="childForm.get('dateNaissance')?.hasError('required')">
+              تاريخ الميلاد مطلوب
+            </mat-error>
+            <mat-error *ngIf="!validateAge() && childForm.get('dateNaissance')?.dirty">
+              يجب أن يكون عمر الطفل بين 6 و 18 سنة
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>الفئات</mat-label>
+            <mat-select formControlName="categoryIds" multiple required>
+              <mat-option *ngFor="let category of categories" [value]="category.id">
+                {{category.libelle}}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="childForm.get('categoryIds')?.hasError('required')">
+              يجب اختيار فئة واحدة على الأقل
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Additional Information -->
+      <div class="form-section">
+        <h3>معلومات إضافية</h3>
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>الحالة العائلية</mat-label>
+            <mat-select formControlName="familyStatus" required>
+              <mat-option [value]="familyStatusEnum.NORMAL">أسرة عادية</mat-option>
+              <mat-option [value]="familyStatusEnum.ORPHAN">يتيم</mat-option>
+              <mat-option [value]="familyStatusEnum.SINGLE_PARENT">أسرة أحادية</mat-option>
+              <mat-option [value]="familyStatusEnum.DIVORCED_PARENTS">والدين منفصلين</mat-option>
+              <mat-option [value]="familyStatusEnum.OTHER">أخرى</mat-option>
+            </mat-select>
+            <mat-error *ngIf="childForm.get('familyStatus')?.hasError('required')">
+              الحالة العائلية مطلوبة
+            </mat-error>
+          </mat-form-field>
+        </div>
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>الحالة الصحية</mat-label>
+            <mat-select formControlName="medicalConditions">
+              <mat-option [value]="medicalConditionEnum.NONE">لا توجد حالات صحية</mat-option>
+              <mat-option [value]="medicalConditionEnum.CHRONIC">أمراض مزمنة</mat-option>
+              <mat-option [value]="medicalConditionEnum.DISABILITY">إعاقة</mat-option>
+              <mat-option [value]="medicalConditionEnum.ALLERGY">حساسية</mat-option>
+              <mat-option [value]="medicalConditionEnum.ADHD">اضطراب فرط الحركة ونقص الانتباه</mat-option>
+              <mat-option [value]="medicalConditionEnum.AUTISM">التوحد</mat-option>
+              <mat-option [value]="medicalConditionEnum.DYSLEXIA">عسر القراءة</mat-option>
+              <mat-option [value]="medicalConditionEnum.OTHER">أخرى</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>ملاحظات إضافية</mat-label>
+            <textarea matInput formControlName="additionalNotes" rows="3"></textarea>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Error and Success Messages -->
+      <div *ngIf="error" class="error-message">
+        {{ error }}
+      </div>
+      
+      <div *ngIf="success" class="success-message">
+        {{ success }}
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="childForm.invalid || isLoading">
+          <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+          <span *ngIf="!isLoading">تسجيل الطفل</span>
+        </button>
+        
+        <button mat-stroked-button type="button" routerLink="/dashboard/parent">
+          إلغاء
+        </button>
+      </div>
+    </form>
+  </div>
+</div> 

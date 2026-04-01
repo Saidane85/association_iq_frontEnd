@@ -1,0 +1,42 @@
+<h2 mat-dialog-title>
+  <mat-icon>swap_horiz</mat-icon>
+  {{ data.transferType === TransferType.WITHIN_LEVEL ? 'نقل الطالب' : 'ترقية الطالب' }}
+</h2>
+<mat-dialog-content>
+  <div class="student-info">
+    <div class="student-name">
+      <strong>الطالب:</strong> {{ currentStudent.nom }} {{ currentStudent.prenom }}
+    </div>
+    <div class="current-class">
+      <strong>الفصل الحالي:</strong> {{ currentStudent.className }}
+    </div>
+    <div class="current-level">
+      <strong>المستوى الحالي:</strong> {{ currentStudent.levelName }} (المستوى {{ currentStudent.levelOrder }})
+    </div>
+  </div>
+  <form [formGroup]="form" class="transfer-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>اختر الفصل الجديد</mat-label>
+      <mat-select formControlName="newClassId" aria-label="اختر الفصل الجديد">
+        <mat-option *ngFor="let classe of availableClasses" [value]="classe.id">
+          {{ classe.name }} - {{ classe.levelName }} (المستوى {{ classe.levelOrder }}) {{ classe.genre ? '(' + getGenreLabel(classe.genre) + ')' : '' }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('newClassId')?.hasError('required')">يجب اختيار فصل</mat-error>
+    </mat-form-field>
+    <div *ngIf="loading" class="loading-spinner">
+      <mat-spinner diameter="30" aria-label="جاري التحميل"></mat-spinner>
+      <span>جاري تحميل الفصول المتاحة...</span>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()" aria-label="إلغاء">إلغاء</button>
+  <button mat-raised-button 
+          color="primary" 
+          [disabled]="form.invalid || loading"
+          (click)="submit()"
+          [attr.aria-label]="data.transferType === TransferType.WITHIN_LEVEL ? 'نقل' : 'ترقية'">
+    {{ data.transferType === TransferType.WITHIN_LEVEL ? 'نقل' : 'ترقية' }}
+  </button>
+</mat-dialog-actions>

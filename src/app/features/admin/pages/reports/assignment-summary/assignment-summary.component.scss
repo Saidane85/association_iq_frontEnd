@@ -1,0 +1,1108 @@
+// Color variables based on your palette
+$primary-green: #388e3c;
+$light-green: #8bc34a;
+$yellow-green: #dce775;
+$light-yellow: #fff59d;
+$white: #ffffff;
+$light-bg: #f8fbf8;
+$border-color: rgba(56, 142, 60, 0.2);
+$text-dark: #333333;
+$text-medium: #555555;
+$text-light: #777777;
+
+// General styles
+.summary-container {
+  font-family: 'Roboto', 'Segoe UI', sans-serif;
+  direction: rtl;
+  background-color: $light-bg;
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: $text-dark;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+// Enhanced Header
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid $border-color;
+  
+  @media (min-width: 768px) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .header-title {
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: $primary-green;
+      margin: 0 0 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 24px;
+        background-color: $primary-green;
+        border-radius: 4px;
+      }
+    }
+    
+    .header-subtitle {
+      color: $text-medium;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+  }
+  
+  .header-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    
+    @media (min-width: 768px) {
+      flex-direction: row;
+      align-items: center;
+    }
+    
+    .year-selector-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      
+      .selector-label {
+        white-space: nowrap;
+        color: $text-medium;
+        font-weight: 500;
+      }
+      
+      .year-selector {
+        min-width: 150px;
+        border: 1px solid $border-color;
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+        background-color: $white;
+        color: $text-dark;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        
+        &:focus {
+          border-color: $primary-green;
+          box-shadow: 0 0 0 2px rgba(56, 142, 60, 0.2);
+          outline: none;
+        }
+      }
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      
+      .btn {
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border: 1px solid transparent;
+        cursor: pointer;
+        min-width: 40px;
+        
+        &.btn-icon {
+          padding: 0.5rem 0.75rem;
+          
+          .material-icons {
+            font-size: 1.25rem;
+          }
+          
+          .btn-text {
+            display: none;
+            
+            @media (min-width: 576px) {
+              display: inline;
+            }
+          }
+          
+          &.active {
+            background-color: $primary-green;
+            color: $white;
+          }
+        }
+        
+        &.btn-primary {
+          background-color: $primary-green;
+          color: $white;
+          
+          &:hover {
+            background-color: darken($primary-green, 5%);
+          }
+          
+          &:disabled {
+            background-color: lighten($primary-green, 20%);
+            cursor: not-allowed;
+          }
+        }
+        
+        &.btn-secondary {
+          background-color: $white;
+          border: 1px solid $border-color;
+          color: $text-dark;
+          
+          &:hover {
+            background-color: $light-bg;
+          }
+        }
+        
+        &.btn-close {
+          background-color: transparent;
+          color: $text-medium;
+          
+          &:hover {
+            color: $text-dark;
+            background-color: rgba(0, 0, 0, 0.05);
+          }
+        }
+      }
+      
+      .dropdown {
+        position: relative;
+        
+        .dropdown-menu {
+          position: absolute;
+          top: 100%;
+          right: 0;
+          z-index: 10;
+          min-width: 180px;
+          background-color: $white;
+          border-radius: 8px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          padding: 0.5rem 0;
+          margin-top: 0.5rem;
+          display: none;
+          
+          &.show {
+            display: block;
+          }
+          
+          .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            color: $text-dark;
+            text-decoration: none;
+            transition: background-color 0.2s;
+            cursor: pointer;
+            width: 100%;
+            text-align: right;
+            border: none;
+            background: none;
+            
+            &:hover {
+              background-color: $light-bg;
+            }
+            
+            &:disabled {
+              color: $text-light;
+              cursor: not-allowed;
+            }
+            
+            .material-icons {
+              font-size: 1.25rem;
+              color: $primary-green;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Loading state
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  border-radius: 12px;
+  
+  .loading-content {
+    text-align: center;
+    
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(56, 142, 60, 0.3);
+      border-radius: 50%;
+      border-top-color: $primary-green;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    
+    p {
+      color: $primary-green;
+      font-weight: 500;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Alert messages
+.alerts-container {
+  margin-bottom: 1.5rem;
+  
+  .alert {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    
+    .material-icons {
+      margin-left: 0.75rem;
+      font-size: 1.5rem;
+    }
+    
+    .alert-content {
+      flex: 1;
+    }
+    
+    .alert-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+      opacity: 0.7;
+      
+      &:hover {
+        opacity: 1;
+      }
+    }
+    
+    &.alert-success {
+      background-color: rgba(139, 195, 74, 0.15);
+      border: 1px solid rgba(139, 195, 74, 0.3);
+      color: darken($light-green, 25%);
+      
+      .material-icons {
+        color: $light-green;
+      }
+    }
+    
+    &.alert-error {
+      background-color: rgba(244, 67, 54, 0.15);
+      border: 1px solid rgba(244, 67, 54, 0.3);
+      color: #d32f2f;
+      
+      .material-icons {
+        color: #f44336;
+      }
+    }
+  }
+}
+
+// Feature sections (comparison, archive)
+.feature-section {
+  background-color: $white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border: 1px solid $border-color;
+  
+  .section-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid $border-color;
+    background: linear-gradient(to right, rgba(220, 231, 117, 0.2), rgba(56, 142, 60, 0.1));
+    
+    h2 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.25rem;
+      color: $primary-green;
+      font-weight: 600;
+    }
+    
+    p {
+      margin: 0;
+      color: $text-medium;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Comparison section
+.comparison-section {
+  .year-selection {
+    padding: 1.5rem;
+    border-bottom: 1px solid $border-color;
+    
+    .year-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      
+      .year-chip {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        background-color: $white;
+        border: 1px solid $border-color;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        &.selected {
+          background-color: $primary-green;
+          color: $white;
+          border-color: $primary-green;
+          
+          .selected-badge {
+            background-color: $white;
+            color: $primary-green;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+          }
+        }
+        
+        &.current {
+          border-color: $light-green;
+          
+          .current-badge {
+            font-size: 0.75rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            background-color: $light-green;
+            color: $white;
+          }
+        }
+        
+        &.disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+        
+        &:hover:not(.disabled) {
+          border-color: $primary-green;
+        }
+      }
+    }
+  }
+  
+  .comparison-results {
+    padding: 1.5rem;
+    
+    h3 {
+      margin: 0 0 1rem 0;
+      font-size: 1.1rem;
+      color: $text-dark;
+    }
+    
+    .comparison-table-wrapper {
+      overflow-x: auto;
+      
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        
+        th, td {
+          padding: 0.75rem 1rem;
+          text-align: right;
+          border-bottom: 1px solid $border-color;
+        }
+        
+        th {
+          background-color: $light-bg;
+          font-weight: 600;
+          color: $text-dark;
+        }
+        
+        .year-cell {
+          white-space: nowrap;
+          
+          .current-indicator {
+            font-size: 0.75rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            background-color: $light-green;
+            color: $white;
+            margin-right: 0.5rem;
+          }
+        }
+        
+        .number-cell {
+          font-weight: 500;
+          
+          &.success {
+            color: $primary-green;
+          }
+          
+          &.warning {
+            color: darken($light-yellow, 30%);
+          }
+        }
+        
+        .progress-cell {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          
+          .mini-progress {
+            flex: 1;
+            height: 6px;
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 3px;
+            overflow: hidden;
+            
+            .mini-progress-bar {
+              height: 100%;
+              background-color: $primary-green;
+              border-radius: 3px;
+            }
+          }
+          
+          .progress-text {
+            font-weight: 600;
+            color: $primary-green;
+            white-space: nowrap;
+          }
+        }
+        
+        .current-year-row {
+          background-color: rgba(139, 195, 74, 0.05);
+        }
+      }
+    }
+  }
+}
+
+// Archive section
+.archive-section {
+  .archive-grid {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    
+    .archive-card {
+      background-color: $white;
+      border-radius: 10px;
+      border: 1px solid $border-color;
+      overflow: hidden;
+      transition: all 0.2s ease;
+      
+      &:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transform: translateY(-2px);
+      }
+      
+      &.current-year-card {
+        border-color: $light-green;
+        
+        .archive-card-header {
+          background: linear-gradient(to right, rgba(139, 195, 74, 0.2), rgba(56, 142, 60, 0.1));
+        }
+      }
+      
+      .archive-card-header {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid $border-color;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+        h3 {
+          margin: 0;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: $text-dark;
+        }
+        
+        .card-badges {
+          display: flex;
+          gap: 0.5rem;
+          
+          .badge {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            
+            &.badge-current {
+              background-color: $light-green;
+              color: $white;
+            }
+            
+            &.badge-archive {
+              background-color: $light-bg;
+              color: $text-medium;
+            }
+          }
+        }
+      }
+      
+      .archive-stats {
+        padding: 1.25rem;
+        
+        .stat-item {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          margin-bottom: 1rem;
+          
+          &:last-child {
+            margin-bottom: 0;
+          }
+          
+          .stat-icon {
+            font-size: 1.5rem;
+            color: $primary-green;
+            width: 24px;
+            text-align: center;
+          }
+          
+          .stat-details {
+            flex: 1;
+            
+            .stat-label {
+              display: block;
+              font-size: 0.85rem;
+              color: $text-medium;
+              margin-bottom: 0.25rem;
+            }
+            
+            .stat-value {
+              font-weight: 600;
+              color: $text-dark;
+              
+              &.warning {
+                color: darken($light-yellow, 30%);
+              }
+            }
+            
+            .progress-container {
+              display: flex;
+              align-items: center;
+              gap: 0.75rem;
+              
+              .progress-bar-small {
+                flex: 1;
+                height: 6px;
+                background-color: rgba(0, 0, 0, 0.05);
+                border-radius: 3px;
+                overflow: hidden;
+                
+                .progress-fill-small {
+                  height: 100%;
+                  background-color: $primary-green;
+                  border-radius: 3px;
+                }
+              }
+              
+              .progress-percentage {
+                font-weight: 600;
+                color: $primary-green;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Main content
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// Stats overview
+.stats-overview {
+  background-color: $white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  border: 1px solid $border-color;
+  
+  h2 {
+    margin: 0 0 1.25rem 0;
+    font-size: 1.25rem;
+    color: $primary-green;
+    font-weight: 600;
+  }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    
+    .stat-card {
+      background-color: $white;
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+      
+      .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        .material-icons {
+          font-size: 1.75rem;
+          color: $white;
+        }
+      }
+      
+      .stat-content {
+        flex: 1;
+        
+        h3 {
+          margin: 0 0 0.25rem 0;
+          font-size: 0.9rem;
+          color: $text-medium;
+          font-weight: 500;
+        }
+        
+        .stat-number {
+          margin: 0 0 0.25rem 0;
+          font-size: 1.75rem;
+          font-weight: 700;
+          color: $text-dark;
+        }
+        
+        .stat-trend {
+          font-size: 0.8rem;
+          color: $text-light;
+        }
+      }
+      
+      &.total {
+        border-left: 3px solid $primary-green;
+        
+        .stat-icon {
+          background-color: $primary-green;
+        }
+      }
+      
+      &.pending {
+        border-left: 3px solid darken($light-yellow, 20%);
+        
+        .stat-icon {
+          background-color: darken($light-yellow, 20%);
+        }
+      }
+      
+      &.completed {
+        border-left: 3px solid $light-green;
+        
+        .stat-icon {
+          background-color: $light-green;
+        }
+      }
+      
+      &.students {
+        border-left: 3px solid #42a5f5;
+        
+        .stat-icon {
+          background-color: #42a5f5;
+        }
+      }
+    }
+  }
+  
+  .progress-section {
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      
+      h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        color: $text-dark;
+        font-weight: 600;
+      }
+      
+      .progress-percentage {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: $primary-green;
+      }
+    }
+    
+    .progress-bar-large {
+      height: 10px;
+      background-color: rgba(0, 0, 0, 0.05);
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+      
+      .progress-fill-large {
+        height: 100%;
+        background: linear-gradient(to right, $light-green, $primary-green);
+        border-radius: 5px;
+        transition: width 0.3s ease;
+      }
+    }
+    
+    .progress-details {
+      text-align: right;
+      font-size: 0.9rem;
+      color: $text-medium;
+    }
+  }
+}
+
+// Category section
+.category-section {
+  background-color: $white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  border: 1px solid $border-color;
+  
+  .section-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid $border-color;
+    background: linear-gradient(to right, rgba(220, 231, 117, 0.2), rgba(56, 142, 60, 0.1));
+    
+    h2 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.25rem;
+      color: $primary-green;
+      font-weight: 600;
+    }
+    
+    p {
+      margin: 0;
+      color: $text-medium;
+      font-size: 0.9rem;
+    }
+  }
+  
+  .category-grid {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    
+    .category-card {
+      background-color: $white;
+      border-radius: 10px;
+      border: 1px solid $border-color;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      
+      &:hover {
+        border-color: $light-green;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+      
+      &.selected {
+        border-color: $primary-green;
+        background-color: rgba(56, 142, 60, 0.05);
+      }
+      
+      .category-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        
+        h3 {
+          margin: 0;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: $text-dark;
+        }
+        
+        .category-status {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          
+          .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: $text-light;
+            
+            &.active {
+              background-color: $light-green;
+            }
+          }
+          
+          .status-text {
+            font-size: 0.8rem;
+            color: $text-medium;
+          }
+        }
+      }
+      
+      .category-info {
+        margin-bottom: 1rem;
+        
+        .info-item {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          margin-bottom: 0.5rem;
+          font-size: 0.9rem;
+          color: $text-medium;
+          
+          .material-icons {
+            font-size: 1.1rem;
+            color: $primary-green;
+          }
+        }
+      }
+      
+      .category-stats {
+        margin-bottom: 1rem;
+        
+        .stat-row {
+          display: flex;
+          justify-content: space-between;
+          
+          .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: $text-medium;
+            
+            .material-icons {
+              font-size: 1.1rem;
+              color: $primary-green;
+            }
+            
+            .stat-text {
+              font-weight: 500;
+            }
+          }
+        }
+      }
+      
+      .category-action {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 0.75rem;
+        border-top: 1px solid $border-color;
+        
+        .action-text {
+          font-size: 0.85rem;
+          color: $primary-green;
+        }
+        
+        .material-icons {
+          font-size: 1rem;
+          color: $primary-green;
+        }
+      }
+    }
+  }
+}
+
+// Category details section
+.category-details-section {
+  background-color: $white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  border: 1px solid $border-color;
+  
+  .details-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid $border-color;
+    background: linear-gradient(to right, rgba(220, 231, 117, 0.2), rgba(56, 142, 60, 0.1));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: $primary-green;
+      font-weight: 600;
+    }
+  }
+  
+  .loading-state {
+    padding: 2rem;
+    text-align: center;
+    
+    .loading-spinner-small {
+      width: 30px;
+      height: 30px;
+      border: 2px solid rgba(56, 142, 60, 0.3);
+      border-radius: 50%;
+      border-top-color: $primary-green;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    
+    p {
+      color: $text-medium;
+    }
+  }
+  
+  .category-assignments {
+    padding: 1.5rem;
+    
+    .table-header {
+      margin-bottom: 1rem;
+      
+      h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        color: $text-dark;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+    }
+    
+    .table-wrapper {
+      overflow-x: auto;
+      
+      .assignments-table {
+        width: 100%;
+        border-collapse: collapse;
+        
+        th, td {
+          padding: 0.75rem 1rem;
+          text-align: right;
+          border-bottom: 1px solid $border-color;
+        }
+        
+        th {
+          background-color: $light-bg;
+          font-weight: 600;
+          color: $text-dark;
+          white-space: nowrap;
+        }
+        
+        tr:hover {
+          background-color: rgba(220, 231, 117, 0.1);
+        }
+        
+        .index-cell {
+          width: 40px;
+          color: $text-light;
+        }
+        
+        .name-cell {
+          font-weight: 500;
+          color: $text-dark;
+        }
+        
+        .status-badge {
+          display: inline-block;
+          padding: 0.25rem 0.5rem;
+          border-radius: 4px;
+          font-size: 0.8rem;
+          font-weight: 500;
+          
+          &.badge-success {
+            background-color: rgba(139, 195, 74, 0.15);
+            color: darken($light-green, 20%);
+          }
+          
+          &.badge-warning {
+            background-color: rgba(255, 245, 157, 0.3);
+            color: darken($light-yellow, 30%);
+          }
+          
+          &.badge-secondary {
+            background-color: rgba(0, 0, 0, 0.05);
+            color: $text-medium;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Empty state
+.empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  
+  .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: $text-light;
+  }
+  
+  h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.25rem;
+    color: $text-dark;
+  }
+  
+  p {
+    margin: 0;
+    color: $text-medium;
+  }
+}
+
+// Material icons spinning animation
+.spinning {
+  animation: spin 1.5s linear infinite;
+}
+
+// Utility classes
+.success {
+  color: $primary-green;
+}
+
+.warning {
+  color: darken($light-yellow, 30%);
+}

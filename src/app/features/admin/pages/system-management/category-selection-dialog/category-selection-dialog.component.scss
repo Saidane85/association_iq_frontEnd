@@ -1,0 +1,29 @@
+/* src/app/components/category-selection-dialog/category-selection-dialog.component.scss */
+.dialog-container {
+  direction: rtl;
+  text-align: right;
+  padding: 10px;
+
+  h2 {
+    color: #388e3c;
+    margin-bottom: 15px;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  .spinner {
+    margin: 20px auto;
+    display: block;
+  }
+
+  mat-dialog-actions {
+    margin-top: 20px;
+    gap: 10px;
+  }
+
+  button {
+    min-width: 80px;
+  }
+}

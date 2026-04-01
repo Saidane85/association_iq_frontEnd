@@ -1,0 +1,353 @@
+// Variables based on the provided color palette
+$first-color: #388e3c;
+$second-color: #8bc34a;
+$third-color: #dce775;
+$fourth-color: #fff59d;
+
+$text-color: #333;
+$text-light: #666;
+$white: #fff;
+$border-radius: 8px;
+$box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+$transition: all 0.3s ease;
+
+// Dashboard content styles
+.dashboard-content {
+  padding: 20px;
+  font-family: 'Cairo', sans-serif;
+}
+
+// Rest of the styles remain the same...
+// Welcome section
+.welcome-section {
+  margin-bottom: 30px;
+}
+
+.welcome-card {
+  background-color: $white;
+  border-radius: $border-radius;
+  padding: 24px;
+  box-shadow: $box-shadow;
+  background-image: linear-gradient(to left, rgba($first-color, 0.1), transparent);
+  border-right: 4px solid $first-color;
+}
+
+.welcome-content {
+  h1 {
+    margin: 0;
+    color: $first-color;
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: $text-light;
+    font-size: 16px;
+    
+    strong {
+      color: $first-color;
+    }
+  }
+}
+
+// Section titles
+.section-title {
+  display: flex;
+  align-items: center;
+  margin: 30px 0 20px;
+  
+  i {
+    font-size: 24px;
+    color: $first-color;
+    margin-left: 10px;
+  }
+  
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    color: $text-color;
+    font-weight: 600;
+  }
+}
+
+// Quick links
+.quick-links-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.quick-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  border-radius: $border-radius;
+  background-color: $white;
+  box-shadow: $box-shadow;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    transform: translateY(-5px);
+    background-color: rgba($third-color, 0.2);
+  }
+
+  i {
+    font-size: 28px;
+    color: $first-color;
+    margin-bottom: 10px;
+  }
+
+  span {
+    text-align: center;
+    font-size: 14px;
+    color: $text-color;
+    font-weight: 500;
+  }
+}
+
+// Action cards
+.action-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.action-card {
+  display: flex;
+  align-items: center;
+  background-color: $white;
+  border-radius: $border-radius;
+  padding: 20px;
+  box-shadow: $box-shadow;
+  cursor: pointer;
+  transition: $transition;
+  
+  &:hover {
+    transform: translateY(-5px);
+    
+    .action-card-arrow {
+      transform: translateX(-5px);
+    }
+  }
+}
+
+.action-card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 16px;
+  
+  i {
+    font-size: 28px;
+    color: $white;
+  }
+}
+
+.action-card-content {
+  flex: 1;
+  
+  h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+    color: $text-color;
+  }
+  
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: $text-light;
+  }
+}
+
+.action-card-arrow {
+  color: $first-color;
+  transition: $transition;
+}
+
+// System modules
+.system-modules-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.system-module {
+  display: flex;
+  align-items: center;
+  background-color: $white;
+  border-radius: $border-radius;
+  padding: 15px;
+  box-shadow: $box-shadow;
+  cursor: pointer;
+  transition: $transition;
+  
+  &:hover {
+    background-color: rgba($second-color, 0.1);
+  }
+}
+
+.system-module-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba($second-color, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 12px;
+  
+  i {
+    font-size: 20px;
+    color: $second-color;
+  }
+}
+
+.system-module-title {
+  font-size: 15px;
+  color: $text-color;
+  font-weight: 500;
+}
+
+// Help section
+.help-section {
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.help-card {
+  display: flex;
+  align-items: center;
+  background-color: $white;
+  border-radius: $border-radius;
+  padding: 20px;
+  box-shadow: $box-shadow;
+  border-right: 4px solid $third-color;
+}
+
+.help-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: rgba($third-color, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 20px;
+  
+  i {
+    font-size: 30px;
+    color: $first-color;
+  }
+}
+
+.help-content {
+  flex: 1;
+  
+  h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+    color: $first-color;
+  }
+  
+  p {
+    margin: 0 0 15px;
+    font-size: 14px;
+    color: $text-light;
+  }
+}
+
+.help-actions {
+  display: flex;
+  gap: 10px;
+  
+  @media (max-width: 576px) {
+    flex-direction: column;
+  }
+}
+
+.help-button {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: $first-color;
+  color: $white;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: $transition;
+  
+  &:hover {
+    background-color: darken($first-color, 10%);
+  }
+  
+  i {
+    margin-left: 8px;
+  }
+  
+  &:nth-child(2) {
+    background-color: $second-color;
+    
+    &:hover {
+      background-color: darken($second-color, 10%);
+    }
+  }
+}
+
+// RTL specific adjustments
+[dir="rtl"] {
+  .action-card-icon,
+  .system-module-icon,
+  .help-icon {
+    margin-right: 0;
+    margin-left: 16px;
+  }
+  
+  .section-title i {
+    margin-right: 0;
+    margin-left: 10px;
+  }
+  
+  .help-button i {
+    margin-right: 0;
+    margin-left: 8px;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .quick-links-container {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+  
+  .action-cards-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .system-modules-container {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  
+  .help-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .help-icon {
+    margin: 0 0 15px;
+  }
+  
+  .help-actions {
+    justify-content: center;
+  }
+}

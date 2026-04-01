@@ -1,0 +1,42 @@
+{
+    "APP": {
+      "TITLE": "جمعية الإقراء",
+      "LOGIN": {
+        "TITLE": "تسجيل الدخول",
+        "USERNAME": "اسم المستخدم",
+        "PASSWORD": "كلمة المرور",
+        "SUBMIT": "دخول",
+        "FORGOT_PASSWORD": "نسيت كلمة المرور؟"
+      },
+      "REGISTER": {
+        "TITLE": "تسجيل جديد",
+        "FULL_NAME": "الاسم الكامل",
+        "EMAIL": "البريد الإلكتروني",
+        "PHONE": "الهاتف",
+        "ADDRESS": "العنوان",
+        "BIRTH_DATE": "تاريخ الميلاد",
+        "GENDER": "الجنس",
+        "CIN": "رقم البطاقة الوطنية",
+        "PASSWORD": "كلمة المرور",
+        "CONFIRM_PASSWORD": "تأكيد كلمة المرور",
+        "SUBMIT": "تسجيل"
+      },
+      "VALIDATION": {
+        "REQUIRED": "مطلوب"
+      }
+      ,"DASHBOARD": {
+    "MENU": {
+      "MAIN": "القائمة الرئيسية",
+      "DASHBOARD": "لوحة التحكم",
+      "USER_MANAGEMENT": "إدارة المستخدمين",
+      "USER_LIST": "قائمة المستخدمين",
+      "ADD_USER": "إضافة مستخدم جديد",
+      "TIMETABLE": "الجداول الزمنية",
+      "VIEW_TIMETABLE": "عرض الجدول",
+      "MANAGE_SESSIONS": "إدارة الجلسات",
+      "MY_CHILDREN": "أبنائي",
+      "SETTINGS": "الإعدادات"
+    }
+  }
+    }
+  }

@@ -1,0 +1,122 @@
+$first-color: #388e3c;  // Dark green
+$second-color: #8bc34a; // Light green
+$third-color: #dce775;  // Pale green
+$fourth-color: #fff59d; // Light yellow-green
+
+.full-width {
+  width: 100%;
+  margin-bottom: 20px; // Slightly increased for better spacing
+}
+
+mat-dialog-content {
+  padding: 24px; // More padding for a spacious feel
+  background-color: #f9fafb; // Light grey background for contrast
+  border-radius: 8px; // Softer corners
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); // Subtle shadow for depth
+}
+
+mat-form-field {
+  &.appearance-outline {
+    .mat-form-field-outline {
+      background-color: #ffffff; // White background for input fields
+      border-radius: 6px;
+    }
+
+    .mat-form-field-label {
+      color: $first-color; // Dark green for labels
+      font-weight: 500;
+    }
+
+    .mat-select-value,
+    input.mat-input-element {
+      color: #333333; // Dark text for readability
+    }
+
+    // Hover and focus states
+    &:hover .mat-form-field-outline,
+    .mat-form-field.mat-focused .mat-form-field-outline {
+      border-color: $second-color; // Light green on hover/focus
+      border-width: 2px;
+    }
+
+    // Error state
+    .mat-form-field-invalid .mat-form-field-outline {
+      border-color: #c62828; // Keep red for errors to maintain clarity
+    }
+
+    mat-error {
+      color: #c62828;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+  }
+}
+
+mat-dialog-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: $first-color; // Dark green for the title
+  text-align: right;
+  padding: 16px 24px;
+  border-bottom: 1px solid $third-color; // Pale green separator
+}
+
+mat-dialog-actions {
+  padding: 16px 24px;
+  background-color: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px; // Spacing between buttons
+
+  button {
+    border-radius: 6px;
+    font-weight: 500;
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+
+    // Cancel button
+    &[mat-button] {
+      color: #666666;
+      background-color: #f1f1f1;
+
+      &:hover {
+        background-color: $fourth-color; // Light yellow-green on hover
+        color: $first-color;
+      }
+    }
+
+    // Submit button
+    &[mat-raised-button] {
+      background-color: $first-color; // Dark green for primary button
+      color: #ffffff;
+
+      &:hover:not([disabled]) {
+        background-color: $second-color; // Light green on hover
+      }
+
+      &[disabled] {
+        background-color: #cccccc;
+        color: #666666;
+      }
+    }
+  }
+}
+
+// Enhance select dropdown styling
+.mat-select-panel {
+  background-color: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+  .mat-option {
+    color: #333333;
+    &:hover {
+      background-color: $fourth-color; // Light yellow-green for hover
+    }
+    &.mat-selected {
+      background-color: $third-color; // Pale green for selected option
+      color: $first-color;
+    }
+  }
+}

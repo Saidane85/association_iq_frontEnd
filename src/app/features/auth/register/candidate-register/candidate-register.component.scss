@@ -1,0 +1,268 @@
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e7eb 100%);
+  padding: 20px;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 800px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+}
+
+.register-header {
+  text-align: center;
+  margin-bottom: 40px;
+
+  h2 {
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: #666;
+    font-size: 16px;
+    margin: 0;
+  }
+}
+
+.register-form {
+  .form-section {
+    margin-bottom: 32px;
+
+    h3 {
+      color: #388e3c;
+      font-size: 18px;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .full-width {
+    width: 100%;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  .gender-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    mat-label {
+      color: rgba(0, 0, 0, 0.6);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    mat-radio-button {
+      margin-right: 16px;
+    }
+  }
+
+  textarea {
+    min-height: 100px;
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+
+  button {
+    min-width: 200px;
+    height: 48px;
+    font-size: 16px;
+    background-color: #388e3c !important;
+
+    &:hover:not(:disabled) {
+      background-color: #2e7d32 !important;
+    }
+
+    mat-spinner {
+      display: inline-block;
+      margin-left: 8px;
+    }
+  }
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 24px;
+  color: #666;
+  font-size: 14px;
+
+  a {
+    color: #388e3c;
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+::ng-deep {
+  .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+    color: #388e3c !important;
+  }
+
+  .mat-form-field-appearance-outline.mat-focused .mat-form-field-label {
+    color: #388e3c !important;
+  }
+
+  .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+    background-color: #388e3c !important;
+  }
+
+  .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+    border-color: #388e3c !important;
+  }
+
+  .mat-radio-button.mat-accent .mat-radio-inner-circle {
+    background-color: #388e3c !important;
+  }
+
+  .mat-select-panel {
+    max-height: 300px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .register-card {
+    padding: 24px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.registration-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  direction: rtl;
+}
+
+.registration-period-alert {
+  background-color: #fff3e0;
+  border: 1px solid #ffb74d;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  
+  mat-icon {
+    color: #f57c00;
+    margin-left: 16px;
+    font-size: 24px;
+    height: 24px;
+    width: 24px;
+  }
+  
+  .alert-message {
+    flex: 1;
+    
+    h3 {
+      color: #e65100;
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+    
+    p {
+      margin: 8px 0;
+      color: #555;
+    }
+  }
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.registration-form {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  
+  &.disabled {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  
+  h2 {
+    color: #388e3c;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 24px;
+  }
+}
+
+.error-message {
+  background-color: #ffebee;
+  color: #d32f2f;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  
+  mat-form-field {
+    flex: 1;
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  
+  button {
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+} 

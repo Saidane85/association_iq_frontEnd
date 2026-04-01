@@ -1,0 +1,424 @@
+<div class="summary-container">
+  <!-- Enhanced Header -->
+  <div class="page-header">
+    <div class="header-title">
+      <h1>ملخص التسجيل والأرشيف</h1>
+      <p class="header-subtitle">إدارة وتحليل تسجيلات الطلاب عبر السنوات الدراسية</p>
+    </div>
+    
+    <div class="header-controls">
+      <!-- Enhanced Year Selector -->
+      <div class="year-selector-container">
+        <label class="selector-label">السنة الدراسية:</label>
+        <select 
+          class="form-control year-selector" 
+          [(ngModel)]="selectedYear" 
+          (change)="onYearChange(selectedYear)" 
+          [disabled]="loading">
+          <option *ngFor="let year of availableYears" [value]="year">
+            {{ year }}
+            <span *ngIf="year === currentYear"> (الحالية)</span>
+          </option>
+        </select>
+      </div>
+      
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button 
+          class="btn btn-icon" 
+          [class.active]="showArchive"
+          (click)="toggleArchiveView()" 
+          title="عرض أرشيف السنوات السابقة">
+          <span class="material-icons">archive</span>
+          <span class="btn-text">الأرشيف</span>
+        </button>
+        
+        <button 
+          class="btn btn-icon" 
+          [class.active]="comparisonMode"
+          (click)="toggleComparisonMode()" 
+          title="مقارنة السنوات الدراسية">
+          <span class="material-icons">compare_arrows</span>
+          <span class="btn-text">مقارنة</span>
+        </button>
+        
+        <button 
+          class="btn btn-icon btn-primary" 
+          (click)="verifyAssignments()" 
+          [disabled]="verificationInProgress"
+          title="التحقق من صحة التسجيلات">
+          <span *ngIf="verificationInProgress" class="material-icons spinning">sync</span>
+          <span *ngIf="!verificationInProgress" class="material-icons">verified_user</span>
+          <span class="btn-text">{{ verificationInProgress ? 'جاري التحقق...' : 'التحقق' }}</span>
+        </button>
+        
+        <div class="dropdown">
+          <button class="btn btn-icon btn-secondary dropdown-toggle" title="خيارات إضافية">
+            <span class="material-icons">more_vert</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-item" (click)="refreshData()" [disabled]="loading">
+              <span class="material-icons">refresh</span>
+              تحديث البيانات
+            </button>
+            <button class="dropdown-item" (click)="exportSummary()" [disabled]="loading">
+              <span class="material-icons">download</span>
+              تصدير التقرير
+            </button>
+            <button 
+              class="dropdown-item" 
+              (click)="exportArchiveReport()" 
+              [disabled]="archiveData.length === 0">
+              <span class="material-icons">folder_zip</span>
+              تصدير الأرشيف
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p>جاري تحميل البيانات...</p>
+    </div>
+  </div>
+
+  <!-- Alert Messages -->
+  <div class="alerts-container">
+    <div *ngIf="success" class="alert alert-success">
+      <span class="material-icons">check_circle</span>
+      <div class="alert-content">{{ success }}</div>
+      <button class="alert-close" (click)="success = null">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+    
+    <div *ngIf="error" class="alert alert-error">
+      <span class="material-icons">error</span>
+      <div class="alert-content">{{ error }}</div>
+      <button class="alert-close" (click)="error = null">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Comparison Mode -->
+  <div *ngIf="comparisonMode && !loading" class="feature-section comparison-section">
+    <div class="section-header">
+      <h2>🔍 مقارنة السنوات الدراسية</h2>
+      <p>اختر حتى 3 سنوات دراسية لمقارنة الإحصائيات</p>
+    </div>
+    
+    <div class="year-selection">
+      <div class="year-chips">
+        <div *ngFor="let year of availableYears" 
+             class="year-chip" 
+             [class.selected]="isYearSelectedForComparison(year)"
+             [class.current]="year === currentYear"
+             [class.disabled]="!isYearSelectedForComparison(year) && selectedYearsForComparison.length >= 3"
+             (click)="toggleYearForComparison(year)">
+          <span class="year-text">{{ year }}</span>
+          <span *ngIf="year === currentYear" class="current-badge">الحالية</span>
+          <span *ngIf="isYearSelectedForComparison(year)" class="selected-badge">✓</span>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="selectedYearsForComparison.length > 1" class="comparison-results">
+      <h3>📈 نتائج المقارنة</h3>
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>السنة الدراسية</th>
+              <th>إجمالي التسجيلات</th>
+              <th>إجمالي الطلاب</th>
+              <th>التسجيلات المكتملة</th>
+              <th>التسجيلات المعلقة</th>
+              <th>معدل الإنجاز</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let yearData of getComparisonData()" 
+                [class.current-year-row]="yearData.year === currentYear">
+              <td class="year-cell">
+                <strong>{{ yearData.year }}</strong>
+                <span *ngIf="yearData.year === currentYear" class="current-indicator">الحالية</span>
+              </td>
+              <td class="number-cell">{{ yearData.totalAssignments }}</td>
+              <td class="number-cell">{{ yearData.totalStudents }}</td>
+              <td class="number-cell success">{{ yearData.completedAssignments }}</td>
+              <td class="number-cell warning">{{ yearData.pendingAssignments }}</td>
+              <td class="progress-cell">
+                <div class="mini-progress">
+                  <div class="mini-progress-bar" 
+                       [style.width.%]="yearData.totalAssignments > 0 ? (yearData.completedAssignments / yearData.totalAssignments) * 100 : 0">
+                  </div>
+                </div>
+                <span class="progress-text">
+                  {{ yearData.totalAssignments > 0 ? Math.round((yearData.completedAssignments / yearData.totalAssignments) * 100) : 0 }}%
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Archive View -->
+  <div *ngIf="showArchive && !loading" class="feature-section archive-section">
+    <div class="section-header">
+      <h2>📚 أرشيف السنوات السابقة</h2>
+      <p>استعراض شامل لإحصائيات جميع السنوات الدراسية</p>
+    </div>
+    
+    <div *ngIf="archiveData.length === 0" class="empty-state">
+      <div class="empty-icon">📂</div>
+      <h3>لا توجد بيانات أرشيف</h3>
+      <p>لم يتم العثور على بيانات أرشيف للسنوات السابقة</p>
+    </div>
+
+    <div class="archive-grid" *ngIf="archiveData.length > 0">
+      <div *ngFor="let archiveItem of archiveData" 
+           class="archive-card" 
+           [class.current-year-card]="archiveItem.isCurrentYear">
+        <div class="archive-card-header">
+          <h3>{{ archiveItem.year }}</h3>
+          <div class="card-badges">
+            <span *ngIf="archiveItem.isCurrentYear" class="badge badge-current">الحالية</span>
+            <span class="badge badge-archive">أرشيف</span>
+          </div>
+        </div>
+        
+        <div class="archive-stats">
+          <div class="stat-item">
+            <div class="stat-icon">📋</div>
+            <div class="stat-details">
+              <span class="stat-label">إجمالي التسجيلات</span>
+              <span class="stat-value">{{ archiveItem.data?.statistics?.totalAssignments || 0 }}</span>
+            </div>
+          </div>         
+          <div class="stat-item">
+            <div class="stat-icon">👥</div>
+            <div class="stat-details">
+              <span class="stat-label">إجمالي الطلاب</span>
+              <span class="stat-value">{{ archiveItem.data?.statistics?.totalStudents || 0 }}</span>
+            </div>
+          </div>
+          
+          <div class="stat-item">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-details">
+              <span class="stat-label">التسجيلات المعلقة</span>
+              <span class="stat-value warning">{{ archiveItem.data?.statistics?.pendingAssignments || 0 }}</span>
+            </div>
+          </div>
+          
+          <div class="stat-item progress-item">
+            <div class="stat-icon">📊</div>
+            <div class="stat-details">
+              <span class="stat-label">معدل الإنجاز</span>
+              <div class="progress-container">
+                <div class="progress-bar-small">
+                  <div class="progress-fill-small" 
+                       [style.width.%]="archiveItem.data?.statistics?.totalAssignments > 0 ? 
+                         Math.round(((archiveItem.data.statistics.totalAssignments - (archiveItem.data.statistics.pendingAssignments || 0)) / archiveItem.data.statistics.totalAssignments) * 100) : 0">
+                  </div>
+                </div>
+                <span class="progress-percentage">
+                  {{ archiveItem.data?.statistics?.totalAssignments > 0 ? 
+                     Math.round(((archiveItem.data.statistics.totalAssignments - (archiveItem.data.statistics.pendingAssignments || 0)) / archiveItem.data.statistics.totalAssignments) * 100) : 0 }}%
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Current Year Statistics -->
+  <div *ngIf="!loading && !showArchive && !comparisonMode" class="main-content">
+    <!-- Quick Stats Overview -->
+    <div class="stats-overview">
+      <h2>📊 إحصائيات السنة الدراسية {{ selectedYear }}</h2>
+      
+      <div class="stats-grid">
+        <div class="stat-card total">
+          <div class="stat-icon">
+            <span class="material-icons">assignment_turned_in</span>
+          </div>
+          <div class="stat-content">
+            <h3>إجمالي التسجيلات</h3>
+            <p class="stat-number">{{ totalAssignments }}</p>
+            <span class="stat-trend">جميع التسجيلات</span>
+          </div>
+        </div>
+        
+        <div class="stat-card pending">
+          <div class="stat-icon">
+            <span class="material-icons">pending_actions</span>
+          </div>
+          <div class="stat-content">
+            <h3>التسجيلات المعلقة</h3>
+            <p class="stat-number">{{ pendingAssignments }}</p>
+            <span class="stat-trend">تحتاج معالجة</span>
+          </div>
+        </div>
+        
+        <div class="stat-card completed">
+          <div class="stat-icon">
+            <span class="material-icons">check_circle</span>
+          </div>
+          <div class="stat-content">
+            <h3>التسجيلات المكتملة</h3>
+            <p class="stat-number">{{ completedAssignments }}</p>
+            <span class="stat-trend">مكتملة</span>
+          </div>
+        </div>
+
+        <div class="stat-card students">
+          <div class="stat-icon">
+            <span class="material-icons">people</span>
+          </div>
+          <div class="stat-content">
+            <h3>إجمالي الطلاب</h3>
+            <p class="stat-number">{{ totalStudents }}</p>
+            <span class="stat-trend">طالب مسجل</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enhanced Progress Section -->
+      <div class="progress-section" *ngIf="totalAssignments > 0">
+        <div class="progress-header">
+          <h3>📈 تقدم التسجيل</h3>
+          <span class="progress-percentage">{{ getAssignmentProgress() }}%</span>
+        </div>
+        <div class="progress-bar-large">
+          <div class="progress-fill-large" [style.width.%]="getAssignmentProgress()"></div>
+        </div>
+        <div class="progress-details">
+          <span>{{ completedAssignments }} مكتمل من أصل {{ totalAssignments }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enhanced Category Breakdown -->
+    <div class="category-section">
+      <div class="section-header">
+        <h2>🏷️ التوزيع حسب الفئات</h2>
+        <p>انقر على أي فئة لعرض التفاصيل</p>
+      </div>
+      
+      <div *ngIf="!hasCategoryData()" class="empty-state">
+        <div class="empty-icon">🏷️</div>
+        <h3>لا توجد فئات متاحة</h3>
+        <p>لم يتم العثور على فئات للعرض</p>
+      </div>
+
+      <div class="category-grid" *ngIf="hasCategoryData()">
+        <div *ngFor="let category of categories" 
+             class="category-card"
+             [class.selected]="selectedCategory === category.id"
+             (click)="onCategorySelect(category.id)">
+          <div class="category-header">
+            <h3>{{ category.libelle }}</h3>
+            <div class="category-status">
+              <span class="status-indicator" [class.active]="category.active"></span>
+              <span class="status-text">{{ category.active ? 'نشط' : 'غير نشط' }}</span>
+            </div>
+          </div>
+          
+          <div class="category-info">
+            <div class="info-item">
+              <span class="material-icons">cake</span>
+              <span>العمر الأدنى: {{ category.ageMin }} سنة</span>
+            </div>
+          </div>
+          
+          <div class="category-stats">
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="material-icons">assignment</span>
+                <span class="stat-text">{{ getCategoryAssignmentCount(category.id) }} تسجيل</span>
+              </div>
+              <div class="stat-item">
+                <span class="material-icons">people</span>
+                <span class="stat-text">{{ getCategoryStudentCount(category.id) }} طالب</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="category-action">
+            <span class="action-text">انقر للتفاصيل</span>
+            <span class="material-icons">arrow_forward_ios</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enhanced Category Details -->
+    <div *ngIf="selectedCategory" class="category-details-section">
+      <div class="details-header">
+        <h2>📋 تفاصيل فئة: {{ getSelectedCategoryName() }}</h2>
+        <button class="btn btn-close" (click)="selectedCategory = null">
+          <span class="material-icons">close</span>
+          إغلاق
+        </button>
+      </div>
+      
+      <div *ngIf="loading" class="loading-state">
+        <div class="loading-spinner-small"></div>
+        <p>جاري تحميل تفاصيل الفئة...</p>
+      </div>
+
+      <div class="category-assignments" *ngIf="!loading">
+        <div *ngIf="categoryAssignments.length === 0" class="empty-state">
+          <div class="empty-icon">📝</div>
+          <h3>لا توجد تسجيلات</h3>
+          <p>لا توجد تسجيلات لهذه الفئة في السنة المحددة</p>
+        </div>
+
+        <div *ngIf="categoryAssignments.length > 0" class="assignments-table-container">
+          <div class="table-header">
+            <h3>📊 التسجيلات ({{ categoryAssignments.length }})</h3>
+          </div>
+          
+          <div class="table-wrapper">
+            <table class="assignments-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>اسم الفصل</th>
+                  <th>المستوى</th>
+                  <th>عدد الطلاب</th>
+                  <th>الجنس</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let assignment of categoryAssignments; let i = index">
+                  <td class="index-cell">{{ i + 1 }}</td>
+                  <td class="name-cell">{{ assignment.className || assignment.classLibelle || 'غير محدد' }}</td>
+                  <td class="level-cell">{{ assignment.levelName || assignment.levelLibelle || 'غير محدد' }}</td>
+                  <td class="count-cell">{{ assignment.studentCount || 0 }}</td>
+                  <td class="gender-cell">{{ getGenderDisplay(assignment.genre) }}</td>
+                  <td class="status-cell">
+                    <span class="status-badge" [class]="getStatusBadgeClass(assignment.status)">
+                      {{ getStatusDisplay(assignment.status) }}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

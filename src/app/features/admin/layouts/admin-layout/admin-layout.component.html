@@ -1,0 +1,118 @@
+
+<div class="dashboard-container" [class.sidebar-collapsed]="!isSidebarOpen">
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.collapsed]="!isSidebarOpen">
+    <div class="sidebar-header">
+      <img src="assets/img/logo.jpg" alt="Logo" class="logo" />
+      <button class="toggle-btn" (click)="toggleSidebar()">
+        <i class="material-icons">{{ isSidebarOpen ? 'chevron_left' : 'chevron_right' }}</i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav" *ngIf="navigation$ | async as nav">
+      <ul>
+        <ng-container *ngFor="let item of nav.sidebarItems">
+          <!-- Simple menu item without children -->
+          <li *ngIf="!item.children">
+            <a [routerLink]="item.path" routerLinkActive="active">
+              <i class="material-icons">{{item.icon}}</i>
+              <span class="nav-text">{{item.titleAr}}</span>
+            </a>
+          </li>
+
+          <!-- Menu item with children -->
+          <li *ngIf="item.children" class="nav-group">
+            <div class="nav-group-header" (click)="item.expanded = !item.expanded">
+              <i class="material-icons">{{item.icon}}</i>
+              <span class="nav-text">{{item.titleAr}}</span>
+              <i class="material-icons expand-icon">
+                {{item.expanded ? 'expand_less' : 'expand_more'}}
+              </i>
+            </div>
+            
+            <!-- First level children -->
+            <ul class="nav-group-items" [class.expanded]="item.expanded">
+              <ng-container *ngFor="let child of item.children">
+                <!-- Simple child item -->
+                <li *ngIf="!child.children">
+                  <a [routerLink]="child.path" routerLinkActive="active">
+                    <i class="material-icons">{{child.icon}}</i>
+                    <span class="nav-text">{{child.titleAr}}</span>
+                  </a>
+                </li>
+
+                <!-- Child item with nested children -->
+                <li *ngIf="child.children" class="nested-group">
+                  <div class="nested-group-header" (click)="child.expanded = !child.expanded; $event.stopPropagation()">
+                    <i class="material-icons">{{child.icon}}</i>
+                    <span class="nav-text">{{child.titleAr}}</span>
+                    <i class="material-icons expand-icon small">
+                      {{child.expanded ? 'expand_less' : 'expand_more'}}
+                    </i>
+                  </div>
+
+                  <!-- Second level children (deeply nested) -->
+                  <ul class="nested-group-items" [class.expanded]="child.expanded">
+                    <li *ngFor="let nestedChild of child.children">
+                      <a [routerLink]="nestedChild.path" routerLinkActive="active">
+                        <i class="material-icons">{{nestedChild.icon}}</i>
+                        <span class="nav-text">{{nestedChild.titleAr}}</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+              </ng-container>
+            </ul>
+          </li>
+        </ng-container>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <nav class="navbar" *ngIf="navigation$ | async as nav">
+      <div class="navbar-start">
+        <button class="menu-btn" (click)="toggleSidebar()">
+          <i class="material-icons">menu</i>
+        </button>
+        <h1 class="page-title">لوحة التحكم</h1>
+      </div>
+
+      <div class="navbar-end">
+        <ng-container *ngFor="let item of nav.navbarItems">
+          <a [routerLink]="item.path" class="navbar-item">
+            <i class="material-icons">{{item.icon}}</i>
+            <span>{{item.titleAr}}</span>
+          </a>
+        </ng-container>
+
+    
+      
+
+        <div class="user-menu" *ngIf="currentUser$ | async as user">
+          <button class="user-btn">
+            <i class="material-icons">account_circle</i>
+            <span>{{user.prenom || 'مستخدم'}}</span>
+          </button>
+          <div class="user-dropdown">
+            <a [routerLink]="'/dashboard/' + (user.role ? user.role.toLowerCase() : 'user') + '/profile'">
+              <i class="material-icons">person</i>
+              الملف الشخصي
+            </a>
+            <button (click)="logout()">
+              <i class="material-icons">logout</i>
+              تسجيل الخروج
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div> 

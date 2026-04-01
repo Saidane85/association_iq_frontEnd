@@ -1,0 +1,187 @@
+<div class="teacher-dashboard">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <span class="quran-icon">📖</span>
+        <div>
+          <h1 class="app-title">لوحة تحكم المعلم</h1>
+          <p class="app-subtitle">إدارة الجداول والطلاب</p>
+        </div>
+      </div>
+      <div class="user-section">
+        <div class="user-avatar">{{ userProfile?.prenom?.charAt(0) || 'U' }}</div>
+        <span class="user-name">{{ userProfile?.prenom }} {{ userProfile?.nom }}</span>
+        <button class="logout-button" (click)="logout()">تسجيل الخروج</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-content">
+    <div class="tabs-container">
+      <div class="tabs">
+        <button class="tab-button" [class.active-tab]="activeTab === 'schedule'" (click)="setActiveTab('schedule')">الجدول الزمني</button>
+        <button class="tab-button" [class.active-tab]="activeTab === 'students'" (click)="setActiveTab('students')">الطلاب</button>
+        <button class="tab-button" [class.active-tab]="activeTab === 'profile'" (click)="setActiveTab('profile')">الملف الشخصي</button>
+      </div>
+
+      <div class="tab-content">
+        <!-- Loading State -->
+        <div *ngIf="isLoading" class="loading-state">
+          <div class="spinner"></div>
+          <p>جاري التحميل...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div *ngIf="error && !isLoading" class="error-message">
+          <span class="error-icon">⚠️</span>
+          <p>{{ error }}</p>
+          <button class="retry-button" (click)="loadInitialData()">إعادة المحاولة</button>
+        </div>
+
+        <!-- Schedule Tab -->
+     <!-- Schedule Tab -->
+<div *ngIf="activeTab === 'schedule' && !isLoading && !error">
+  <h2 class="section-title">جدول الحصص</h2>
+  <p class="section-subtitle">جدول الحصص لهذا العام الدراسي</p>
+  
+  <div *ngIf="!message && schedule.length === 0" class="empty-schedule">
+    <span class="empty-icon">📅</span>
+    <p>لا يوجد جدول زمني متاح</p>
+  </div>
+  
+  <div *ngIf="schedule.length > 0" class="schedule-section">
+    <div class="schedule-grid">
+      <div class="schedule-grid-header">
+        <div>اليوم</div>
+        <div>الوقت</div>
+        <div>الفصل</div>
+        <div>المستوى</div>
+        <div>القاعة</div>
+        <div>عدد الطلاب</div>
+      </div>
+      <div class="schedule-grid-row" *ngFor="let session of schedule">
+        <div><span class="day-badge">{{ session.day| dayTranslate }}</span></div>
+        <div class="time-cell">{{ session.time }}</div>
+        <div class="class-cell">{{ session.class }}</div>
+        <div class="level-cell">{{ session.level || 'غير محدد' }}</div>
+        <div class="room-cell">
+          {{ session.room }}
+          <span *ngIf="session.mosque" class="mosque-badge">({{ session.mosque }})</span>
+        </div>
+        <div class="students-cell">{{ session.studentCount }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+        <!-- Students Tab -->
+        <!-- Students Tab -->
+        <div *ngIf="activeTab === 'students' && !isLoading && !error">
+          <h2 class="section-title">الطلاب</h2>
+          <p class="section-subtitle">قائمة الطلاب في الفصول المعينة</p>
+          
+          <div *ngIf="allStudents.length === 0" class="no-results">
+            <span class="empty-icon">👥</span>
+            <p>لا يوجد طلاب مسجلين</p>
+          </div>
+          
+          <div *ngIf="allStudents.length > 0" class="students-section">
+            <div class="class-filter">
+              <label for="class-select">تصفية حسب الفصل:</label>
+              <select id="class-select" [(ngModel)]="selectedClass" (change)="onClassChange()">
+                <option value="">كل الفصول</option>
+                <option *ngFor="let className of availableClasses" [value]="className">{{ className }}</option>
+              </select>
+            </div>
+            
+            <div class="students-grid">
+              <div class="student-card" *ngFor="let student of filteredStudents">
+                <div class="student-info">
+                  <h3 class="student-name">{{ student.firstName }} {{ student.lastName }}</h3>
+                  <p class="student-class">الفصل: {{ student.className || 'غير محدد' }}</p>
+                  <p class="student-level">المستوى: {{ student.levelName || 'غير محدد' }}</p>
+                </div>
+                <div class="student-actions">
+                  <div class="form-group">
+                    <textarea class="form-control" placeholder="أكتب ملاحظة..." [(ngModel)]="notes[student.id]" rows="3"></textarea>
+                    <button class="submit-button" (click)="saveNote(student.id, student.classId, notes[student.id])" [disabled]="!notes[student.id] || !student.classId">حفظ الملاحظة</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Profile Tab -->
+        <div *ngIf="activeTab === 'profile' && !isLoading && !error" class="profile-section">
+          <h2 class="section-title">الملف الشخصي</h2>
+          
+          <div *ngIf="!isEditingProfile">
+            <div class="profile-info">
+              <p><strong>الاسم:</strong> {{ userProfile?.prenom }} {{ userProfile?.nom }}</p>
+              <p><strong>البريد الإلكتروني:</strong> {{ userProfile?.email }}</p>
+              <p><strong>الهاتف:</strong> {{ userProfile?.telephone }}</p>
+              <p><strong>العنوان:</strong> {{ userProfile?.adresse }}</p>
+              <p><strong>تاريخ الميلاد:</strong> {{ userProfile?.dateNaissance | date:'yyyy-MM-dd' }}</p>
+              <p><strong>رقم البطاقة:</strong> {{ userProfile?.cin }}</p>
+            </div>
+            <button class="edit-button" (click)="isEditingProfile = true">تعديل الملف الشخصي</button>
+          </div>
+
+          <div *ngIf="isEditingProfile" class="profile-form">
+            <div class="form-group">
+              <label>الاسم الأول</label>
+              <input type="text" [(ngModel)]="profileForm.prenom">
+            </div>
+            <div class="form-group">
+              <label>الاسم الأخير</label>
+              <input type="text" [(ngModel)]="profileForm.nom">
+            </div>
+            <div class="form-group">
+              <label>البريد الإلكتروني</label>
+              <input type="email" [(ngModel)]="profileForm.email">
+            </div>
+            <div class="form-group">
+              <label>الهاتف</label>
+              <input type="text" [(ngModel)]="profileForm.telephone">
+            </div>
+            <div class="form-group">
+              <label>العنوان</label>
+              <input type="text" [(ngModel)]="profileForm.adresse">
+            </div>
+            <div class="form-group">
+              <label>تاريخ الميلاد</label>
+              <input type="date" [(ngModel)]="profileForm.dateNaissance">
+            </div>
+            <div class="form-group">
+              <label>رقم البطاقة</label>
+              <input type="text" [(ngModel)]="profileForm.cin">
+            </div>
+            
+            <div class="form-actions">
+              <button class="save-button" (click)="updateProfile()">حفظ التغييرات</button>
+              <button class="cancel-button" (click)="isEditingProfile = false">إلغاء</button>
+            </div>
+          </div>
+
+          <div class="change-password">
+            <h3>تغيير كلمة المرور</h3>
+            <div class="password-form">
+              <div class="form-group">
+                <label>كلمة المرور الحالية</label>
+                <input type="password" #currentPassword>
+              </div>
+              <div class="form-group">
+                <label>كلمة المرور الجديدة</label>
+                <input type="password" #newPassword>
+              </div>
+              <button class="change-password-button" 
+                      (click)="changePassword(currentPassword.value, newPassword.value)">
+                تغيير كلمة المرور
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

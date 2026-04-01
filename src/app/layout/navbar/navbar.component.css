@@ -1,0 +1,59 @@
+/* === NAVBAR === */
+.navbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  padding: 0 24px;
+  background: linear-gradient(90deg, #388e3c, #8bc34a);
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.navbar-left button,
+.notification-btn,
+.user-menu-btn {
+  background: transparent;
+  color: #fff;
+  border: none;
+  margin-left: 12px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.navbar-left button:hover,
+.notification-btn:hover,
+.user-menu-btn:hover {
+  color: #dce775;
+}
+
+.user-avatar {
+  background: rgba(255,255,255,0.2);
+  border: 2px solid #dce775;
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  margin-left: 10px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.user-avatar:hover {
+  background: rgba(255,255,255,0.3);
+}

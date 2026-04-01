@@ -1,0 +1,155 @@
+
+<div class="selector-container" dir="rtl">
+  <div class="header">
+    <h1>إدارة الجداول الزمنية</h1>
+    <p class="subtitle">السنة الأكاديمية الحالية: {{currentAcademicYear}}</p>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading" *ngIf="isLoading">
+    <mat-spinner diameter="50" color="primary"></mat-spinner>
+    <p>جاري تحميل البيانات...</p>
+  </div>
+
+  <!-- Year Selection -->
+  <div class="year-selection" *ngIf="!isLoading">
+    <h2><mat-icon>event</mat-icon> اختيار السنة الأكاديمية</h2>
+    <div class="years-grid">
+      <!-- Current year card (always shown first) -->
+      <mat-card [class.selected]="selectedYear === currentAcademicYear"
+                [class.current]="true"
+                (click)="selectYear(currentAcademicYear)">
+        <mat-card-content>
+          <div class="year-content">
+            <h3>{{ currentAcademicYear }}</h3>
+            <div class="year-badge">
+              <mat-icon>star</mat-icon>
+              <span>السنة الحالية</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Other available years -->
+      <mat-card *ngFor="let year of availableYears" 
+                [class.selected]="selectedYear === year"
+                (click)="selectYear(year)">
+        <mat-card-content>
+          <div class="year-content">
+            <h3>{{ year }}</h3>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Timetable Display -->
+  <div class="timetable-display" *ngIf="selectedYear && !isLoading">
+    <div class="section-header">
+      <h2><mat-icon>calendar_today</mat-icon> الجدول الزمني للسنة {{ selectedYear }}</h2>
+      <div class="header-actions">
+        <button mat-raised-button 
+                color="primary" 
+                (click)="generateNewTimetable()"
+                *ngIf="timetablesForYear.length === 0"
+                [disabled]="selectedYear !== currentAcademicYear || isGenerating"
+                [matTooltip]="selectedYear !== currentAcademicYear ? 'يمكن إنشاء جدول زمني جديد فقط للسنة الحالية' : ''">
+          <mat-icon>add_circle</mat-icon>
+          {{ isGenerating ? 'جاري الإنشاء...' : 'إنشاء جدول جديد' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Timetable Card -->
+    <div *ngIf="currentTimetable">
+      <mat-card class="timetable-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>schedule</mat-icon>
+            الجدول الزمني لسنة {{ selectedYear }}
+          </mat-card-title>
+          <mat-card-subtitle>
+            تم الإنشاء في {{ currentTimetable.generationDate | date:'dd/MM/yyyy' }}
+          </mat-card-subtitle>
+          <div class="status-badge">
+            <mat-chip [color]="getStatusColor(currentTimetable.status)" selected>
+              {{ getStatusDisplayName(currentTimetable.status) }}
+            </mat-chip>
+          </div>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="timetable-info">
+            <div class="info-item">
+              <mat-icon>list_alt</mat-icon>
+              <span>{{ currentTimetable.sessions?.length || 0 }} حصة</span>
+            </div>
+            <div class="info-item" *ngIf="currentTimetable.active">
+              <mat-icon>check_circle</mat-icon>
+              <span>نشط</span>
+            </div>
+            <div class="info-item" *ngIf="currentTimetable.locked">
+              <mat-icon>lock</mat-icon>
+              <span>مقفل</span>
+            </div>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions align="end">
+          <button mat-button color="primary" (click)="viewTimetable(currentTimetable)">
+            <mat-icon>visibility</mat-icon>
+            عرض الجدول
+          </button>
+          <button mat-raised-button color="accent" 
+                  (click)="publishTimetable(currentTimetable)" 
+                  *ngIf="currentTimetable.status === 'DRAFT' && (currentTimetable.sessions?.length ?? 0) > 0"
+                  [disabled]="isLoading"
+                  matTooltip="ينشر الجدول ويمنعه من التعديل">
+            <mat-icon>publish</mat-icon>
+            نشر الجدول
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+
+    <!-- Empty State -->
+    <div class="no-timetable" *ngIf="!currentTimetable">
+      <div class="empty-state">
+        <mat-icon>hourglass_empty</mat-icon>
+        <h3>لا يوجد جدول زمني</h3>
+        <p>لم يتم إنشاء جدول زمني لهذه السنة الأكاديمية بعد</p>
+        <button mat-raised-button 
+                color="primary" 
+                (click)="generateNewTimetable()"
+                [disabled]="selectedYear !== currentAcademicYear"
+                [matTooltip]="selectedYear !== currentAcademicYear ? 'غير مسموح بالإنشاء لسنوات سابقة' : ''"
+                class="create-button">
+        
+          <span class="button-text">إنشاء جدول جديد</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Unscheduled Classes -->
+    <div *ngIf="showUnscheduled" class="unscheduled-classes">
+      <div class="section-header">
+        <h2><mat-icon>warning</mat-icon> فصول غير مجدولة</h2>
+      </div>
+      <mat-card class="unscheduled-card">
+        <mat-card-content>
+          <p>بعض الفصول لم يتم جدولتها بسبب نقص الموارد:</p>
+          <ul>
+            <li *ngFor="let entry of unscheduledClasses | keyvalue">
+              {{ entry.key }}: {{ entry.value }}
+            </li>
+          </ul>
+        </mat-card-content>
+        <mat-card-actions align="end">
+          <button mat-raised-button color="primary" (click)="handleUnscheduledOptions(currentTimetable!)">
+            <mat-icon>settings</mat-icon> معالجة الفصول غير المجدولة
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,204 @@
+<div class="admin-register-container">
+  <mat-card class="admin-register-card">
+    <mat-card-header>
+      <mat-card-title>تسجيل معلم جديد</mat-card-title>
+      <mat-card-subtitle>إنشاء حساب لمعلم جديد في النظام</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="admin-register-form" *ngIf="!showCredentials && !emailSent">
+        <!-- Personal Information -->
+        <div class="form-section">
+          <h3 class="section-title">المعلومات الشخصية</h3>
+          
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>الاسم</mat-label>
+              <input matInput formControlName="nom" placeholder="أدخل الاسم">
+              <mat-error *ngIf="registerForm.get('nom')?.hasError('required')">
+                الاسم مطلوب
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>اللقب</mat-label>
+              <input matInput formControlName="prenom" placeholder="أدخل اللقب">
+              <mat-error *ngIf="registerForm.get('prenom')?.hasError('required')">
+                اللقب مطلوب
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>تاريخ الميلاد</mat-label>
+              <input matInput [matDatepicker]="picker" formControlName="dateNaissance" [max]="maxDate">
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+              <mat-error *ngIf="registerForm.get('dateNaissance')?.hasError('required')">
+                تاريخ الميلاد مطلوب
+              </mat-error>
+            </mat-form-field>
+<mat-form-field appearance="outline">
+  <mat-label>رقم الهوية</mat-label>
+  <input matInput formControlName="cin" 
+         placeholder="أدخل رقم الهوية (8 أرقام)"
+         inputmode="numeric"
+         maxlength="8">
+  <mat-error *ngIf="registerForm.get('cin')?.hasError('required')">
+    رقم الهوية مطلوب
+  </mat-error>
+  <mat-error *ngIf="registerForm.get('cin')?.hasError('pattern')">
+    يجب أن يكون رقم الهوية 8 أرقام
+  </mat-error>
+</mat-form-field>
+        <mat-form-field appearance="outline">
+  <mat-label>رقم الهاتف</mat-label>
+  <input matInput formControlName="telephone" 
+         placeholder="أدخل رقم الهاتف (8 أرقام)"
+         inputmode="numeric"
+         maxlength="8">
+  <mat-error *ngIf="registerForm.get('telephone')?.hasError('required')">
+    رقم الهاتف مطلوب
+  </mat-error>
+  <mat-error *ngIf="registerForm.get('telephone')?.hasError('pattern')">
+    يجب أن يكون رقم الهاتف 8 أرقام
+  </mat-error>
+</mat-form-field>
+
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>الجنس</mat-label>
+              <mat-select formControlName="genre">
+                <mat-option [value]="genreEnum.HOMME">ذكر</mat-option>
+                <mat-option [value]="genreEnum.FEMME">أنثى</mat-option>
+              </mat-select>
+              <mat-error *ngIf="registerForm.get('genre')?.hasError('required')">
+                الجنس مطلوب
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="form-section">
+          <h3 class="section-title">معلومات الاتصال</h3>
+          
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>البريد الإلكتروني</mat-label>
+              <input matInput formControlName="email" type="email" placeholder="أدخل البريد الإلكتروني">
+              <mat-error *ngIf="registerForm.get('email')?.hasError('required')">
+                البريد الإلكتروني مطلوب
+              </mat-error>
+              <mat-error *ngIf="registerForm.get('email')?.hasError('email')">
+                البريد الإلكتروني غير صالح
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>رقم الهاتف</mat-label>
+              <input matInput formControlName="telephone" placeholder="أدخل رقم الهاتف">
+              <mat-error *ngIf="registerForm.get('telephone')?.hasError('pattern')">
+                رقم الهاتف غير صالح
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>العنوان</mat-label>
+            <textarea matInput formControlName="adresse" placeholder="أدخل العنوان"></textarea>
+          </mat-form-field>
+        </div>
+
+        <!-- Professional Information -->
+        <div class="form-section">
+          <h3 class="section-title">المعلومات المهنية</h3>
+          
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>نوع المعلم</mat-label>
+              <mat-select formControlName="typeProf">
+                <mat-option *ngFor="let type of teacherTypes" [value]="type.value">
+                  {{type.label}}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="registerForm.get('typeProf')?.hasError('required')">
+                نوع المعلم مطلوب
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>المستوى التعليمي</mat-label>
+              <mat-select formControlName="educationalLevel">
+                <mat-option *ngFor="let level of educationalLevels" [value]="level.value">
+                  {{level.label}}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="registerForm.get('educationalLevel')?.hasError('required')">
+                المستوى التعليمي مطلوب
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>الشهادة</mat-label>
+              <input matInput formControlName="certificat" placeholder="أدخل الشهادة (إن وجدت)">
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>ملاحظات إضافية</mat-label>
+            <textarea matInput formControlName="additionalNotes" 
+                      placeholder="أضف أي ملاحظات إضافية"></textarea>
+          </mat-form-field>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit" 
+                  [disabled]="isLoading">
+            <span *ngIf="!isLoading">تسجيل المعلم</span>
+            <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+          </button>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" *ngIf="error">
+          {{error}}
+        </div>
+      </form>
+
+      <!-- Email Sent Success Message -->
+      <div *ngIf="emailSent" class="success-container">
+        <div class="success-icon">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <h2>تم تسجيل المعلم بنجاح!</h2>
+        <p>تم إرسال بريد إلكتروني إلى <strong>{{registerForm.get('email')?.value}}</strong> مع تعليمات لتعيين كلمة المرور.</p>
+        <div class="success-actions">
+          <button mat-raised-button color="primary" (click)="resetForm()">
+            <mat-icon>add</mat-icon>
+            تسجيل معلم جديد
+          </button>
+        </div>
+      </div>
+
+      <!-- Credentials Card (shown after successful registration) -->
+      <div *ngIf="showCredentials">
+        <app-credential-card 
+          [printableHtml]="credentialsHtml || ''" 
+          title="تم تسجيل المعلم بنجاح!" 
+          subtitle="يمكنك طباعة بطاقة الاعتماد أدناه وتسليمها للمعلم">
+          <button mat-raised-button color="accent" (click)="resetForm()">
+            <mat-icon>add</mat-icon>
+            تسجيل معلم جديد
+          </button>
+        </app-credential-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

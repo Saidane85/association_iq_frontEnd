@@ -1,0 +1,92 @@
+<div class="notification-center" dir="rtl">
+  <!-- Notification Bell -->
+  <button mat-icon-button 
+          class="notification-trigger"
+          (click)="toggleNotifications()"
+          [matBadge]="unreadCount"
+          [matBadgeHidden]="unreadCount === 0"
+          matBadgeColor="warn">
+    <mat-icon>notifications</mat-icon>
+  </button>
+
+  <!-- Notifications Panel -->
+  <div class="notifications-panel" 
+       *ngIf="showNotifications" 
+       @slideInOut>
+    
+    <!-- Panel Header -->
+    <div class="panel-header">
+      <h3>الإشعارات</h3>
+      <div class="header-actions">
+        <button mat-button 
+                color="primary" 
+                (click)="markAllAsRead()"
+                [disabled]="unreadCount === 0">
+          <mat-icon>done_all</mat-icon>
+          قراءة الكل
+        </button>
+        <button mat-icon-button (click)="toggleNotifications()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Notifications List -->
+    <div class="notifications-list">
+      <div class="notification-item" 
+           *ngFor="let notification of notifications; trackBy: trackByNotificationId"
+           [class.unread]="!notification.read"
+           [class]="notification.type"
+           @notificationItem>
+        
+        <div class="notification-content" (click)="markAsRead(notification)">
+          <div class="notification-header">
+            <mat-icon [color]="getNotificationColor(notification.type)">
+              {{ getNotificationIcon(notification.type) }}
+            </mat-icon>
+            <div class="notification-info">
+              <h4>{{ notification.title }}</h4>
+              <span class="notification-date">{{ notification.date | date:'short' }}</span>
+            </div>
+            <button mat-icon-button 
+                    class="delete-btn"
+                    (click)="deleteNotification(notification.id); $event.stopPropagation()">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+          
+          <div class="notification-message">
+            <p>{{ notification.message }}</p>
+          </div>
+          
+          <div class="notification-actions" *ngIf="notification.link">
+            <button mat-button 
+                    color="primary" 
+                    (click)="navigateTo(notification.link); $event.stopPropagation()">
+              <mat-icon>open_in_new</mat-icon>
+              عرض التفاصيل
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-notifications" *ngIf="notifications.length === 0">
+        <mat-icon>notifications_none</mat-icon>
+        <p>لا توجد إشعارات</p>
+      </div>
+
+      <!-- Loading State -->
+      <div class="loading-notifications" *ngIf="isLoading">
+        <mat-spinner diameter="30"></mat-spinner>
+        <p>جاري التحميل...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backdrop -->
+  <div class="notifications-backdrop" 
+       *ngIf="showNotifications" 
+       (click)="toggleNotifications()">
+  </div>
+</div>

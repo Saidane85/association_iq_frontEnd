@@ -1,0 +1,72 @@
+<div class="first-login-container">
+  <div class="first-login-card">
+    <div class="header">
+      <h2>تعيين كلمة المرور</h2>
+      <div class="logo">
+        <img src="assets/img/logo.jpeg" alt="جمعية اقرأ لتعليم القرآن الكريم" class="association-logo">
+      </div>
+    </div>
+    
+    <div class="welcome-message">
+      <p>مرحباً بك في جمعية اقرأ لتعليم القرآن الكريم</p>
+      <p>يرجى تعيين كلمة مرور جديدة للدخول إلى حسابك</p>
+    </div>
+    
+    <div *ngIf="error" class="error-alert">
+      {{ error }}
+    </div>
+
+    <form [formGroup]="firstLoginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="password">كلمة المرور الجديدة</label>
+        <div class="input-container">
+          <i class="fas fa-lock"></i>
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            id="password"
+            formControlName="password"
+            placeholder="أدخل كلمة المرور الجديدة"
+            [class.is-invalid]="submitted && firstLoginForm.get('password')?.invalid"
+          />
+          <button type="button" class="password-toggle" (click)="togglePasswordVisibility()">
+            <i class="fas" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+          </button>
+        </div>
+        <div class="error-message" *ngIf="submitted && firstLoginForm.get('password')?.invalid">
+          <span *ngIf="firstLoginForm.get('password')?.errors?.['required']">كلمة المرور مطلوبة</span>
+          <span *ngIf="firstLoginForm.get('password')?.errors?.['minlength']">يجب أن تتكون كلمة المرور من 8 أحرف على الأقل</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">تأكيد كلمة المرور</label>
+        <div class="input-container">
+          <i class="fas fa-lock"></i>
+          <input
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            id="confirmPassword"
+            formControlName="confirmPassword"
+            placeholder="أعد إدخال كلمة المرور الجديدة"
+            [class.is-invalid]="submitted && firstLoginForm.get('confirmPassword')?.invalid"
+          />
+          <button type="button" class="password-toggle" (click)="toggleConfirmPasswordVisibility()">
+            <i class="fas" [class.fa-eye]="!showConfirmPassword" [class.fa-eye-slash]="showConfirmPassword"></i>
+          </button>
+        </div>
+        <div class="error-message" *ngIf="submitted && firstLoginForm.get('confirmPassword')?.invalid">
+          <span *ngIf="firstLoginForm.get('confirmPassword')?.errors?.['required']">تأكيد كلمة المرور مطلوب</span>
+          <span *ngIf="firstLoginForm.get('confirmPassword')?.errors?.['mismatch']">كلمات المرور غير متطابقة</span>
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="isLoading" class="submit-button">
+        <span *ngIf="!isLoading">تعيين كلمة المرور</span>
+        <span *ngIf="isLoading" class="spinner"></span>
+      </button>
+
+      <div class="login-link">
+        هل لديك حساب بالفعل؟ <a routerLink="/auth/login">تسجيل الدخول</a>
+      </div>
+    </form>
+  </div>
+</div> 

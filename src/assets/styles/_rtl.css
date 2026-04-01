@@ -1,0 +1,20 @@
+/* RTL Direction */
+body {
+    direction: rtl;
+    text-align: right;
+  }
+  
+  /* Bootstrap RTL Overrides */
+  .dropdown-menu {
+    text-align: right;
+  }
+  
+  .form-check {
+    padding-right: 1.5em;
+    padding-left: 0;
+  }
+  
+  .form-check-input {
+    margin-right: -1.5em;
+    margin-left: 0;
+  }

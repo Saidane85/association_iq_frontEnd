@@ -1,0 +1,384 @@
+<div class="student-dashboard" dir="rtl">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="quran-icon">📖</div>
+        <div>
+          <h1 class="app-title">حساب الطالب</h1>
+          <p class="app-subtitle">الجمعية القرآنية</p>
+        </div>
+      </div>
+      <div class="user-section">
+        <div class="user-avatar">{{user.prenom?.charAt(0) || 'م'}}</div>
+        <span class="user-name">{{user.prenom || 'مستخدم'}} {{user.nom || ''}}</span>
+        <button (click)="logout()" class="logout-button">
+          تسجيل الخروج
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-content">
+    <!-- Tabs -->
+    <div class="tabs-container">
+      <div class="tabs">
+        <button *ngFor="let tab of tabs"
+                (click)="activeTab = tab.id"
+                [class.active-tab]="activeTab === tab.id"
+                class="tab-button">
+          {{tab.label}}
+        </button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+        <!-- Schedule Tab -->
+        <div *ngIf="activeTab === 'schedule'" class="schedule-section">
+          <h3 class="section-title">جدولي الدراسي</h3>
+          <p class="section-subtitle">دروسك لهذا الأسبوع</p>
+          
+          <div *ngIf="loadingSchedule" class="loading-state">
+            <div class="spinner"></div>
+            <p>جاري تحميل الجدول الدراسي...</p>
+          </div>
+          
+          <div *ngIf="!loadingSchedule && scheduleMessage" class="no-schedule-message">
+            {{scheduleMessage}}
+          </div>
+          
+          <div *ngIf="!loadingSchedule && !scheduleMessage && schedule.length > 0" class="schedule-grid">
+            <div class="schedule-grid-header">
+              <div class="day-header">اليوم</div>
+              <div class="time-header">الوقت</div>
+              <div class="subject-header">المادة</div>
+              <div class="teacher-header">المدرس</div>
+              <div class="room-header">القاعة</div>
+            </div>
+            
+            <div *ngFor="let item of schedule" class="schedule-grid-row">
+              <div class="day-cell">
+                <span class="day-badge">{{ item.day | dayTranslate }}</span>
+              </div>
+              <div class="time-cell">
+                <span class="time-text">{{ item.time }}</span>
+              </div>
+              <div class="subject-cell">{{ item.subject }}</div>
+              <div class="teacher-cell">{{ item.teacher }}</div>
+              <div class="room-cell">{{ item.room }}</div>
+            </div>
+          </div>
+          
+          <div *ngIf="!loadingSchedule && !scheduleMessage && schedule.length === 0" class="empty-schedule">
+            <div class="empty-icon">📅</div>
+            <p>لا توجد دروس مجدولة لهذا الأسبوع</p>
+          </div>
+        </div>
+
+        <!-- Results Tab -->
+<div *ngIf="activeTab === 'results'" class="results-section">
+  <div class="results-filters">
+    <h3 class="section-title">نتائجي</h3>
+    
+    <div class="filter-controls">
+      <div class="filter-group">
+        <label class="filter-label">تصفية حسب:</label>
+        <select [(ngModel)]="selectedAcademicYear" (change)="filterResults()" class="filter-select">
+          <option value="">جميع السنوات</option>
+          <option *ngFor="let year of availableAcademicYears" [value]="year">{{ year }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  
+  <div *ngIf="loadingResults" class="loading-state">
+    <div class="spinner"></div>
+    <p>جاري تحميل النتائج...</p>
+  </div>
+  
+  <div *ngIf="!loadingResults" class="results-container">
+    <div class="class-results-list">
+      <div *ngFor="let classResult of filteredClassResults" class="class-result-card">
+        <div class="class-header">
+          <div class="class-info">
+            <h4 class="class-name">{{classResult.className || 'غير متوفر'}}</h4>
+            <p class="class-semester">{{classResult.academicYear || 'غير متوفر'}}</p>
+          </div>
+          
+          <div class="jury-decision-card" *ngIf="classResult.juryDecision">
+            <div class="decision-status" [ngClass]="{'passed': classResult.juryDecision?.decision === 'PASS', 'failed': classResult.juryDecision?.decision === 'FAIL'}">
+              <div class="decision-header">
+                <span class="decision-icon">⚖️</span>
+                <span class="decision-label">قرار اللجنة</span>
+              </div>
+              <div class="decision-value">
+                {{classResult.juryDecision?.decision === 'PASS' ? 'نجح' : 'رسب'}}
+              </div>
+            </div>
+            <p class="jury-comments" *ngIf="classResult.juryDecision?.comments">
+              {{classResult.juryDecision?.comments}}
+            </p>
+          </div>
+        </div>
+        
+        <div class="exams-section">
+          <h5 class="exams-title">الامتحانات ({{classResult.examResults.length}})</h5>
+          
+          <div class="exams-list" *ngIf="classResult.examResults.length > 0">
+            <div *ngFor="let exam of classResult.examResults" class="exam-item">
+              <div class="exam-info">
+                <div class="exam-type">{{exam.examTypeName || 'غير متوفر'}}</div>
+              </div>
+              <div class="exam-score">
+                <div class="score-display">
+                  {{exam.score}}/{{exam.scale}}
+                  <span class="converted-score" *ngIf="exam.scale === 20">
+                    ({{exam.score * 5}}/100)
+                  </span>
+                </div>
+                <div class="appreciation">
+                  {{getAppreciation(exam.score, exam.scale)}}
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div *ngIf="classResult.examResults.length === 0" class="no-exams">
+            لا توجد امتحانات معتمدة بعد
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div *ngIf="!loadingResults && filteredClassResults.length === 0" class="no-results">
+      <div class="empty-icon">🔍</div>
+      <p>لا توجد نتائج متاحة</p>
+    </div>
+  </div>
+</div>
+        <!-- Account Tab -->
+        <div *ngIf="activeTab === 'account'" class="account-section">
+          <div class="account-tabs">
+            <button *ngFor="let tab of accountTabs" 
+                    [class]="'account-tab ' + (accountSubTab === tab.id ? 'active' : '')"
+                    (click)="accountSubTab = tab.id">
+              {{tab.label}}
+            </button>
+          </div>
+
+          <!-- Profile Tab -->
+          <div *ngIf="accountSubTab === 'profile'" class="profile-tab">
+            <h3 class="section-title">الملف الشخصي</h3>
+            
+            <div *ngIf="!isEditingProfile" class="profile-view">
+              <div class="profile-info-grid">
+                <div class="info-item">
+                  <label class="info-label">اسم المستخدم:</label>
+                  <span class="info-value">{{user.username || 'غير متوفر'}}</span>
+                </div>
+                
+                <div class="info-item">
+                  <label class="info-label">الاسم الأول:</label>
+                  <span class="info-value">{{user.prenom || 'غير متوفر'}}</span>
+                </div>
+                
+                <div class="info-item">
+                  <label class="info-label">اسم العائلة:</label>
+                  <span class="info-value">{{user.nom || 'غير متوفر'}}</span>
+                </div>
+                
+                <div class="info-item">
+                  <label class="info-label">البريد الإلكتروني:</label>
+                  <span class="info-value">{{user.email || 'غير متوفر'}}</span>
+                </div>
+                
+                <div class="info-item">
+                  <label class="info-label">رقم الهاتف:</label>
+                  <span class="info-value">{{user.telephone || 'غير متوفر'}}</span>
+                </div>
+                
+                <div class="info-item">
+                  <label class="info-label">العنوان:</label>
+                  <span class="info-value">{{user.adresse || 'غير متوفر'}}</span>
+                </div>
+                
+                <div class="info-item">
+                  <label class="info-label">تاريخ الميلاد:</label>
+                  <span class="info-value">{{formatDisplayDate(user.dateNaissance ?? null) || 'غير متوفر'}}</span>
+                </div>
+                
+                <div class="info-item" *ngIf="user.cin">
+                  <label class="info-label">رقم الهوية:</label>
+                  <span class="info-value">{{user.cin}}</span>
+                </div>
+                
+                <div class="info-item" *ngIf="user.medicalConditions">
+                  <label class="info-label">الحالة الصحية:</label>
+                  <span class="info-value">{{user.medicalConditions}}</span>
+                </div>
+                
+                <div class="info-item" *ngIf="user.additionalNotes">
+                  <label class="info-label">ملاحظات إضافية:</label>
+                  <span class="info-value">{{user.additionalNotes}}</span>
+                </div>
+              </div>
+              
+              <div class="profile-actions">
+                <button class="btn btn-primary" 
+                        (click)="startEditingProfile()"
+                        [disabled]="!canEditProfile()">
+                  تعديل الملف الشخصي
+                </button>
+                <p *ngIf="!canEditProfile()" class="restriction-note">
+                  لا يمكن للطلاب القاصرين تعديل ملفهم الشخصي
+                </p>
+              </div>
+            </div>
+
+            <div *ngIf="isEditingProfile" class="profile-edit">
+              <form class="profile-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label">اسم المستخدم:</label>
+                    <input type="text" class="form-input" 
+                           [(ngModel)]="profileForm.username"
+                           name="username"
+                           placeholder="اسم المستخدم">
+                  </div>
+                  
+                  <div class="form-group">
+                    <label class="form-label">الاسم الأول:</label>
+                    <input type="text" class="form-input" 
+                           [(ngModel)]="profileForm.prenom"
+                           name="prenom"
+                           placeholder="الاسم الأول">
+                  </div>
+                  
+                  <div class="form-group">
+                    <label class="form-label">اسم العائلة:</label>
+                    <input type="text" class="form-input" 
+                           [(ngModel)]="profileForm.nom"
+                           name="nom"
+                           placeholder="اسم العائلة">
+                  </div>
+                  
+                  <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني:</label>
+                    <input type="email" class="form-input" 
+                           [(ngModel)]="profileForm.email"
+                           name="email"
+                           placeholder="البريد الإلكتروني">
+                  </div>
+                  
+                  <div class="form-group">
+                    <label class="form-label">رقم الهاتف:</label>
+                    <input type="tel" class="form-input" 
+                           [(ngModel)]="profileForm.telephone"
+                           name="telephone"
+                           placeholder="رقم الهاتف">
+                  </div>
+                  
+                  <div class="form-group">
+                    <label class="form-label">العنوان:</label>
+                    <input type="text" class="form-input" 
+                           [(ngModel)]="profileForm.adresse"
+                           name="adresse"
+                           placeholder="العنوان">
+                  </div>
+                  
+                  <div class="form-group">
+                    <label class="form-label">تاريخ الميلاد:</label>
+                    <input type="date" class="form-input" 
+                           [(ngModel)]="profileForm.dateNaissance"
+                           name="dateNaissance">
+                  </div>
+                  
+                  <div class="form-group" *ngIf="user.adult">
+                    <label class="form-label">رقم الهوية:</label>
+                    <input type="text" class="form-input" 
+                           [(ngModel)]="profileForm.cin"
+                           name="cin"
+                           placeholder="رقم الهوية">
+                  </div>
+                  
+                  <div class="form-group full-width" *ngIf="user.adult">
+                    <label class="form-label">الحالة الصحية:</label>
+                    <textarea class="form-textarea" 
+                              [(ngModel)]="profileForm.medicalConditions"
+                              name="medicalConditions"
+                              placeholder="الحالة الصحية"
+                              rows="3"></textarea>
+                  </div>
+                  
+                  <div class="form-group full-width" *ngIf="user.adult">
+                    <label class="form-label">ملاحظات إضافية:</label>
+                    <textarea class="form-textarea" 
+                              [(ngModel)]="profileForm.additionalNotes"
+                              name="additionalNotes"
+                              placeholder="ملاحظات إضافية"
+                              rows="3"></textarea>
+                  </div>
+                </div>
+                
+                <div class="form-actions">
+                  <button type="button" class="btn btn-primary" 
+                          (click)="saveProfile()"
+                          [disabled]="updatingProfile">
+                    {{updatingProfile ? 'جاري الحفظ...' : 'حفظ التغييرات'}}
+                  </button>
+                  <button type="button" class="btn btn-secondary" 
+                          (click)="cancelEditingProfile()">
+                    إلغاء
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Password Tab -->
+          <div *ngIf="accountSubTab === 'password'" class="password-tab">
+            <h3 class="section-title">تغيير كلمة المرور</h3>
+            
+            <div *ngIf="!canEditProfile()" class="restriction-message">
+              <p>لا يمكن للطلاب القاصرين تغيير كلمة المرور</p>
+            </div>
+            
+            <form *ngIf="canEditProfile()" class="password-form">
+              <div class="form-group">
+                <label class="form-label">كلمة المرور الحالية:</label>
+                <input type="password" class="form-input" 
+                       [(ngModel)]="currentPassword"
+                       name="currentPassword"
+                       placeholder="كلمة المرور الحالية">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">كلمة المرور الجديدة:</label>
+                <input type="password" class="form-input" 
+                       [(ngModel)]="newPassword"
+                       name="newPassword"
+                       placeholder="كلمة المرور الجديدة">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">تأكيد كلمة المرور الجديدة:</label>
+                <input type="password" class="form-input" 
+                       [(ngModel)]="confirmPassword"
+                       name="confirmPassword"
+                       placeholder="تأكيد كلمة المرور الجديدة">
+              </div>
+              
+              <div class="form-actions">
+                <button type="button" class="btn btn-primary" 
+                        (click)="changePassword()"
+                        [disabled]="!canChangePassword() || changingPassword">
+                  {{changingPassword ? 'جاري التغيير...' : 'تغيير كلمة المرور'}}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

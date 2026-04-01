@@ -1,0 +1,83 @@
+<div class="sidebar" [class.collapsed]="!isOpen">
+  <div class="sidebar-header">
+    <button mat-icon-button (click)="toggleSidebar.emit()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <div class="sidebar-title" *ngIf="isOpen">نظام إدارة المدرسة</div>
+  </div>
+
+  <div class="sidebar-menu">
+    <ng-container *ngFor="let item of filteredMenuItems">
+      <div class="menu-item" 
+           [class.active]="isRouteActive(item.route)"
+           [class.has-children]="item.children?.length"
+           (click)="toggleExpand(item)">
+        
+        <mat-icon class="menu-icon">{{ item.icon }}</mat-icon>
+        <span class="menu-text" *ngIf="isOpen">{{ item.title }}</span>
+        
+        <mat-icon class="expand-icon" *ngIf="item.children?.length && isOpen">
+          {{ item.expanded ? 'expand_less' : 'expand_more' }}
+        </mat-icon>
+      </div>
+
+      <div class="submenu" *ngIf="item.children?.length && isOpen" [class.expanded]="item.expanded">
+        <ng-container *ngFor="let child of item.children">
+          <!-- Regular submenu item -->
+          <div *ngIf="!child.children?.length" class="submenu-item" 
+               [class.active]="isRouteActive(child.route)"
+               (click)="navigateTo(child.route)">
+            
+            <mat-icon class="submenu-icon">{{ child.icon }}</mat-icon>
+            <span class="submenu-text">{{ child.title }}</span>
+          </div>
+          
+          <!-- Nested submenu -->
+          <ng-container *ngIf="child.children?.length">
+            <div class="submenu-item has-children" 
+                 (click)="toggleExpand(child); $event.stopPropagation()">
+              <mat-icon class="submenu-icon">{{ child.icon }}</mat-icon>
+              <span class="submenu-text">{{ child.title }}</span>
+              <mat-icon class="expand-icon small">
+                {{ child.expanded ? 'expand_less' : 'expand_more' }}
+              </mat-icon>
+            </div>
+            
+            <!-- Nested submenu items -->
+            <div class="nested-submenu" [class.expanded]="child.expanded">
+              <div class="nested-submenu-item" 
+                   *ngFor="let nestedChild of child.children"
+                   [class.active]="isRouteActive(nestedChild.route)"
+                   (click)="navigateTo(nestedChild.route); $event.stopPropagation()">
+                
+                <mat-icon class="nested-submenu-icon">{{ nestedChild.icon }}</mat-icon>
+                <span class="nested-submenu-text">{{ nestedChild.title }}</span>
+              </div>
+            </div>
+          </ng-container>
+        </ng-container>
+      </div>
+    </ng-container>
+  </div>
+
+  <div class="sidebar-footer" *ngIf="isOpen">
+    <div class="user-info">
+      <div class="user-avatar">
+        <mat-icon>person</mat-icon>
+      </div>
+      <div class="user-details">
+        <div class="user-role" [ngSwitch]="currentUserRole">
+          <span *ngSwitchCase="'ADMIN'">مدير النظام</span>
+          <span *ngSwitchCase="'ENSEIGANT'">معلم</span>
+          <span *ngSwitchCase="'CONDIDAT'">مرشح</span>
+          <span *ngSwitchCase="'PARENT'">ولي أمر</span>
+          <span *ngSwitchCase="'AGENT'">عون إداري</span>
+        </div>
+      </div>
+    </div>
+    <button mat-button class="logout-btn" (click)="logout()">
+      <mat-icon>exit_to_app</mat-icon>
+      <span>تسجيل الخروج</span>
+    </button>
+  </div>
+</div>

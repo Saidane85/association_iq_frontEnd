@@ -1,0 +1,446 @@
+$primary: #388e3c;
+$accent: #8bc34a;
+$warn: #f44336;
+$success: #4caf50;
+
+.user-management-compact {
+  padding: 16px;
+  max-width: 100%;
+  overflow: hidden;
+
+  // Compact Header
+  .compact-header {
+    background: linear-gradient(135deg, $primary 0%, darken($primary, 10%) 100%);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    
+    h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      
+      mat-icon {
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  // Compact Filters
+  .compact-filters {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 12px;
+
+      .search-field, .phone-field, .role-field, .status-field {
+        ::ng-deep .mat-form-field-wrapper {
+          padding-bottom: 0.5em;
+        }
+        
+        ::ng-deep .mat-form-field-infix {
+          padding: 0.3em 0 0.5em 0;
+        }
+      }
+
+      .refresh-btn {
+        height: 40px;
+        min-width: 40px;
+        padding: 0;
+        
+        mat-icon {
+          margin: 0;
+        }
+      }
+    }
+
+    .compact-stats {
+      display: flex;
+      gap: 16px;
+      padding-top: 8px;
+      border-top: 1px solid #e0e0e0;
+
+      .stat {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.9rem;
+        color: #666;
+
+        mat-icon {
+          font-size: 1rem;
+          color: $primary;
+        }
+      }
+    }
+  }
+
+  // Table Container
+  .table-container {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+    .table-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+
+      &::-webkit-scrollbar {
+        height: 6px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: $primary;
+        border-radius: 3px;
+      }
+    }
+
+    .compact-table {
+      width: 100%;
+      min-width: 800px;
+
+      th {
+        background: $primary;
+        color: white;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 12px 8px;
+        text-align: center;
+
+        &.user-info-header {
+          min-width: 250px;
+          text-align: right;
+        }
+
+        &.actions-header {
+          width: 120px;
+        }
+      }
+
+      td {
+        padding: 8px;
+        border-bottom: 1px solid #e0e0e0;
+        font-size: 0.85rem;
+      }
+
+      .table-row {
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background-color: rgba($accent, 0.1);
+        }
+
+        &.selected {
+          background-color: rgba($primary, 0.1);
+        }
+      }
+
+      // User Info Cell
+      .user-info-cell {
+        .user-info {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+
+          .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba($accent, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+
+            mat-icon {
+              color: $primary;
+              font-size: 1.2rem;
+            }
+          }
+
+          .user-details {
+            .user-name {
+              font-weight: 600;
+              color: #333;
+              margin-bottom: 2px;
+            }
+
+            .user-meta {
+              font-size: 0.75rem;
+              color: #666;
+            }
+          }
+        }
+      }
+
+      // Contact Cell
+      .contact-cell {
+        .contact-info {
+          .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+            font-size: 0.8rem;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+
+            .contact-icon {
+              font-size: 0.9rem;
+              color: $primary;
+            }
+
+            span {
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              max-width: 150px;
+            }
+          }
+        }
+      }
+
+      // Role Chip
+      .role-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 500;
+
+        mat-icon {
+          font-size: 0.9rem;
+        }
+
+        &.role-admin {
+          background: rgba(#e91e63, 0.1);
+          color: #e91e63;
+        }
+
+        &.role-agent {
+          background: rgba(#3f51b5, 0.1);
+          color: #3f51b5;
+        }
+
+        &.role-candidate {
+          background: rgba(#009688, 0.1);
+          color: #009688;
+        }
+
+        &.role-enseignant {
+          background: rgba(#607d8b, 0.1);
+          color: #607d8b;
+        }
+      }
+
+      // Status Chip
+      .status-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 500;
+
+        mat-icon {
+          font-size: 0.9rem;
+        }
+
+        &.active {
+          background: rgba($success, 0.1);
+          color: $success;
+        }
+
+        &.inactive {
+          background: rgba($warn, 0.1);
+          color: $warn;
+        }
+      }
+
+      // Actions Cell
+      .actions-cell {
+        text-align: center;
+
+        button {
+          margin: 0 2px;
+        }
+      }
+    }
+  }
+
+  // Details Panel
+  .details-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 100vh;
+    background: white;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.1);
+    z-index: 1000;
+    overflow-y: auto;
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background: $primary;
+      color: white;
+
+      h3 {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+    }
+
+    .panel-content {
+      padding: 16px;
+
+      .detail-item {
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #e0e0e0;
+
+        strong {
+          display: block;
+          margin-bottom: 4px;
+          color: $primary;
+          font-size: 0.85rem;
+        }
+      }
+    }
+  }
+
+  // No Data
+  .no-data {
+    text-align: center;
+    padding: 48px 16px;
+    color: #666;
+
+    mat-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      color: #ccc;
+    }
+
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.2rem;
+    }
+
+    p {
+      margin: 0 0 24px 0;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 1200px) {
+  .user-management-compact {
+    .compact-filters .filter-row {
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+
+      .refresh-btn {
+        grid-column: span 3;
+        justify-self: center;
+        width: 120px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .user-management-compact {
+    padding: 8px;
+
+    .compact-filters .filter-row {
+      grid-template-columns: 1fr;
+      
+      .refresh-btn {
+        grid-column: 1;
+        width: 100%;
+      }
+    }
+
+    .table-container .compact-table {
+      min-width: 600px;
+
+      th, td {
+        padding: 6px 4px;
+        font-size: 0.8rem;
+      }
+
+      .user-info-cell .user-info {
+        gap: 8px;
+
+        .user-avatar {
+          width: 32px;
+          height: 32px;
+        }
+      }
+    }
+
+    .details-panel {
+      width: 100%;
+      left: 0;
+    }
+  }
+}
+
+// Animations
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.details-panel {
+  animation: slideIn 0.3s ease-out;
+}
+
+// Material Overrides
+::ng-deep {
+  .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+    color: $primary;
+  }
+
+  .mat-raised-button.mat-primary {
+    background-color: $primary;
+  }
+
+  .mat-menu-item.danger {
+    color: $warn;
+  }
+
+  .mat-paginator {
+    border-top: 1px solid #e0e0e0;
+  }
+}

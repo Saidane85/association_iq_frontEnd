@@ -1,0 +1,152 @@
+```html
+<div class="registration-container">
+  <div class="registration-period-alert" *ngIf="!registrationOpen">
+    <mat-icon>warning</mat-icon>
+    <div class="alert-message">
+      <h3>فترة التسجيل مغلقة</h3>
+      <p>فترة التسجيل الخارجي مغلقة حاليا. يرجى التواصل مع الإدارة للمزيد من المعلومات.</p>
+      <p>{{ registrationMessage }}</p>
+    </div>
+  </div>
+
+  <div class="loading-spinner" *ngIf="isLoading">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div class="registration-form" [class.disabled]="!registrationOpen">
+    <h2>تسجيل طالب جديد</h2>
+
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>الاسم</mat-label>
+          <input matInput formControlName="nom" required>
+          <mat-error *ngIf="registerForm.get('nom')?.hasError('required')">الاسم مطلوب</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>اللقب</mat-label>
+          <input matInput formControlName="prenom" required>
+          <mat-error *ngIf="registerForm.get('prenom')?.hasError('required')">اللقب مطلوب</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>البريد الإلكتروني</mat-label>
+          <input matInput formControlName="email" required type="email">
+          <mat-error *ngIf="registerForm.get('email')?.hasError('required')">البريد الإلكتروني مطلوب</mat-error>
+          <mat-error *ngIf="registerForm.get('email')?.hasError('email')">يرجى إدخال بريد إلكتروني صحيح</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>رقم الهاتف</mat-label>
+          <input matInput formControlName="telephone" type="tel">
+          <mat-error *ngIf="registerForm.get('telephone')?.hasError('pattern')">رقم الهاتف يجب أن يتكون من 8 أرقام</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>اسم المستخدم</mat-label>
+          <input matInput formControlName="username" required>
+          <mat-error *ngIf="registerForm.get('username')?.hasError('required')">اسم المستخدم مطلوب</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>كلمة المرور</mat-label>
+          <input matInput formControlName="password" [type]="showPassword ? 'text' : 'password'" required>
+          <button mat-icon-button matSuffix (click)="togglePasswordVisibility()" type="button">
+            <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="registerForm.get('password')?.hasError('required')">كلمة المرور مطلوبة</mat-error>
+          <mat-error *ngIf="registerForm.get('password')?.hasError('minlength')">كلمة المرور يجب أن تكون 6 أحرف على الأقل</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>تاريخ الميلاد</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="dateNaissance" required [max]="maxDate" [min]="minDate">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="registerForm.get('dateNaissance')?.hasError('required')">تاريخ الميلاد مطلوب</mat-error>
+          <mat-error *ngIf="registerForm.get('dateNaissance')?.hasError('underage')">يجب أن يكون العمر 18 سنة أو أكثر</mat-error>
+          <mat-error *ngIf="registerForm.get('dateNaissance')?.hasError('matDatepickerMin')">تاريخ الميلاد يجب أن يكون بعد {{ minDate | date:'dd/MM/yyyy' }}</mat-error>
+          <mat-error *ngIf="registerForm.get('dateNaissance')?.hasError('matDatepickerMax')">تاريخ الميلاد يجب أن يكون قبل اليوم</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>الجنس</mat-label>
+          <mat-select formControlName="genre" required>
+            <mat-option [value]="genreEnum.HOMME">ذكر</mat-option>
+            <mat-option [value]="genreEnum.FEMME">أنثى</mat-option>
+          </mat-select>
+          <mat-error *ngIf="registerForm.get('genre')?.hasError('required')">الجنس مطلوب</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>رقم بطاقة التعريف</mat-label>
+          <input matInput formControlName="cin" required>
+          <mat-error *ngIf="registerForm.get('cin')?.hasError('required')">رقم بطاقة التعريف مطلوب</mat-error>
+          <mat-error *ngIf="registerForm.get('cin')?.hasError('pattern')">رقم بطاقة التعريف يجب أن يتكون من 8 أرقام</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>العنوان</mat-label>
+          <textarea matInput formControlName="adresse" rows="2"></textarea>
+        </mat-form-field>
+      </div>
+        
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>الفئات</mat-label>
+          <mat-select formControlName="categoryIds" multiple required>
+            <mat-option *ngFor="let category of categories" [value]="category.id">
+              {{ category.libelle }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="registerForm.get('categoryIds')?.hasError('required')">يرجى اختيار فئة واحدة على الأقل</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>الحالة الصحية</mat-label>
+          <mat-select formControlName="medicalConditions">
+            <mat-option [value]="medicalConditionEnum.NONE">لا توجد حالات صحية</mat-option>
+            <mat-option [value]="medicalConditionEnum.CHRONIC">أمراض مزمنة</mat-option>
+            <mat-option [value]="medicalConditionEnum.ALLERGY">حساسية</mat-option>
+            <mat-option [value]="medicalConditionEnum.DISABILITY">إعاقة</mat-option>
+            <mat-option [value]="medicalConditionEnum.OTHER">أخرى</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>ملاحظات إضافية</mat-label>
+          <textarea matInput formControlName="additionalNotes" rows="3"></textarea>
+        </mat-form-field>
+      </div>
+
+      <div class="form-actions">
+        <button mat-flat-button color="primary" type="submit" [disabled]="registerForm.invalid || isLoading || !registrationOpen">
+          تسجيل
+        </button>
+        <button mat-stroked-button type="button" routerLink="/auth/login">
+          العودة إلى تسجيل الدخول
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+```

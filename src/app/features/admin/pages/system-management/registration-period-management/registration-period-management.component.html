@@ -1,0 +1,163 @@
+<div class="registration-period-container" dir="rtl">
+  <!-- Header -->
+  <mat-card class="header-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>how_to_reg</mat-icon>
+        إدارة فترة التسجيل
+      </mat-card-title>
+      <mat-card-subtitle>
+        تحديد تواريخ فترة التسجيل للسنة الدراسية الحالية
+      </mat-card-subtitle>
+    </mat-card-header>
+  </mat-card>
+
+  <!-- Current Status -->
+  <mat-card class="status-card" *ngIf="registrationConfig">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>info</mat-icon>
+        حالة التسجيل الحالية
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="status-grid">
+        <div class="status-item">
+          <mat-icon class="status-icon">school</mat-icon>
+          <div class="status-details">
+            <strong>السنة الدراسية</strong>
+            <span class="status-value">{{ registrationConfig.currentAcademicYear || 'غير محدد' }}</span>
+          </div>
+        </div>
+        <div class="status-item">
+          <mat-icon class="status-icon" 
+                    [class.active]="registrationConfig.registrationActive"
+                    [class.inactive]="!registrationConfig.registrationActive">
+            {{ registrationConfig.registrationActive ? 'check_circle' : 'cancel' }}
+          </mat-icon>
+          <div class="status-details">
+            <strong>حالة التسجيل</strong>
+            <mat-chip [color]="registrationConfig.registrationActive ? 'primary' : 'warn'" selected>
+              {{ registrationConfig.registrationActive ? 'مفتوح' : 'مغلق' }}
+            </mat-chip>
+          </div>
+        </div>
+        <div class="status-item">
+          <mat-icon class="status-icon">event_available</mat-icon>
+          <div class="status-details">
+            <strong>تاريخ البداية</strong>
+            <span class="status-value">
+              {{ registrationConfig.registrationStartDate ? (registrationConfig.registrationStartDate | date:'dd/MM/yyyy') : 'غير محدد' }}
+            </span>
+            <small class="status-day" *ngIf="registrationConfig.registrationStartDate">
+              {{ getDayName(registrationConfig.registrationStartDate) }}
+            </small>
+          </div>
+        </div>
+        <div class="status-item">
+          <mat-icon class="status-icon">event_busy</mat-icon>
+          <div class="status-details">
+            <strong>تاريخ النهاية</strong>
+            <span class="status-value">
+              {{ registrationConfig.registrationEndDate ? (registrationConfig.registrationEndDate | date:'dd/MM/yyyy') : 'غير محدد' }}
+            </span>
+            <small class="status-day" *ngIf="registrationConfig.registrationEndDate">
+              {{ getDayName(registrationConfig.registrationEndDate) }}
+            </small>
+          </div>
+        </div>
+        <div class="status-item">
+          <mat-icon class="status-icon">access_time</mat-icon>
+          <div class="status-details">
+            <strong>ضمن فترة التسجيل</strong>
+            <mat-chip [color]="registrationConfig.withinRegistrationPeriod ? 'primary' : 'accent'" selected>
+              {{ registrationConfig.withinRegistrationPeriod ? 'نعم' : 'لا' }}
+            </mat-chip>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Configure New Period -->
+  <mat-card class="action-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>date_range</mat-icon>
+        تكوين فترة التسجيل
+      </mat-card-title>
+      <mat-card-subtitle>
+        تحديد تواريخ البداية والنهاية (التسجيل يفتح ويغلق تلقائيًا)
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="periodForm" class="period-form">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="date-field">
+            <mat-label>تاريخ بداية التسجيل</mat-label>
+            <input matInput [matDatepicker]="startPicker" formControlName="startDate" required>
+            <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+            <mat-datepicker #startPicker></mat-datepicker>
+            <mat-error>تاريخ البداية مطلوب</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="date-field">
+            <mat-label>تاريخ نهاية التسجيل</mat-label>
+            <input matInput [matDatepicker]="endPicker" formControlName="endDate" required>
+            <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+            <mat-datepicker #endPicker></mat-datepicker>
+            <mat-error>تاريخ النهاية مطلوب</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="form-actions">
+          <button mat-raised-button 
+                  color="primary" 
+                  (click)="updatePeriod()"
+                  [disabled]="isLoading || periodForm.invalid"
+                  class="primary-button">
+            <mat-icon>save</mat-icon>
+            حفظ فترة التسجيل
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+
+  
+  <!-- Notes -->
+  <mat-card class="notes-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>lightbulb</mat-icon>
+        إرشادات مهمة
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="notes-grid">
+        <div class="note-item info">
+          <mat-icon class="note-icon">schedule</mat-icon>
+          <div class="note-content">
+            <h4>التوقيت المثالي</h4>
+            <p>يُنصح بفترة تسجيل أسبوعين على الأقل لإعطاء الطلاب وقتًا كافيًا.</p>
+          </div>
+        </div>
+        <div class="note-item warning">
+          <mat-icon class="note-icon">warning</mat-icon>
+          <div class="note-content">
+            <h4>تحذير مهم</h4>
+            <p>التسجيل يغلق تلقائيًا عند انتهاء تاريخ النهاية. تأكد من صحة التواريخ.</p>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="loading-content">
+      <mat-spinner diameter="60"></mat-spinner>
+      <span>جاري المعالجة...</span>
+      <p>يرجى الانتظار حتى اكتمال العملية</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,334 @@
+<div class="student-management-compact">
+  <!-- Compact Header -->
+  <div class="compact-header">
+    <h2><i class="material-icons">school</i> إدارة قرارات الطلاب</h2>
+    <p>اتخاذ قرارات النجاح والرسوب للطلاب بناءً على النتائج والتقييمات</p>
+  </div>
+
+  <!-- Compact Filters -->
+  <div class="compact-filters">
+    <div class="filter-row">
+      <mat-form-field appearance="outline" class="category-field">
+        <mat-label>الفئة</mat-label>
+        <mat-select [(ngModel)]="selectedCategory" (selectionChange)="loadLevels($event.value)">
+          <mat-option *ngFor="let category of categories" [value]="category.id">
+            {{category.libelle}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="level-field">
+        <mat-label>المستوى</mat-label>
+        <mat-select [(ngModel)]="selectedLevel" (selectionChange)="loadClasses($event.value)" [disabled]="!selectedCategory">
+          <mat-option *ngFor="let level of levels" [value]="level.id">
+            {{level.libelle}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="class-field">
+        <mat-label>الصف</mat-label>
+        <mat-select [(ngModel)]="selectedClass" (selectionChange)="loadStudentData()" [disabled]="!selectedLevel">
+          <mat-option *ngFor="let classe of classes" [value]="classe.id">
+            {{classe.libelle}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <button mat-raised-button color="warn" (click)="resetFilters()" class="reset-btn">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+    
+    <!-- Actions Row -->
+    <div class="actions-row">
+      <div class="view-toggle">
+        <mat-slide-toggle [(ngModel)]="fullView" color="primary">
+          <mat-icon>{{fullView ? 'visibility' : 'visibility_off'}}</mat-icon>
+          {{fullView ? 'عرض كامل' : 'عرض مبسط'}}
+        </mat-slide-toggle>
+      </div>
+      
+      <div class="action-buttons">
+        <button mat-raised-button color="primary" 
+                (click)="submitJuryDecisions()" 
+                [disabled]="!isJuryDecisionsReady()"
+                [matTooltip]="!isJuryDecisionsReady() ? 'يرجى اختيار قرار لكل طالب' : ''">
+          <mat-icon>send</mat-icon>
+          إرسال القرارات
+        </button>
+        
+        <button mat-raised-button color="accent" 
+                (click)="releaseResults()" 
+                [disabled]="!allResultsSubmitted || !decisionsSaved"
+                [matTooltip]="!allResultsSubmitted ? 'النتائج لم  يصادق عليها العون الاداري بعد' : !decisionsSaved ? 'يرجى إرسال القرارات أولاً' : ''">
+          <mat-icon>publish</mat-icon>
+          نشر النتائج
+        </button>
+      </div>
+    </div>
+
+    <!-- Status Info -->
+    <div class="status-info" *ngIf="studentDataSource.data.length > 0">
+      <div class="status-item">
+        <mat-icon>people</mat-icon>
+        <span>{{studentDataSource.data.length}} طالب</span>
+      </div>
+      <div class="status-item" [ngClass]="allResultsSubmitted ? 'success' : 'warning'">
+        <mat-icon>{{allResultsSubmitted ? 'check_circle' : 'warning'}}</mat-icon>
+        <span>{{allResultsSubmitted ? 'جميع النتائج مقدمة' : 'النتائج لم  يصادق عليها'}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Responsive Table -->
+  <div class="table-container" *ngIf="studentDataSource.data.length > 0">
+    <div class="table-scroll">
+      <table mat-table [dataSource]="studentDataSource" class="compact-table">
+        
+        <!-- Student Info Column (Combined Name + ID) -->
+        <ng-container matColumnDef="studentInfo">
+          <th mat-header-cell *matHeaderCellDef class="student-info-header">الطالب</th>
+          <td mat-cell *matCellDef="let item" class="student-info-cell">
+            <div class="student-info">
+              <div class="student-avatar">
+                <mat-icon>person</mat-icon>
+              </div>
+              <div class="student-details">
+                <div class="student-name">{{item.student.nom}}</div>
+                <div class="student-meta">ID: {{item.student.id}}</div>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Results & Notes Column (Combined) -->
+        <ng-container matColumnDef="resultsNotes">
+          <th mat-header-cell *matHeaderCellDef>النتائج والملاحظات</th>
+          <td mat-cell *matCellDef="let item" class="results-notes-cell">
+            <div class="results-notes-info">
+              <!-- Results -->
+              <div class="results-section" *ngIf="item.results.length > 0">
+                <div *ngFor="let result of getFirstTwoResults(item.results); trackBy: trackByResultId" class="result-item">
+                  <mat-icon class="result-icon">assignment</mat-icon>
+                  <span class="result-text">{{getExamTypeLabel(result)}}: {{getResultScore(result)}}%</span>
+                </div>
+              </div>
+              <!-- Notes -->
+              <div class="notes-section" *ngIf="item.notes.length > 0">
+                <div *ngFor="let note of getFirstNote(item.notes); trackBy: trackByNoteId" class="note-item">
+                  <mat-icon class="note-icon">note</mat-icon>
+                  <span class="note-text">{{getNoteText(note)}}</span>
+                </div>
+              </div>
+              <!-- No data -->
+              <div class="no-data" *ngIf="item.results.length === 0 && item.notes.length === 0">
+                <mat-icon>info</mat-icon>
+                <span>لا توجد بيانات</span>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Status Column (Medical + Family) -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>الحالة</th>
+          <td mat-cell *matCellDef="let item">
+            <div class="status-chips">
+              <!-- Medical Status -->
+              <div class="status-chip medical" *ngIf="item.student.medicalConditions">
+                <mat-icon>local_hospital</mat-icon>
+                <span>حالة طبية</span>
+              </div>
+              <!-- Family Status -->
+              <div class="status-chip family" [ngClass]="'family-' + item.student.familyStatus?.toLowerCase()" *ngIf="item.student.familyStatus">
+                <mat-icon>family_restroom</mat-icon>
+                <span [ngSwitch]="item.student.familyStatus">
+                  <span *ngSwitchCase="'NORMAL'">عادية</span>
+                  <span *ngSwitchCase="'DIVORCED_PARENTS'">منفصلين</span>
+                  <span *ngSwitchCase="'LARGE_FAMILY'">عائلة كبيرة</span>
+                  <span *ngSwitchCase="'ORPHAN'">يتيم</span>
+                  <span *ngSwitchDefault>عادية</span>
+                </span>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Jury Decision Column -->
+        <ng-container matColumnDef="juryDecision">
+          <th mat-header-cell *matHeaderCellDef>قرار اللجنة</th>
+          <td mat-cell *matCellDef="let item">
+            <div *ngIf="item.juryDecision" class="decision-container">
+              <mat-form-field appearance="outline" class="decision-field">
+                <mat-label>القرار</mat-label>
+                <mat-select [formControl]="item.juryDecision.get('decision')">
+                  <mat-option value="PASS">
+                    <div class="option-content">
+                      <mat-icon class="success-icon">check_circle</mat-icon>
+                      <span>ناجح</span>
+                    </div>
+                  </mat-option>
+                  <mat-option value="FAIL">
+                    <div class="option-content">
+                      <mat-icon class="error-icon">cancel</mat-icon>
+                      <span>رسب</span>
+                    </div>
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Comments Column -->
+        <ng-container matColumnDef="comments">
+          <th mat-header-cell *matHeaderCellDef class="actions-header">تعليقات</th>
+          <td mat-cell *matCellDef="let item" class="comments-cell">
+            <div *ngIf="item.juryDecision" class="comments-container">
+              <mat-form-field appearance="outline" class="comments-field">
+                <mat-label>تعليقات</mat-label>
+                <textarea matInput [formControl]="item.juryDecision.get('comments')" 
+                         rows="1" placeholder="أضف تعليقاتك..."></textarea>
+              </mat-form-field>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Exam Results Column (Full View Only) -->
+        <ng-container matColumnDef="examResults">
+          <th mat-header-cell *matHeaderCellDef>نتائج الامتحانات</th>
+          <td mat-cell *matCellDef="let item">
+            <div class="exam-results" *ngIf="item.results.length > 0; else noResults">
+              <div *ngFor="let result of item.results; trackBy: trackByResultId" class="result-item">
+                <div class="result-header">
+                  <span class="exam-name">{{getExamTypeLabel(result)}}</span>
+                  <span class="score">{{getResultScore(result)}}</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" [style.width.%]="getResultScore(result)"></div>
+                </div>
+              </div>
+            </div>
+            <ng-template #noResults>
+              <div class="no-data">
+                <mat-icon>assignment_late</mat-icon>
+                <span>لا توجد نتائج</span>
+              </div>
+            </ng-template>
+          </td>
+        </ng-container>
+
+        <!-- Teacher Notes Column (Full View Only) -->
+        <ng-container matColumnDef="teacherNotes">
+          <th mat-header-cell *matHeaderCellDef>ملاحظات المعلم</th>
+          <td mat-cell *matCellDef="let item">
+            <div class="teacher-notes" *ngIf="item.notes.length > 0; else noNotes">
+              <div *ngFor="let note of item.notes; trackBy: trackByNoteId" class="note-item">
+                <mat-icon class="note-icon">note</mat-icon>
+                <span>{{getNoteText(note)}}</span>
+              </div>
+            </div>
+            <ng-template #noNotes>
+              <div class="no-data">
+                <mat-icon>note_add</mat-icon>
+                <span>لا توجد ملاحظات</span>
+              </div>
+            </ng-template>
+          </td>
+        </ng-container>
+
+        <!-- Medical Conditions Column (Full View Only) -->
+        <ng-container matColumnDef="medicalConditions">
+          <th mat-header-cell *matHeaderCellDef>الحالة الطبية</th>
+          <td mat-cell *matCellDef="let item">
+            <div class="medical-info">
+              <mat-icon class="medical-icon">local_hospital</mat-icon>
+              <span>{{item.student.medicalConditions || 'لا توجد حالات طبية'}}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Family Status Column (Full View Only) -->
+        <ng-container matColumnDef="familyStatus">
+          <th mat-header-cell *matHeaderCellDef>الحالة العائلية</th>
+          <td mat-cell *matCellDef="let item">
+            <div class="family-status">
+              <mat-icon class="family-icon">family_restroom</mat-icon>
+              <span [ngSwitch]="item.student.familyStatus">
+                <span *ngSwitchCase="'NORMAL'">عادية</span>
+                <span *ngSwitchCase="'DIVORCED_PARENTS'">منفصلين</span>
+                <span *ngSwitchCase="'LARGE_FAMILY'">عائلة كبيرة</span>
+                <span *ngSwitchCase="'ORPHAN'">يتيم</span>
+                <span *ngSwitchDefault>غير محدد</span>
+              </span>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" 
+            class="table-row" 
+            (click)="selectStudent(row)"
+            [class.selected]="selectedStudent?.student?.id === row.student?.id"></tr>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <mat-paginator 
+      [pageSizeOptions]="[5, 10, 25, 50]" 
+      [pageSize]="10"
+      showFirstLastButtons>
+    </mat-paginator>
+  </div>
+
+  <!-- Student Details Panel (Mobile-friendly) -->
+  <div class="details-panel" *ngIf="selectedStudent">
+    <div class="panel-header">
+      <h3>تفاصيل الطالب</h3>
+      <button mat-icon-button (click)="selectedStudent = null">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <div class="panel-content">
+      <div class="detail-item">
+        <strong>الاسم الكامل:</strong> {{selectedStudent.student.nom}}
+      </div>
+      <div class="detail-item">
+        <strong>رقم الطالب:</strong> {{selectedStudent.student.id}}
+      </div>
+      <div class="detail-item" *ngIf="selectedStudent.student.medicalConditions">
+        <strong>الحالة الطبية:</strong> {{selectedStudent.student.medicalConditions}}
+      </div>
+      <div class="detail-item" *ngIf="selectedStudent.student.familyStatus">
+        <strong>الحالة العائلية:</strong> 
+        <span [ngSwitch]="selectedStudent.student.familyStatus">
+          <span *ngSwitchCase="'NORMAL'">عادية</span>
+          <span *ngSwitchCase="'DIVORCED_PARENTS'">والدين منفصلين</span>
+          <span *ngSwitchCase="'LARGE_FAMILY'">عائلة كبيرة</span>
+          <span *ngSwitchCase="'ORPHAN'">يتيم</span>
+          <span *ngSwitchDefault>غير محدد</span>
+        </span>
+      </div>
+      <div class="detail-item" *ngIf="selectedStudent.results.length > 0">
+        <strong>جميع النتائج:</strong>
+        <div *ngFor="let result of selectedStudent.results" class="result-detail">
+          {{getExamTypeLabel(result)}}: {{getResultScore(result)}}%
+        </div>
+      </div>
+      <div class="detail-item" *ngIf="selectedStudent.notes.length > 0">
+        <strong>جميع الملاحظات:</strong>
+        <div *ngFor="let note of selectedStudent.notes" class="note-detail">
+          • {{getNoteText(note)}}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Data -->
+  <div class="no-data" *ngIf="studentDataSource.data.length === 0">
+    <mat-icon>school</mat-icon>
+    <h3>لا توجد بيانات طلاب</h3>
+    <p>يرجى اختيار الفئة والمستوى والصف لتحميل البيانات</p>
+  </div>
+</div>

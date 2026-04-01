@@ -1,0 +1,23 @@
+// src/app/core/models/child-result.dto.ts
+export interface ChildResultDTO {
+  id: number;
+  studentId: number;
+  studentName: string;
+  type: 'EXAM_RESULT' | 'JURY_DECISION' | 'GRADUATION';
+  academicYear: string;
+  classId?: number;
+  className?: string;
+  examTypeId?: number;
+  examTypeName?: string;
+  score?: number;
+  status?: string;
+  recordedBy?: string;
+  verifiedBy?: string;
+  recordedAt?: string;
+  verifiedAt?: string;
+  categoryId?: number;
+  categoryName?: string;
+  decision?: string;
+  comments?: string;
+  graduationDate?: string;
+}
